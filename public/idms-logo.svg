@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" role="img" aria-label="IDMS — Intelligent Document Management System">
+  <defs>
+    <linearGradient id="idmsWarmLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF11D"/>
+      <stop offset="20%" stop-color="#FBCC00"/>
+      <stop offset="45%" stop-color="#F0942E"/>
+      <stop offset="70%" stop-color="#E9652D"/>
+      <stop offset="100%" stop-color="#E4362C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon mark (crossed X) -->
+  <g transform="translate(12 22)">
+    <rect x="0" y="0" width="96" height="96" rx="14" fill="#004097" opacity="0.06"/>
+    <g stroke-linecap="round" fill="none">
+      <line x1="18" y1="78" x2="78" y2="18" stroke="#004097" stroke-width="14"/>
+      <line x1="18" y1="18" x2="78" y2="78" stroke="url(#idmsWarmLogo)" stroke-width="14"/>
+    </g>
+  </g>
+
+  <!-- Wordmark "idms" — bold rounded sans, deep blue -->
+  <g transform="translate(128 0)" fill="#004097"
+     font-family="'Inter','Segoe UI',system-ui,sans-serif"
+     font-weight="900"
+     letter-spacing="-4">
+    <text x="0" y="106" font-size="110">idms</text>
+  </g>
+
+  <!-- Tagline -->
+  <text x="128" y="130"
+        fill="#004097" opacity="0.55"
+        font-family="'Inter','Segoe UI',system-ui,sans-serif"
+        font-size="14"
+        letter-spacing="2"
+        font-weight="600">
+    INTELLIGENT DOCUMENT MANAGEMENT
+  </text>
+</svg>

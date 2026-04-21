@@ -1,0 +1,422 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Box,
+  Button,
+  ButtonGroup,
+  Heading,
+  HStack,
+  Stack,
+  SimpleGrid,
+  Table,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TableContainer,
+  Badge,
+  Text,
+  IconButton,
+  useColorModeValue,
+  useToast,
+  Spinner,
+  AlertDialog,
+  AlertDialogBody,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogOverlay,
+  useDisclosure,
+  Flex,
+  Icon,
+  Tooltip,
+} from "@chakra-ui/react";
+import { DeleteIcon, ViewIcon } from "@chakra-ui/icons";
+import { FiUploadCloud, FiFile, FiList, FiGrid } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
+import { documentsService } from "../services/documents";
+import type { DocumentSummary } from "../types/api";
+import { extractErrorMessage } from "../services/api";
+import { DocumentDetailDrawer } from "../components/DocumentDetailDrawer";
+import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
+import { DocumentCard } from "../components/DocumentCard";
+
+type ViewMode = "list" | "grid";
+const VIEW_MODE_KEY = "idms.docs.viewMode";
+
+const statusColor: Record<string, string> = {
+  analyzed: "green",
+  to_verify: "yellow",
+  failed: "red",
+  processing: "blue",
+  uploaded: "gray",
+};
+
+function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export default function DocumentsPage() {
+  const { t, i18n } = useTranslation();
+  const toast = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cardBg = useColorModeValue("white", "gray.800");
+  const border = useColorModeValue("gray.200", "gray.700");
+  const dropBg = useColorModeValue("gray.50", "gray.700");
+  const dropBorder = useColorModeValue("gray.300", "gray.600");
+
+  const [docs, setDocs] = useState<DocumentSummary[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [toDelete, setToDelete] = useState<DocumentSummary | null>(null);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const detailDisc = useDisclosure();
+  const [fTypes, setFTypes] = useState<FilterOption[]>([]);
+  const [fStatuses, setFStatuses] = useState<FilterOption[]>([]);
+  const [fFormats, setFFormats] = useState<FilterOption[]>([]);
+  const [fLangs, setFLangs] = useState<FilterOption[]>([]);
+  const [viewMode, setViewMode] = useState<ViewMode>(
+    () => (localStorage.getItem(VIEW_MODE_KEY) as ViewMode) || "grid"
+  );
+
+  useEffect(() => {
+    localStorage.setItem(VIEW_MODE_KEY, viewMode);
+  }, [viewMode]);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await documentsService.list(0, 100);
+      setDocs(res.documents);
+    } catch (err) {
+      toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
+    } finally {
+      setLoading(false);
+    }
+  }, [toast, t]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const file = files[0];
+    setUploading(true);
+    try {
+      await documentsService.upload(file);
+      toast({ status: "success", title: t("documents.uploaded") });
+      await load();
+    } catch (err) {
+      toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const requestDelete = (doc: DocumentSummary) => {
+    setToDelete(doc);
+    onOpen();
+  };
+
+  const confirmDelete = async () => {
+    if (!toDelete) return;
+    try {
+      await documentsService.delete(toDelete.id);
+      toast({ status: "success", title: t("documents.deleted") });
+      setDocs((prev) => prev.filter((d) => d.id !== toDelete.id));
+    } catch (err) {
+      toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
+    } finally {
+      onClose();
+      setToDelete(null);
+    }
+  };
+
+  const fmtDate = (s: string) =>
+    new Date(s).toLocaleDateString(i18n.language, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+
+  const uniq = (arr: (string | null | undefined)[]): string[] =>
+    Array.from(new Set(arr.filter((v): v is string => Boolean(v))));
+
+  const typeOptions: FilterOption[] = uniq(docs.map((d) => d.type)).map((v) => ({
+    value: v,
+    label: v,
+  }));
+  const statusOptions: FilterOption[] = uniq(docs.map((d) => d.status)).map((v) => ({
+    value: v,
+    label: v,
+  }));
+  const formatOptions: FilterOption[] = uniq(docs.map((d) => d.format)).map((v) => ({
+    value: v,
+    label: v.toUpperCase(),
+  }));
+  const langMap = new Map<string, string>();
+  docs.forEach((d) => {
+    if (d.languageCode && !langMap.has(d.languageCode)) {
+      langMap.set(d.languageCode, d.languageName ?? d.languageCode);
+    }
+  });
+  const langOptions: FilterOption[] = Array.from(langMap.entries()).map(
+    ([code, name]) => ({
+      value: code,
+      label: `${name} (${code.toUpperCase()})`,
+    })
+  );
+
+  const has = (opts: FilterOption[], v?: string | null) =>
+    opts.length === 0 || (v != null && opts.some((o) => o.value === v));
+
+  const filtered = docs.filter(
+    (d) =>
+      has(fTypes, d.type) &&
+      has(fStatuses, d.status) &&
+      has(fFormats, d.format) &&
+      has(fLangs, d.languageCode)
+  );
+
+  const anyFilter =
+    fTypes.length + fStatuses.length + fFormats.length + fLangs.length > 0;
+
+  return (
+    <Stack spacing={6}>
+      <Box>
+        <Heading size="lg">{t("documents.title")}</Heading>
+        <Text color="gray.500">{t("documents.subtitle")}</Text>
+      </Box>
+
+      <Box
+        bg={isDragging ? "brand.50" : dropBg}
+        borderWidth="2px"
+        borderStyle="dashed"
+        borderColor={isDragging ? "brand.400" : dropBorder}
+        borderRadius="xl"
+        p={{ base: 6, md: 10 }}
+        textAlign="center"
+        cursor="pointer"
+        transition="all 0.2s"
+        onClick={() => fileInputRef.current?.click()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setIsDragging(false);
+          void handleFiles(e.dataTransfer.files);
+        }}
+        _dark={{ bg: isDragging ? "brand.900" : dropBg }}
+      >
+        <Flex direction="column" align="center" gap={2}>
+          <Icon as={FiUploadCloud} boxSize={10} color="brand.500" />
+          <Text fontWeight="semibold">{t("documents.uploadDrop")}</Text>
+          <Text fontSize="sm" color="gray.500">
+            {t("documents.uploadFormats")}
+          </Text>
+          {uploading && <Spinner size="sm" mt={2} />}
+        </Flex>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".pdf,.docx,.txt,.eml,.msg"
+          hidden
+          onChange={(e) => {
+            void handleFiles(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </Box>
+
+      <Box bg={cardBg} p={{ base: 3, md: 5 }} borderRadius="xl" borderWidth="1px" borderColor={border}>
+        <Flex wrap="wrap" gap={3} mb={4} align="end">
+          <MultiSelectFilter
+            label={t("filters.type")}
+            options={typeOptions}
+            value={fTypes}
+            onChange={setFTypes}
+          />
+          <MultiSelectFilter
+            label={t("filters.status")}
+            options={statusOptions}
+            value={fStatuses}
+            onChange={setFStatuses}
+          />
+          <MultiSelectFilter
+            label={t("filters.format")}
+            options={formatOptions}
+            value={fFormats}
+            onChange={setFFormats}
+          />
+          <MultiSelectFilter
+            label={t("filters.language")}
+            options={langOptions}
+            value={fLangs}
+            onChange={setFLangs}
+          />
+          {anyFilter && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setFTypes([]);
+                setFStatuses([]);
+                setFFormats([]);
+                setFLangs([]);
+              }}
+            >
+              {t("filters.reset")}
+            </Button>
+          )}
+
+          <Box flex="1" />
+
+          <ButtonGroup size="sm" isAttached variant="outline">
+            <Tooltip label={t("documents.viewGrid")}>
+              <IconButton
+                aria-label={t("documents.viewGrid")}
+                icon={<Icon as={FiGrid} />}
+                isActive={viewMode === "grid"}
+                onClick={() => setViewMode("grid")}
+                colorScheme={viewMode === "grid" ? "brand" : undefined}
+                variant={viewMode === "grid" ? "solid" : "outline"}
+              />
+            </Tooltip>
+            <Tooltip label={t("documents.viewList")}>
+              <IconButton
+                aria-label={t("documents.viewList")}
+                icon={<Icon as={FiList} />}
+                isActive={viewMode === "list"}
+                onClick={() => setViewMode("list")}
+                colorScheme={viewMode === "list" ? "brand" : undefined}
+                variant={viewMode === "list" ? "solid" : "outline"}
+              />
+            </Tooltip>
+          </ButtonGroup>
+        </Flex>
+
+        {loading ? (
+          <HStack justify="center" py={10}>
+            <Spinner />
+          </HStack>
+        ) : filtered.length === 0 ? (
+          <Text color="gray.500" textAlign="center" py={10}>
+            {docs.length === 0 ? t("documents.noDocuments") : t("common.empty")}
+          </Text>
+        ) : viewMode === "grid" ? (
+          <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} spacing={4}>
+            {filtered.map((d) => (
+              <DocumentCard
+                key={d.id}
+                doc={d}
+                onView={() => {
+                  setDetailId(d.id);
+                  detailDisc.onOpen();
+                }}
+                onDelete={() => requestDelete(d)}
+              />
+            ))}
+          </SimpleGrid>
+        ) : (
+          <TableContainer>
+            <Table size="sm">
+              <Thead>
+                <Tr>
+                  <Th>{t("documents.docName")}</Th>
+                  <Th display={{ base: "none", md: "table-cell" }}>{t("documents.format")}</Th>
+                  <Th display={{ base: "none", lg: "table-cell" }}>{t("documents.size")}</Th>
+                  <Th>{t("documents.type")}</Th>
+                  <Th>{t("documents.status")}</Th>
+                  <Th display={{ base: "none", md: "table-cell" }}>{t("documents.uploadDate")}</Th>
+                  <Th>{t("common.actions")}</Th>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {filtered.map((d) => (
+                  <Tr key={d.id}>
+                    <Td maxW="250px" isTruncated>
+                      <HStack>
+                        <Icon as={FiFile} color="gray.400" />
+                        <Text>{d.docName}</Text>
+                      </HStack>
+                    </Td>
+                    <Td display={{ base: "none", md: "table-cell" }}>
+                      <Badge variant="subtle">{d.format}</Badge>
+                    </Td>
+                    <Td display={{ base: "none", lg: "table-cell" }}>{formatBytes(d.size)}</Td>
+                    <Td>{d.type ?? "—"}</Td>
+                    <Td>
+                      <Badge colorScheme={statusColor[d.status] ?? "gray"}>{d.status}</Badge>
+                    </Td>
+                    <Td display={{ base: "none", md: "table-cell" }}>{fmtDate(d.uploadDate)}</Td>
+                    <Td>
+                      <HStack spacing={1}>
+                        <IconButton
+                          aria-label={t("documents.details")}
+                          title={t("documents.details")}
+                          size="sm"
+                          variant="ghost"
+                          icon={<ViewIcon />}
+                          onClick={() => {
+                            setDetailId(d.id);
+                            detailDisc.onOpen();
+                          }}
+                        />
+                        <IconButton
+                          aria-label="delete"
+                          size="sm"
+                          variant="ghost"
+                          colorScheme="red"
+                          icon={<DeleteIcon />}
+                          onClick={() => requestDelete(d)}
+                        />
+                      </HStack>
+                    </Td>
+                  </Tr>
+                ))}
+              </Tbody>
+            </Table>
+          </TableContainer>
+        )}
+      </Box>
+
+      <DocumentDetailDrawer
+        documentId={detailId}
+        isOpen={detailDisc.isOpen}
+        onClose={() => {
+          detailDisc.onClose();
+          setDetailId(null);
+        }}
+        onUpdated={() => {
+          void load();
+        }}
+      />
+
+      <AlertDialog isOpen={isOpen} leastDestructiveRef={cancelRef} onClose={onClose}>
+        <AlertDialogOverlay>
+          <AlertDialogContent>
+            <AlertDialogHeader>{t("common.confirm")}</AlertDialogHeader>
+            <AlertDialogBody>{t("documents.deleteConfirm")}</AlertDialogBody>
+            <AlertDialogFooter>
+              <Button ref={cancelRef} onClick={onClose} variant="ghost">
+                {t("common.cancel")}
+              </Button>
+              <Button colorScheme="red" ms={3} onClick={confirmDelete}>
+                {t("common.delete")}
+              </Button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialogOverlay>
+      </AlertDialog>
+    </Stack>
+  );
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="IDMS">
+  <defs>
+    <!-- Avaxia-inspired warm gradient: yellow → orange → red -->
+    <linearGradient id="idmsWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF11D"/>
+      <stop offset="20%" stop-color="#FBCC00"/>
+      <stop offset="45%" stop-color="#F0942E"/>
+      <stop offset="70%" stop-color="#E9652D"/>
+      <stop offset="100%" stop-color="#E4362C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Document silhouette (subtle background card) -->
+  <rect x="14" y="10" width="58" height="76" rx="10"
+        fill="#004097" opacity="0.08"/>
+
+  <!-- Crossed X: one leg deep blue, the other warm gradient.
+       Same idea as the "x" in the Avaxia wordmark. -->
+  <g stroke-linecap="round" fill="none">
+    <line x1="22" y1="72" x2="66" y2="24" stroke="#004097" stroke-width="12"/>
+    <line x1="22" y1="24" x2="66" y2="72" stroke="url(#idmsWarm)" stroke-width="12"/>
+  </g>
+</svg>
