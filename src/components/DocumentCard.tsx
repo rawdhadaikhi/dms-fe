@@ -12,12 +12,12 @@ import {
   Image,
   Skeleton,
 } from "@chakra-ui/react";
-import { DeleteIcon, ViewIcon } from "@chakra-ui/icons";
+import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { FiFile, FiFileText, FiMail } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import { useTranslation } from "react-i18next";
 import type { DocumentSummary } from "../types/api";
-import { documentsService } from "../services/documents";
+import { documentsService } from "../services/documents.services.ts";
 
 const statusColor: Record<string, string> = {
   analyzed: "green",
@@ -89,6 +89,7 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
 
   return (
     <Box
+      onClick={onView}
       bg={cardBg}
       borderWidth="1px"
       borderColor={border}
@@ -169,7 +170,7 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
             title={t("documents.details")}
             size="sm"
             variant="ghost"
-            icon={<ViewIcon />}
+            icon={<EditIcon />}
             onClick={onView}
           />
           <IconButton

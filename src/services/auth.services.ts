@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api } from "./api.services";
 
 export const authService = {
   async register(email: string, password: string): Promise<void> {

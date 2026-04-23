@@ -20,7 +20,7 @@ import { ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
-import { extractErrorMessage } from "../services/api";
+import { extractErrorMessage } from "../services/api.services.ts";
 
 export default function RegisterPage() {
   const { t } = useTranslation();

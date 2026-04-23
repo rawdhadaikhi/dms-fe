@@ -24,7 +24,7 @@ import {
 } from "@chakra-ui/react";
 import { SearchIcon } from "@chakra-ui/icons";
 import { useTranslation } from "react-i18next";
-import { usersService } from "../services/users";
+import { usersService } from "../services/users.services.ts";
 import type { User } from "../types/api";
 import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
 

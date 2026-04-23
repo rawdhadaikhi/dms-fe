@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api } from "./api.services";
 import type { UserListResponse } from "../types/api";
 
 export const usersService = {
