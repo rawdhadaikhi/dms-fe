@@ -24,7 +24,8 @@
     "success": "Success",
     "error": "Error",
     "pageOf": "Page {{current}} of {{total}}",
-    "actions": "Actions"
+    "actions": "Actions",
+    "reject": "Reject"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -111,7 +112,7 @@
     "total": "{{count}} users"
   },
   "logs": {
-    "title": "Logs",
+    "title": "Logs ( Admin IT ) ",
     "subtitle": "Audit trail of AI pipeline executions",
     "timestamp": "Timestamp",
     "action": "Action",
@@ -161,5 +162,36 @@
     "emailTaken": "This email is already registered",
     "serverError": "Server error, please try again",
     "networkError": "Network error, check your connection"
+  },
+  "ai": {
+    "thinking": "AI is thinking...",
+    "extractLanguage": "Extracting language...",
+    "classification": "Classifying document...",
+    "tags": "Generating tags...",
+    "progress": "{{value}}%",
+    "title": "Automatic document analysis",
+    "typeDetected": "Document type",
+    "languageDetected": "Detected language",
+    "confidence": "Reliability",
+    "confidenceHigh": "high",
+    "confidenceMedium": "medium",
+    "confidenceLow": "low",
+    "reasonTitle": "Why this result?",
+    "reasonHigh": "The document contains clear elements allowing reliable identification",
+    "reasonLow": "Some information is missing, which reduces the reliability of the analysis",
+    "titleProcessing": "AI analysis in progress…",
+    "titleResult": "Analysis complete",
+    "analyzing": "Our AI agent is analysing your document…",
+    "step": {
+      "language": "Step 1 / 3 — Detecting language…",
+      "classification": "Step 2 / 3 — Classifying document…",
+      "tags": "Step 3 / 3 — Extracting keywords…"
+    },
+    "summaryTitle": "What did our AI find?",
+    "summaryText": "Our AI agent analysed your document and detected the language {{language}} with a reliability of {{languagePct}}%. It classified the document as \"{{type}}\" with a confidence of {{typePct}}%. The following keywords were extracted: {{tags}}.",
+    "tagsExtracted": "Extracted keywords (you can add or remove)",
+    "addTagPlaceholder": "Add a keyword and press Enter…",
+    "confirmResults": "Confirm & save",
+    "noTags": "no keywords detected"
   }
 }

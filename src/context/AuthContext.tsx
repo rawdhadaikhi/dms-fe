@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { authService } from "../services/auth";
+import { authService } from "../services/auth.services.ts";
 
 interface AuthContextValue {
   email: string | null;

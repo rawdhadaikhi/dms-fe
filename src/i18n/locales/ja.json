@@ -24,7 +24,8 @@
     "success": "成功",
     "error": "エラー",
     "pageOf": "{{current}} / {{total}} ページ",
-    "actions": "操作"
+    "actions": "操作",
+    "reject": "却下"
   },
   "nav": {
     "dashboard": "ダッシュボード",
@@ -111,7 +112,7 @@
     "total": "{{count}} 名のユーザー"
   },
   "logs": {
-    "title": "ログ",
+    "title": "ログ （IT管理）",
     "subtitle": "AI パイプライン実行の監査証跡",
     "timestamp": "タイムスタンプ",
     "action": "アクション",
@@ -161,5 +162,36 @@
     "emailTaken": "このメールアドレスはすでに登録されています",
     "serverError": "サーバーエラー、もう一度お試しください",
     "networkError": "ネットワークエラー、接続を確認してください"
+  },
+  "ai": {
+    "thinking": "AIが分析中です...",
+    "extractLanguage": "言語を抽出しています...",
+    "classification": "ドキュメントを分類しています...",
+    "tags": "タグを生成しています...",
+    "progress": "{{value}}%",
+    "title": "ドキュメントの自動分析",
+    "typeDetected": "ドキュメントの種類",
+    "languageDetected": "検出された言語",
+    "confidence": "信頼度",
+    "confidenceHigh": "高い",
+    "confidenceMedium": "中程度",
+    "confidenceLow": "低い",
+    "reasonTitle": "この結果の理由",
+    "reasonHigh": "ドキュメントには明確な要素が含まれており、信頼性の高い識別が可能です",
+    "reasonLow": "一部の情報が不足しているため、分析の信頼性が低下しています",
+    "titleProcessing": "AI 解析中…",
+    "titleResult": "解析完了",
+    "analyzing": "AI エージェントがドキュメントを解析しています…",
+    "step": {
+      "language": "ステップ 1 / 3 — 言語を検出中…",
+      "classification": "ステップ 2 / 3 — ドキュメントを分類中…",
+      "tags": "ステップ 3 / 3 — キーワードを抽出中…"
+    },
+    "summaryTitle": "AI が発見した内容",
+    "summaryText": "AI エージェントがドキュメントを解析した結果、言語は{{language}}（信頼度 {{languagePct}}%）、種類は「{{type}}」（信頼度 {{typePct}}%）と判定されました。抽出されたキーワード：{{tags}}。",
+    "tagsExtracted": "抽出されたキーワード（追加・削除可能）",
+    "addTagPlaceholder": "キーワードを追加して Enter を押してください…",
+    "confirmResults": "確認して保存",
+    "noTags": "キーワードが検出されませんでした"
   }
 }

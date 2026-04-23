@@ -22,9 +22,9 @@ import { FiFileText, FiUsers, FiGlobe, FiCpu } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { StatCard } from "../components/StatCard";
-import { documentsService } from "../services/documents";
-import { usersService } from "../services/users";
-import { logsService } from "../services/logs";
+import { documentsService } from "../services/documents.services.ts";
+import { usersService } from "../services/users.services.ts";
+import { logsService } from "../services/logs.services.ts";
 import type { DocumentSummary, LogEntry } from "../types/api";
 import { useAuth } from "../context/AuthContext";
 

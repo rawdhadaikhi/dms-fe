@@ -21,7 +21,7 @@ import {
 } from "@chakra-ui/react";
 import { ViewIcon } from "@chakra-ui/icons";
 import { useTranslation } from "react-i18next";
-import { logsService } from "../services/logs";
+import { logsService } from "../services/logs.services.ts";
 import type { LogEntry } from "../types/api";
 import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
 import { LogDetailDrawer } from "../components/LogDetailDrawer";

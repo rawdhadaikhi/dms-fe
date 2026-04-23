@@ -24,7 +24,8 @@
     "success": "Succès",
     "error": "Erreur",
     "pageOf": "Page {{current}} sur {{total}}",
-    "actions": "Actions"
+    "actions": "Actions",
+    "reject": "Rejeter"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -111,7 +112,7 @@
     "total": "{{count}} utilisateurs"
   },
   "logs": {
-    "title": "Journaux",
+    "title": "Journaux ( Admin IT )",
     "subtitle": "Trace d'audit des exécutions du pipeline IA",
     "timestamp": "Horodatage",
     "action": "Action",
@@ -161,5 +162,36 @@
     "emailTaken": "Cette adresse email est déjà utilisée",
     "serverError": "Erreur serveur, veuillez réessayer",
     "networkError": "Erreur réseau, vérifiez votre connexion"
+  },
+  "ai": {
+    "thinking": "L'IA est en cours d'analyse...",
+    "extractLanguage": "Extraction de la langue...",
+    "classification": "Classification du document...",
+    "tags": "Génération des tags...",
+    "progress": "{{value}}%",
+    "title": "Analyse automatique du document",
+    "typeDetected": "Type de document",
+    "languageDetected": "Langue détectée",
+    "confidence": "Fiabilité",
+    "confidenceHigh": "élevée",
+    "confidenceMedium": "moyenne",
+    "confidenceLow": "faible",
+    "reasonTitle": "Pourquoi ce résultat ?",
+    "reasonHigh": "Le document contient des éléments clairs qui permettent une identification fiable",
+    "reasonLow": "Certaines informations sont manquantes, ce qui réduit la fiabilité de l’analyse",
+    "titleProcessing": "Analyse IA en cours…",
+    "titleResult": "Analyse terminée",
+    "analyzing": "Notre agent IA analyse votre document…",
+    "step": {
+      "language": "Étape 1 / 3 — Détection de la langue…",
+      "classification": "Étape 2 / 3 — Classification du document…",
+      "tags": "Étape 3 / 3 — Extraction des mots-clés…"
+    },
+    "summaryTitle": "Ce que notre IA a trouvé",
+    "summaryText": "Notre agent IA a analysé votre document et prédit la langue {{language}} avec un taux de fiabilité de {{languagePct}}%. Il a classifié le document en tant que « {{type}} » avec une fiabilité de {{typePct}}%. Les mots-clés suivants ont été extraits : {{tags}}.",
+    "tagsExtracted": "Mots-clés extraits (vous pouvez en ajouter ou en supprimer)",
+    "addTagPlaceholder": "Ajouter un mot-clé et appuyer sur Entrée…",
+    "confirmResults": "Confirmer et enregistrer",
+    "noTags": "aucun mot-clé détecté"
   }
 }

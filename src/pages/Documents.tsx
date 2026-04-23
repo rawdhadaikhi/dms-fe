@@ -34,12 +34,14 @@ import {
 import { DeleteIcon, ViewIcon } from "@chakra-ui/icons";
 import { FiUploadCloud, FiFile, FiList, FiGrid } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { documentsService } from "../services/documents";
-import type { DocumentSummary } from "../types/api";
-import { extractErrorMessage } from "../services/api";
+import { documentsService } from "../services/documents.services.ts";
+import type { DocumentSummary, DocumentUploadResponse } from "../types/api";
+import { extractErrorMessage } from "../services/api.services.ts";
 import { DocumentDetailDrawer } from "../components/DocumentDetailDrawer";
 import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
 import { DocumentCard } from "../components/DocumentCard";
+import { AIConfirmModal } from "../components/AIConfirmModal";
+import type { AIExplanation } from "../types/ai";
 
 type ViewMode = "list" | "grid";
 const VIEW_MODE_KEY = "idms.docs.viewMode";
@@ -83,7 +85,10 @@ export default function DocumentsPage() {
   const [viewMode, setViewMode] = useState<ViewMode>(
     () => (localStorage.getItem(VIEW_MODE_KEY) as ViewMode) || "grid"
   );
-
+  const [aiStep, setAiStep] = useState<"processing" | "result" | null>(null);
+  const [aiProgress, setAiProgress] = useState(0);
+  const [aiExplanation, setAiExplanation] = useState<AIExplanation | null>(null);
+  const [pendingUpload, setPendingUpload] = useState<DocumentUploadResponse | null>(null);
   useEffect(() => {
     localStorage.setItem(VIEW_MODE_KEY, viewMode);
   }, [viewMode]);
@@ -104,19 +109,110 @@ export default function DocumentsPage() {
     void load();
   }, [load]);
 
+  const simulateProgress = (onDone: () => void) => {
+    // Progression in 3 phases over ~15 seconds
+    // Phase 1: 0→40% in 5s (language detection)
+    // Phase 2: 40→75% in 5s (classification)
+    // Phase 3: 75→95% in 5s (tags), then proceeds to "result"
+    const steps: Array<{ target: number; duration: number }> = [
+      { target: 40, duration: 5000 },
+      { target: 75, duration: 5000 },
+      { target: 95, duration: 5000 },
+    ];
+    let current = 0;
+    let stepIndex = 0;
+
+    const runStep = () => {
+      if (stepIndex >= steps.length) {
+        onDone();
+        return;
+      }
+      const { target, duration } = steps[stepIndex];
+      const start = current;
+      const startTime = performance.now();
+
+      const tick = () => {
+        const elapsed = performance.now() - startTime;
+        const ratio = Math.min(elapsed / duration, 1);
+        current = Math.round(start + (target - start) * ratio);
+        setAiProgress(current);
+        if (ratio < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          stepIndex++;
+          runStep();
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    runStep();
+  };
+
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const file = files[0];
     setUploading(true);
+    setAiStep("processing");
+    setAiProgress(0);
+
+    // started upload and simulation in parallel
+    const uploadPromise = documentsService.upload(file);
+
+    const simulationPromise = new Promise<void>((resolve) => {
+      simulateProgress(resolve);
+    });
+
     try {
-      await documentsService.upload(file);
+     // Wait for both: actual upload + 15 seconds of simulation
+      const [result] = await Promise.all([uploadPromise, simulationPromise]);
+      setPendingUpload(result);
+      setAiProgress(100);
+      setAiExplanation({
+        classification: result.prediction.type,
+        classificationConfidence: result.prediction.confidence,
+        extractedLanguage: result.language.code,
+        languageConfidence: result.language.confidence,
+        tags: result.tags.map((tg) => tg.label),
+      });
+      setAiStep("result");
+      await load();
+    } catch (err) {
+      setAiStep(null);
+      setAiProgress(0);
+      toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleConfirmAI = async () => {
+    if (!pendingUpload || !aiExplanation) {
+      setAiStep(null);
+      return;
+    }
+    try {
+      await documentsService.verify(pendingUpload.documentId, {
+        type: aiExplanation.classification ?? null,
+        languageCode: aiExplanation.extractedLanguage ?? null,
+        tags: aiExplanation.tags,
+      });
       toast({ status: "success", title: t("documents.uploaded") });
       await load();
     } catch (err) {
       toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
     } finally {
-      setUploading(false);
+      setAiStep(null);
+      setAiProgress(0);
+      setPendingUpload(null);
     }
+  };
+
+  const handleRejectAI = () => {
+    setAiStep(null);
+    setAiProgress(0);
+    setPendingUpload(null);
+    toast({ status: "info", title: t("documents.uploaded") });
   };
 
   const requestDelete = (doc: DocumentSummary) => {
@@ -417,6 +513,16 @@ export default function DocumentsPage() {
           </AlertDialogContent>
         </AlertDialogOverlay>
       </AlertDialog>
+      <AIConfirmModal
+        isOpen={aiStep !== null}
+        step={aiStep ?? "processing"}
+        progress={aiProgress}
+        explanation={aiExplanation}
+        onExplanationChange={setAiExplanation}
+        onClose={() => setAiStep(null)}
+        onConfirm={handleConfirmAI}
+        onReject={handleRejectAI}
+      />
     </Stack>
   );
 }

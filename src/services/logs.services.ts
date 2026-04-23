@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api } from "./api.services";
 import type { LogEntry, LogListResponse } from "../types/api";
 
 export const logsService = {

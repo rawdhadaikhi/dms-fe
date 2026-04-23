@@ -29,9 +29,9 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { FiCheckCircle, FiXCircle } from "react-icons/fi";
-import { logsService } from "../services/logs";
+import { logsService } from "../services/logs.services.ts";
 import type { LogEntry } from "../types/api";
-import { extractErrorMessage } from "../services/api";
+import { extractErrorMessage } from "../services/api.services.ts";
 
 const statusColor: Record<string, string> = {
   success: "green",

@@ -36,9 +36,9 @@ import {
 } from "@chakra-ui/react";
 import { CheckIcon, EditIcon, CloseIcon } from "@chakra-ui/icons";
 import { useTranslation } from "react-i18next";
-import { documentsService } from "../services/documents";
+import { documentsService } from "../services/documents.services.ts";
 import type { DocumentDetail } from "../types/api";
-import { extractErrorMessage } from "../services/api";
+import { extractErrorMessage } from "../services/api.services.ts";
 
 const TYPE_OPTIONS = ["contract", "invoice", "email", "report"];
 const LANGUAGE_OPTIONS = [
