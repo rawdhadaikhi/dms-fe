@@ -99,7 +99,18 @@
     "verifyInfo": "Ce document a une confiance IA faible. Vous pouvez corriger les prédictions manuellement.",
     "addTag": "Ajouter un tag",
     "verified": "Document vérifié",
-    "typeOptions": "report, email, contract, invoice"
+    "typeOptions": "report, email, contract, invoice",
+    "documentUpdated": "Document mis à jour avec succès",
+    "updateFailed": "Échec de la mise à jour du document",
+    "deleteFailed": "Échec de la suppression du document",
+    "confirmDeleteName": "Supprimer \"{{name}}\" ?",
+    "editDetails": "Modifier les détails du document",
+    "typePlaceholder": "Sélectionnez ou saisissez un type de document",
+    "tagPlaceholder": "Ajouter un tag",
+    "aiProcessed": "Traité par IA",
+    "fileSize": "Taille du fichier",
+    "uploadedOn": "Date d'import",
+    "noTagsAvailable": "Aucun tag disponible"
   },
   "users": {
     "title": "Utilisateurs",
@@ -161,7 +172,8 @@
     "registerFailed": "Échec de l'inscription",
     "emailTaken": "Cette adresse email est déjà utilisée",
     "serverError": "Erreur serveur, veuillez réessayer",
-    "networkError": "Erreur réseau, vérifiez votre connexion"
+    "networkError": "Erreur réseau, vérifiez votre connexion",
+    "notFound": "Document introuvable"
   },
   "ai": {
     "thinking": "L'IA est en cours d'analyse...",
@@ -193,5 +205,55 @@
     "addTagPlaceholder": "Ajouter un mot-clé et appuyer sur Entrée…",
     "confirmResults": "Confirmer et enregistrer",
     "noTags": "aucun mot-clé détecté"
-  }
+  },
+  "summarysection": {
+    "summaryTitle": "Résumé",
+  "title": "Résumé du document",
+  "subtitleDone": "Résumé généré par IA",
+  "subtitleIdle": "Obtenez un aperçu concis de ce document",
+  "tooltipCopy": "Copier le résumé",
+  "tooltipDownload": "Télécharger en .txt",
+  "btnResummarize": "Re-résumer",
+  "btnGenerate": "Générer un résumé",
+  "btnRetry": "Réessayer",
+  "toastGenerated": "Résumé généré",
+  "toastFailed": "Échec de génération du résumé",
+  "toastCopied": "Copié dans le presse-papiers",
+  "emptyTitle": "Aucun résumé pour le moment",
+  "emptyDescription": "Cliquez sur \"Générer un résumé\" pour obtenir un aperçu généré par IA de ce document.",
+  "loadingText": "Analyse du document...",
+  "errorDefault": "Une erreur est survenue. Veuillez réessayer."
+},
+"keyPoints": {
+  "title": "Points clés et actions",
+  "subtitleIdle": "Extraire les points importants et les actions",
+  "subtitleDone": "{{count}} éléments extraits",
+
+  "btnExtract": "Extraire les points clés",
+  "btnReextract": "Réextraire",
+  "btnRetry": "Réessayer",
+  "btnCopy": "Copier tous les points",
+
+  "emptyTitle": "Aucun point clé",
+  "emptyDescription": "Cliquez sur \"Extraire les points clés\" pour identifier les éléments importants.",
+
+  "loading": "Extraction des points clés…",
+
+  "toastCopied": "Points copiés",
+  "toastExtracted": "{{count}} points extraits",
+  "toastEmpty": "Extraction terminée — aucun point trouvé",
+  "toastFailed": "Échec de l'extraction",
+  "showMore": "Afficher plus",
+  "showLess": "Afficher moins"
+},
+"askAI": {
+  "title": "Poser une question à l’IA",
+  "subtitle": "Posez des questions sur \"{{name}}\"",
+  "emptyTitle": "Posez n’importe quelle question sur ce document",
+  "suggestedTitle": "Suggestions",
+  "placeholder": "Posez une question sur ce document…",
+  "enterHint": "Entrée pour envoyer",
+  "clear": "Effacer la conversation",
+  "sendError": "Échec de la réponse"
+}
 }

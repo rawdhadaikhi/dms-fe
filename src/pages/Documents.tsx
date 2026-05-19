@@ -34,10 +34,10 @@ import {
 import { DeleteIcon, ViewIcon } from "@chakra-ui/icons";
 import { FiUploadCloud, FiFile, FiList, FiGrid } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { documentsService } from "../services/documents.services.ts";
 import type { DocumentSummary, DocumentUploadResponse } from "../types/api";
 import { extractErrorMessage } from "../services/api.services.ts";
-import { DocumentDetailDrawer } from "../components/DocumentDetailDrawer";
 import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
 import { DocumentCard } from "../components/DocumentCard";
 import { AIConfirmModal } from "../components/AIConfirmModal";
@@ -63,6 +63,7 @@ function formatBytes(n: number): string {
 export default function DocumentsPage() {
   const { t, i18n } = useTranslation();
   const toast = useToast();
+  const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cardBg = useColorModeValue("white", "gray.800");
   const border = useColorModeValue("gray.200", "gray.700");
@@ -76,8 +77,6 @@ export default function DocumentsPage() {
   const [toDelete, setToDelete] = useState<DocumentSummary | null>(null);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const [detailId, setDetailId] = useState<string | null>(null);
-  const detailDisc = useDisclosure();
   const [fTypes, setFTypes] = useState<FilterOption[]>([]);
   const [fStatuses, setFStatuses] = useState<FilterOption[]>([]);
   const [fFormats, setFFormats] = useState<FilterOption[]>([]);
@@ -89,6 +88,7 @@ export default function DocumentsPage() {
   const [aiProgress, setAiProgress] = useState(0);
   const [aiExplanation, setAiExplanation] = useState<AIExplanation | null>(null);
   const [pendingUpload, setPendingUpload] = useState<DocumentUploadResponse | null>(null);
+
   useEffect(() => {
     localStorage.setItem(VIEW_MODE_KEY, viewMode);
   }, [viewMode]);
@@ -110,10 +110,6 @@ export default function DocumentsPage() {
   }, [load]);
 
   const simulateProgress = (onDone: () => void) => {
-    // Progression in 3 phases over ~15 seconds
-    // Phase 1: 0→40% in 5s (language detection)
-    // Phase 2: 40→75% in 5s (classification)
-    // Phase 3: 75→95% in 5s (tags), then proceeds to "result"
     const steps: Array<{ target: number; duration: number }> = [
       { target: 40, duration: 5000 },
       { target: 75, duration: 5000 },
@@ -156,7 +152,6 @@ export default function DocumentsPage() {
     setAiStep("processing");
     setAiProgress(0);
 
-    // started upload and simulation in parallel
     const uploadPromise = documentsService.upload(file);
 
     const simulationPromise = new Promise<void>((resolve) => {
@@ -164,7 +159,6 @@ export default function DocumentsPage() {
     });
 
     try {
-     // Wait for both: actual upload + 15 seconds of simulation
       const [result] = await Promise.all([uploadPromise, simulationPromise]);
       setPendingUpload(result);
       setAiProgress(100);
@@ -290,6 +284,7 @@ export default function DocumentsPage() {
         <Text color="gray.500">{t("documents.subtitle")}</Text>
       </Box>
 
+      {/* ── Upload dropzone ── */}
       <Box
         bg={isDragging ? "brand.50" : dropBg}
         borderWidth="2px"
@@ -333,7 +328,15 @@ export default function DocumentsPage() {
         />
       </Box>
 
-      <Box bg={cardBg} p={{ base: 3, md: 5 }} borderRadius="xl" borderWidth="1px" borderColor={border}>
+      {/* ── Document list ── */}
+      <Box
+        bg={cardBg}
+        p={{ base: 3, md: 5 }}
+        borderRadius="xl"
+        borderWidth="1px"
+        borderColor={border}
+      >
+        {/* Filters + view toggle */}
         <Flex wrap="wrap" gap={3} mb={4} align="end">
           <MultiSelectFilter
             label={t("filters.type")}
@@ -400,6 +403,7 @@ export default function DocumentsPage() {
           </ButtonGroup>
         </Flex>
 
+        {/* Content */}
         {loading ? (
           <HStack justify="center" py={10}>
             <Spinner />
@@ -414,10 +418,7 @@ export default function DocumentsPage() {
               <DocumentCard
                 key={d.id}
                 doc={d}
-                onView={() => {
-                  setDetailId(d.id);
-                  detailDisc.onOpen();
-                }}
+                onView={() => navigate(`/documents/${d.id}`)}
                 onDelete={() => requestDelete(d)}
               />
             ))}
@@ -438,7 +439,12 @@ export default function DocumentsPage() {
               </Thead>
               <Tbody>
                 {filtered.map((d) => (
-                  <Tr key={d.id}>
+                  <Tr
+                    key={d.id}
+                    cursor="pointer"
+                    _hover={{ bg: useColorModeValue("gray.50", "gray.700") }}
+                    onClick={() => navigate(`/documents/${d.id}`)}
+                  >
                     <Td maxW="250px" isTruncated>
                       <HStack>
                         <Icon as={FiFile} color="gray.400" />
@@ -462,9 +468,9 @@ export default function DocumentsPage() {
                           size="sm"
                           variant="ghost"
                           icon={<ViewIcon />}
-                          onClick={() => {
-                            setDetailId(d.id);
-                            detailDisc.onOpen();
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(`/documents/${d.id}`);
                           }}
                         />
                         <IconButton
@@ -473,7 +479,10 @@ export default function DocumentsPage() {
                           variant="ghost"
                           colorScheme="red"
                           icon={<DeleteIcon />}
-                          onClick={() => requestDelete(d)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            requestDelete(d);
+                          }}
                         />
                       </HStack>
                     </Td>
@@ -485,18 +494,7 @@ export default function DocumentsPage() {
         )}
       </Box>
 
-      <DocumentDetailDrawer
-        documentId={detailId}
-        isOpen={detailDisc.isOpen}
-        onClose={() => {
-          detailDisc.onClose();
-          setDetailId(null);
-        }}
-        onUpdated={() => {
-          void load();
-        }}
-      />
-
+      {/* ── Delete confirmation dialog ── */}
       <AlertDialog isOpen={isOpen} leastDestructiveRef={cancelRef} onClose={onClose}>
         <AlertDialogOverlay>
           <AlertDialogContent>
@@ -513,6 +511,8 @@ export default function DocumentsPage() {
           </AlertDialogContent>
         </AlertDialogOverlay>
       </AlertDialog>
+
+      {/* ── AI upload result modal ── */}
       <AIConfirmModal
         isOpen={aiStep !== null}
         step={aiStep ?? "processing"}
