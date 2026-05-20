@@ -32,7 +32,8 @@
     "documents": "Documents",
     "users": "Users",
     "logs": "Logs",
-    "settings": "Settings"
+    "settings": "Settings",
+    "smartSearch": "Smart Search"
   },
   "auth": {
     "email": "Email",
@@ -255,6 +256,48 @@
   "enterHint": "Enter to send",
   "clear": "Clear conversation",
   "sendError": "Failed to get answer"
+},
+"searchDetailsPanel": {
+  "selectedDocument": "Selected document",
+  "matchingPassage": "{{count}} matching passage",
+  "matchingPassages": "{{count}} matching passages",
+  "pageLabel": "Page",
+  "openDocumentDetails": "Open document details",
+  "untitled": "Untitled",
+  "defaultType": "document"
+},
+"smartResultCard": {
+  "matchLabel": "{{score}}% match",
+  "chunkLabel": "Chunk {{page}}",
+  "morePassage": "+{{count}} more passage",
+  "morePassages": "+{{count}} more passages",
+  "openInDocument": "Open in document"
+},
+"documentMeta": {
+  "size": "Size",
+  "uploaded": "Uploaded"
+},
+"smartSearch": {
+  "pageTitle": "Smart Search",
+  "pageSubtitle": "Ask a question or search semantically across all documents",
+  "searchPlaceholder": "e.g. What are the termination conditions for employees?",
+  "searchBtn": "Search",
+  "searchingBtn": "Searching…",
+  "tryAsking": "Try asking:",
+  "loadingText": "Searching across documents…",
+  "noResultsTitle": "No results found",
+  "noResultsDesc": "Try rephrasing your query or using different keywords.",
+  "emptyTitle": "Semantic search",
+  "emptyDesc": "Ask a question in plain language. The system finds the most relevant passages across all your documents, ranked by semantic similarity.",
+  "searchFailedTitle": "Search failed",
+  "searchFailedDesc": "Something went wrong. Please try again.",
+  "passagesMatched": "{{count}} passages",
+  "documentsMatched": "{{count}} document",
+  "documentsMatchedPlural": "{{count}} documents",
+  "matchedAcross": "matched across",
+  "sortRelevance": "Sort by relevance",
+  "sortDate": "Sort by date",
+  "sortName": "Sort by name"
 }
   
 }

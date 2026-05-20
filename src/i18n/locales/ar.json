@@ -32,7 +32,8 @@
     "documents": "الوثائق",
     "users": "المستخدمون",
     "logs": "السجلات",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "smartSearch": "البحث الذكي"
   },
   "auth": {
     "email": "البريد الإلكتروني",
@@ -255,5 +256,47 @@
   "enterHint": "Enter للإرسال",
   "clear": "مسح المحادثة",
   "sendError": "فشل في الحصول على الإجابة"
+},
+"searchDetailsPanel": {
+  "selectedDocument": "الوثيقة المحددة",
+  "matchingPassage": "{{count}} مقطع مطابق",
+  "matchingPassages": "{{count}} مقاطع مطابقة",
+  "pageLabel": "صفحة",
+  "openDocumentDetails": "فتح تفاصيل الوثيقة",
+  "untitled": "بدون عنوان",
+  "defaultType": "وثيقة"
+},
+"smartResultCard": {
+  "matchLabel": "{{score}}% تطابق",
+  "chunkLabel": "مقطع {{page}}",
+  "morePassage": "+{{count}} مقطع إضافي",
+  "morePassages": "+{{count}} مقاطع إضافية",
+  "openInDocument": "فتح داخل الوثيقة"
+},
+"documentMeta": {
+  "size": "الحجم",
+  "uploaded": "تاريخ الرفع"
+},
+"smartSearch": {
+  "pageTitle": "البحث الذكي",
+  "pageSubtitle": "اطرح سؤالًا أو ابحث دلاليًا عبر جميع الوثائق",
+  "searchPlaceholder": "مثال: ما هي شروط إنهاء عقد الموظفين؟",
+  "searchBtn": "بحث",
+  "searchingBtn": "جارٍ البحث…",
+  "tryAsking": "جرّب أن تسأل:",
+  "loadingText": "جارٍ البحث داخل الوثائق…",
+  "noResultsTitle": "لم يتم العثور على نتائج",
+  "noResultsDesc": "حاول إعادة صياغة سؤالك أو استخدام كلمات مفتاحية مختلفة.",
+  "emptyTitle": "بحث دلالي",
+  "emptyDesc": "اطرح سؤالًا بلغة طبيعية. سيقوم النظام بالعثور على أكثر المقاطع صلة عبر جميع وثائقك وترتيبها حسب التشابه الدلالي.",
+  "searchFailedTitle": "فشل البحث",
+  "searchFailedDesc": "حدث خطأ ما. الرجاء المحاولة مرة أخرى.",
+  "passagesMatched": "{{count}} مقاطع",
+  "documentsMatched": "{{count}} وثيقة",
+  "documentsMatchedPlural": "{{count}} وثائق",
+  "matchedAcross": "تمت مطابقتها عبر",
+  "sortRelevance": "ترتيب حسب الصلة",
+  "sortDate": "ترتيب حسب التاريخ",
+  "sortName": "ترتيب حسب الاسم"
 }
 }

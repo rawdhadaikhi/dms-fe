@@ -32,7 +32,8 @@
     "documents": "Documents",
     "users": "Utilisateurs",
     "logs": "Journaux",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "smartSearch": "Recherche intelligente"
   },
   "auth": {
     "email": "Adresse email",
@@ -255,5 +256,47 @@
   "enterHint": "Entrée pour envoyer",
   "clear": "Effacer la conversation",
   "sendError": "Échec de la réponse"
+},
+"searchDetailsPanel": {
+  "selectedDocument": "Document sélectionné",
+  "matchingPassage": "{{count}} passage correspondant",
+  "matchingPassages": "{{count}} passages correspondants",
+  "pageLabel": "Page",
+  "openDocumentDetails": "Ouvrir les détails du document",
+  "untitled": "Sans titre",
+  "defaultType": "document"
+},
+"smartResultCard": {
+  "matchLabel": "{{score}}% correspondance",
+  "chunkLabel": "Extrait {{page}}",
+  "morePassage": "+{{count}} passage supplémentaire",
+  "morePassages": "+{{count}} passages supplémentaires",
+  "openInDocument": "Ouvrir dans le document"
+},
+"documentMeta": {
+  "size": "Taille",
+  "uploaded": "Importé"
+},
+"smartSearch": {
+  "pageTitle": "Recherche intelligente",
+  "pageSubtitle": "Posez une question ou recherchez sémantiquement dans tous les documents",
+  "searchPlaceholder": "ex : Quelles sont les conditions de résiliation des employés ?",
+  "searchBtn": "Rechercher",
+  "searchingBtn": "Recherche…",
+  "tryAsking": "Essayez de demander :",
+  "loadingText": "Recherche dans les documents…",
+  "noResultsTitle": "Aucun résultat trouvé",
+  "noResultsDesc": "Essayez de reformuler votre requête ou d'utiliser d'autres mots-clés.",
+  "emptyTitle": "Recherche sémantique",
+  "emptyDesc": "Posez une question en langage naturel. Le système trouve les passages les plus pertinents dans tous vos documents, classés par similarité sémantique.",
+  "searchFailedTitle": "Échec de la recherche",
+  "searchFailedDesc": "Une erreur est survenue. Veuillez réessayer.",
+  "passagesMatched": "{{count}} passages",
+  "documentsMatched": "{{count}} document",
+  "documentsMatchedPlural": "{{count}} documents",
+  "matchedAcross": "correspondants dans",
+  "sortRelevance": "Trier par pertinence",
+  "sortDate": "Trier par date",
+  "sortName": "Trier par nom"
 }
 }
