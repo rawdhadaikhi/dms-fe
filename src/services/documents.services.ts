@@ -82,7 +82,7 @@ export const documentsService = {
   },
 
   async getInsights(id: string): Promise<{ insights: string }> {
-    const { data } = await api.get<{ insights: string }>(`/summarize/insights/${id}`);
+    const { data } = await api.get<{ insights: string }>(`/summarize/${id}/get-insights`);
     return data;
   },
   

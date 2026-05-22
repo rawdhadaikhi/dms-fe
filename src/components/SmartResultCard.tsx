@@ -46,9 +46,10 @@ import {
     if (!topChunk) return null;
   
     const cardBg = useColorModeValue("white", "gray.800");
+    const isSelectedBg = useColorModeValue("gray.200", "gray.700");
     const borderColor = isSelected
       ? "blue.400"
-      : useColorModeValue("gray.200", "gray.700");
+      : isSelectedBg
     const subtitleColor = useColorModeValue("gray.500", "gray.400");
     const snippetColor = useColorModeValue("gray.600", "gray.300");
   

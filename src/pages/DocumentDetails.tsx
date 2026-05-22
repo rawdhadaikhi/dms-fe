@@ -1,3 +1,4 @@
+// pages/DocumentDetailPage.tsx
 import { useEffect, useState } from "react";
 import {
   Box,
@@ -21,30 +22,29 @@ import { ArrowBackIcon, ChevronRightIcon } from "@chakra-ui/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { SummarySection } from "../components/SummarySection";
+import { SummarySection }   from "../components/SummarySection";
 import { documentsService } from "../services/documents.services";
 import { extractErrorMessage } from "../services/api.services";
 import type { DocumentDetail } from "../types/api";
 import { DocumentInfoPanel } from "../components/DocumentHeader";
 import { KeyPointsSection } from "../components/KeyPointsSection";
-import { AskAISection } from "../components/AskAiSection";
+import { AskAISection }     from "../components/AskAiSection";
 
 export default function DocumentDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const toast = useToast();
-  const { t } = useTranslation();
+  const toast    = useToast();
+  const { t }    = useTranslation();
 
-  const bg = useColorModeValue("gray.50", "gray.900");
-  const cardBg = useColorModeValue("white", "gray.800");
-  const muted = useColorModeValue("gray.500", "gray.400");
-  const border = useColorModeValue("gray.200", "gray.700");
+  const bg      = useColorModeValue("gray.50",  "gray.900");
+  const cardBg  = useColorModeValue("white",    "gray.800");
+  const muted   = useColorModeValue("gray.500", "gray.400");
+  const border  = useColorModeValue("gray.200", "gray.700");
 
-
-  const [detail, setDetail] = useState<DocumentDetail | null>(null);
-  const [summary, setSummary] = useState("");
-  const [insights, setInsights] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [detail,         setDetail]         = useState<DocumentDetail | null>(null);
+  const [summary,        setSummary]        = useState("");
+  const [insights,       setInsights]       = useState<unknown>([]);
+  const [loading,        setLoading]        = useState(true);
   const [summaryLoading, setSummaryLoading] = useState(false);
 
   useEffect(() => {
@@ -72,6 +72,13 @@ export default function DocumentDetailPage() {
       } finally {
         setSummaryLoading(false);
       }
+
+      try {
+        const insightsResponse = await documentsService.getInsights(docId);
+        setInsights(insightsResponse);
+      } catch {
+        setInsights(null);
+      }
     } catch (err) {
       toast({
         title: extractErrorMessage(err, t("errors.serverError")),
@@ -95,13 +102,17 @@ export default function DocumentDetailPage() {
 
   return (
     <Box minH="100vh" bg={bg}>
-      <Container maxW="100%" px={{ base: 4, md: 6 }} py={6}>
+      <Container
+        maxW="100%"
+        px={{ base: 3, sm: 4, md: 6 }}
+        py={{ base: 4, md: 6 }}
+      >
         {/* Breadcrumb */}
         <Breadcrumb
-          spacing={2}
+          spacing={1.5}
           separator={<ChevronRightIcon color="gray.400" />}
-          mb={6}
-          fontSize="sm"
+          mb={{ base: 4, md: 6 }}
+          fontSize={{ base: "xs", md: "sm" }}
         >
           <BreadcrumbItem>
             <BreadcrumbLink
@@ -114,13 +125,20 @@ export default function DocumentDetailPage() {
           </BreadcrumbItem>
 
           <BreadcrumbItem isCurrentPage>
-            <Text color="gray.700" fontWeight="medium" noOfLines={1} maxW="320px">
+            <Text
+              color="gray.700"
+              fontWeight="medium"
+              noOfLines={1}
+              maxW={{ base: "180px", sm: "280px", md: "420px" }}
+              fontSize={{ base: "xs", md: "sm" }}
+            >
               {detail.docName}
             </Text>
           </BreadcrumbItem>
         </Breadcrumb>
 
-        <VStack spacing={6} align="stretch">
+        <VStack spacing={{ base: 4, md: 6 }} align="stretch">
+
           {/* Document Info */}
           <DocumentInfoPanel
             detail={detail}
@@ -135,16 +153,16 @@ export default function DocumentDetailPage() {
             shadow="sm"
             border="1px solid"
             borderColor={border}
-            p={6}
+            p={{ base: 4, sm: 5, md: 6 }}
           >
-            <Heading size="sm" mb={4}>
+            <Heading size={{ base: "xs", md: "sm" }} mb={4}>
               {t("summarysection.summaryTitle")}
             </Heading>
 
             {summaryLoading ? (
-              <HStack justify="center" py={8}>
+              <HStack justify="center" py={{ base: 5, md: 8 }}>
                 <Spinner />
-                <Text>{t("common.loading")}</Text>
+                <Text fontSize={{ base: "sm", md: "md" }}>{t("common.loading")}</Text>
               </HStack>
             ) : canShowAiSections ? (
               <SummarySection
@@ -152,7 +170,6 @@ export default function DocumentDetailPage() {
                 existingSummary={summary}
                 onSummaryUpdate={(nextSummary) => {
                   setSummary(nextSummary);
-
                   setDetail((prev) =>
                     prev
                       ? {
@@ -166,7 +183,7 @@ export default function DocumentDetailPage() {
                 }}
               />
             ) : (
-              <Text color={muted}>
+              <Text color={muted} fontSize={{ base: "sm", md: "md" }}>
                 {t("documents.noAiResult")}
               </Text>
             )}
@@ -179,25 +196,19 @@ export default function DocumentDetailPage() {
             shadow="sm"
             border="1px solid"
             borderColor={border}
-            p={6}
+            p={{ base: 4, sm: 5, md: 6 }}
           >
             <KeyPointsSection
               documentId={detail.id}
               existingKeyPoints={insights}
               onKeyPointsUpdate={(nextInsights) => {
                 setInsights(nextInsights);
-
                 setDetail((prev) => {
                   if (!prev) return prev;
-
                   const nextAiResult = prev.aiResult
                     ? { ...prev.aiResult, insights: nextInsights }
                     : prev.aiResult;
-
-                  return {
-                    ...prev,
-                    aiResult: nextAiResult,
-                  };
+                  return { ...prev, aiResult: nextAiResult };
                 });
               }}
             />
@@ -210,7 +221,7 @@ export default function DocumentDetailPage() {
             shadow="sm"
             border="1px solid"
             borderColor={border}
-            p={6}
+            p={{ base: 4, sm: 5, md: 6 }}
           >
             <AskAISection
               documentId={detail.id}
@@ -223,21 +234,25 @@ export default function DocumentDetailPage() {
   );
 }
 
-/* ===================== Skeleton ===================== */
+/* ─── Skeleton ──────────────────────────────────────────────────────── */
 
 function DocumentDetailSkeleton() {
-  const bg = useColorModeValue("gray.50", "gray.900");
-  const cardBg = useColorModeValue("white", "gray.800");
+  const bg     = useColorModeValue("gray.50",  "gray.900");
+  const cardBg = useColorModeValue("white",    "gray.800");
 
   return (
     <Box minH="100vh" bg={bg}>
-      <Container maxW="100%" px={{ base: 4, md: 6 }} py={6}>
-        <Skeleton height="20px" width="220px" mb={6} borderRadius="md" />
+      <Container
+        maxW="100%"
+        px={{ base: 3, sm: 4, md: 6 }}
+        py={{ base: 4, md: 6 }}
+      >
+        <Skeleton height="20px" width={{ base: "160px", md: "220px" }} mb={{ base: 4, md: 6 }} borderRadius="md" />
 
-        <VStack spacing={6} align="stretch">
-          <Box bg={cardBg} borderRadius="xl" shadow="sm" p={6}>
-            <Skeleton height="28px" width="320px" mb={4} />
-            <HStack spacing={2} mb={6}>
+        <VStack spacing={{ base: 4, md: 6 }} align="stretch">
+          <Box bg={cardBg} borderRadius="xl" shadow="sm" p={{ base: 4, md: 6 }}>
+            <Skeleton height="28px" width={{ base: "200px", md: "320px" }} mb={4} />
+            <HStack spacing={2} mb={6} wrap="wrap">
               <Skeleton height="24px" width="70px" borderRadius="full" />
               <Skeleton height="24px" width="90px" borderRadius="full" />
               <Skeleton height="24px" width="80px" borderRadius="full" />
@@ -246,8 +261,8 @@ function DocumentDetailSkeleton() {
           </Box>
 
           {[1, 2, 3].map((i) => (
-            <Box key={i} bg={cardBg} borderRadius="xl" shadow="sm" p={6}>
-              <Skeleton height="24px" width="180px" mb={4} />
+            <Box key={i} bg={cardBg} borderRadius="xl" shadow="sm" p={{ base: 4, md: 6 }}>
+              <Skeleton height="24px" width={{ base: "140px", md: "180px" }} mb={4} />
               <SkeletonText noOfLines={4} spacing={3} />
             </Box>
           ))}
@@ -257,14 +272,26 @@ function DocumentDetailSkeleton() {
   );
 }
 
-/* ===================== Not Found ===================== */
+/* ─── Not Found ─────────────────────────────────────────────────────── */
 
 function DocumentNotFound({ onBack }: Readonly<{ onBack: () => void }>) {
   const { t } = useTranslation();
 
   return (
-    <Flex minH="100vh" align="center" justify="center" direction="column" gap={4}>
-      <Text fontSize="xl" fontWeight="semibold" color="gray.600">
+    <Flex
+      minH="100vh"
+      align="center"
+      justify="center"
+      direction="column"
+      gap={4}
+      px={4}
+    >
+      <Text
+        fontSize={{ base: "lg", md: "xl" }}
+        fontWeight="semibold"
+        color="gray.600"
+        textAlign="center"
+      >
         {t("errors.notFound")}
       </Text>
 

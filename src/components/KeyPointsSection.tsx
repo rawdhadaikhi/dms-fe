@@ -1,3 +1,4 @@
+// components/document-detail/KeyPointsSection.tsx
 import {
   Box,
   Flex,
@@ -18,7 +19,12 @@ import {
   Collapse,
 } from "@chakra-ui/react";
 
-import { CopyIcon, RepeatIcon, ChevronDownIcon, ChevronUpIcon } from "@chakra-ui/icons";
+import {
+  CopyIcon,
+  RepeatIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+} from "@chakra-ui/icons";
 import { FiList, FiZap, FiCheckSquare } from "react-icons/fi";
 import { useState, useEffect } from "react";
 import { documentsService } from "../services/documents.services";
@@ -28,7 +34,7 @@ import { useTranslation } from "react-i18next";
 
 interface InsightItem {
   category: string;
-  content:  string;
+  content: string;
   priority: number;
 }
 
@@ -46,7 +52,6 @@ const CATEGORY_CONFIG: Record<
 };
 
 const DEFAULT_VISIBLE = 3;
-
 const CATEGORY_TAG_RE = /^\[([A-Z]+)\]\s*(.+)/;
 
 /* ─── Parser ───────────────────────────────────────────────────────────── */
@@ -54,16 +59,17 @@ const CATEGORY_TAG_RE = /^\[([A-Z]+)\]\s*(.+)/;
 function parseInsightItems(value: unknown): InsightItem[] {
   if (!value) return [];
 
-  // Backend returns { items: [...] }
   if (typeof value === "object" && value !== null) {
     const obj = value as Record<string, unknown>;
 
-    // Structured items from new backend
     if (Array.isArray(obj.items)) {
       return obj.items
-        .filter((i): i is InsightItem =>
-          typeof i === "object" && i !== null &&
-          "category" in i && "content" in i
+        .filter(
+          (i): i is InsightItem =>
+            typeof i === "object" &&
+            i !== null &&
+            "category" in i &&
+            "content" in i
         )
         .map((i, idx) => ({
           category: String(i.category).toUpperCase(),
@@ -72,20 +78,15 @@ function parseInsightItems(value: unknown): InsightItem[] {
         }));
     }
 
-    // Fallback: raw insights string
-    if (typeof obj.insights === "string") {
-      return parseInsightItems(obj.insights);
-    }
+    if (typeof obj.insights === "string") return parseInsightItems(obj.insights);
   }
 
-  // Fallback: plain string with bullets
   if (typeof value === "string") {
     return value
-      .split(/\n+/)
+      .split(/\n+|(?<=\S)\s*[•·]\s*(?=\[)/)
       .map((line) => line.replace(/^[\s\-•*·]+/, "").trim())
       .filter(Boolean)
       .map((content, idx) => {
-        // Try to extract [CATEGORY] tag
         const match = CATEGORY_TAG_RE.exec(content);
         return {
           category: match ? match[1] : "GENERAL",
@@ -95,7 +96,6 @@ function parseInsightItems(value: unknown): InsightItem[] {
       });
   }
 
-  // Fallback: already parsed array
   if (Array.isArray(value)) {
     return value.map((item, idx) => {
       if (typeof item === "string") {
@@ -127,7 +127,7 @@ function parseInsightItems(value: unknown): InsightItem[] {
 /* ─── Props ───────────────────────────────────────────────────────────── */
 
 interface KeyPointsSectionProps {
-  documentId:        string;
+  documentId: string;
   existingKeyPoints?: unknown;
   onKeyPointsUpdate: (keyPoints: string[]) => void;
 }
@@ -141,8 +141,8 @@ export function KeyPointsSection({
   existingKeyPoints,
   onKeyPointsUpdate,
 }: Readonly<KeyPointsSectionProps>) {
-  const toast   = useToast();
-  const { t }   = useTranslation();
+  const toast = useToast();
+  const { t } = useTranslation();
 
   const initial = parseInsightItems(existingKeyPoints);
 
@@ -161,18 +161,17 @@ export function KeyPointsSection({
     }
   }, [existingKeyPoints]);
 
-  const sectionBorder  = useColorModeValue("gray.200", "gray.600");
-  const labelColor     = useColorModeValue("gray.600", "gray.300");
-  const iconBg         = useColorModeValue("purple.50", "rgba(139,92,246,0.12)");
-  const itemBg         = useColorModeValue("gray.50",  "gray.750");
-  const itemHoverBg    = useColorModeValue("blue.50",  "rgba(59,130,246,0.08)");
-  const textColor      = useColorModeValue("gray.800", "gray.100");
-  const headingColor   = useColorModeValue("gray.900", "white");
-  const showMoreBg     = useColorModeValue("gray.50",  "gray.750");
+  const sectionBorder = useColorModeValue("gray.200", "gray.600");
+  const labelColor    = useColorModeValue("gray.600", "gray.300");
+  const iconBg        = useColorModeValue("purple.50", "rgba(139,92,246,0.12)");
+  const itemBg        = useColorModeValue("gray.50",  "gray.750");
+  const itemHoverBg   = useColorModeValue("blue.50",  "rgba(59,130,246,0.08)");
+  const textColor     = useColorModeValue("gray.800", "gray.100");
+  const headingColor  = useColorModeValue("gray.900", "white");
+  const showMoreBg    = useColorModeValue("gray.50",  "gray.750");
 
-  // Visible items logic
   const visibleItems = showAll ? items : items.slice(0, DEFAULT_VISIBLE);
-  const hasMore      = items.length > DEFAULT_VISIBLE
+  const hasMore      = items.length > DEFAULT_VISIBLE;
   const hiddenCount  = items.length - DEFAULT_VISIBLE;
 
   /* ─── Extract ─────────────────────────────────────────────────────── */
@@ -187,7 +186,7 @@ export function KeyPointsSection({
       const parsed = parseInsightItems(result);
 
       setItems(parsed);
-      onKeyPointsUpdate(parsed.map((i) => i.content));
+      onKeyPointsUpdate(parsed.map((i) => `[${i.category}] ${i.content}`));
       setState("done");
 
       toast({
@@ -217,7 +216,11 @@ export function KeyPointsSection({
       .map((item, i) => `${i + 1}. [${item.category}] ${item.content}`)
       .join("\n");
     void navigator.clipboard.writeText(text);
-    toast({ title: t("keyPoints.toastCopied"), status: "success", duration: 1500 });
+    toast({
+      title:    t("keyPoints.toastCopied"),
+      status:   "success",
+      duration: 1500,
+    });
   };
 
   /* ─── Render ─────────────────────────────────────────────────────── */
@@ -226,17 +229,28 @@ export function KeyPointsSection({
     <VStack spacing={0} align="stretch">
 
       {/* ── Header ── */}
-      <Flex justify="space-between" align="center" mb={4}>
+      <Flex
+        justify="space-between"
+        align={{ base: "flex-start", sm: "center" }}
+        direction={{ base: "column", sm: "row" }}
+        gap={{ base: 3, sm: 0 }}
+        mb={4}
+      >
         <HStack spacing={3}>
           <Flex
-            w="36px" h="36px" borderRadius="10px"
-            bg={iconBg} align="center" justify="center"
+            w="36px"
+            h="36px"
+            borderRadius="10px"
+            bg={iconBg}
+            align="center"
+            justify="center"
+            flexShrink={0}
           >
             <Icon as={FiList} color="purple.500" boxSize={4} />
           </Flex>
 
           <VStack spacing={0} align="flex-start">
-            <Text fontWeight="700" fontSize="md" color={headingColor}>
+            <Text fontWeight="700" fontSize={{ base: "sm", md: "md" }} color={headingColor}>
               {t("keyPoints.title")}
             </Text>
             <Text fontSize="xs" color={labelColor}>
@@ -247,23 +261,32 @@ export function KeyPointsSection({
           </VStack>
         </HStack>
 
-        <HStack spacing={2}>
+        <HStack spacing={2} flexShrink={0}>
           {state === "done" && (
             <>
               <Tooltip label={t("keyPoints.btnCopy")}>
                 <IconButton
                   icon={<CopyIcon />}
                   aria-label={t("keyPoints.btnCopy")}
-                  size="sm" variant="ghost"
+                  size="sm"
+                  variant="ghost"
                   onClick={handleCopyAll}
                 />
               </Tooltip>
               <Button
                 leftIcon={<RepeatIcon />}
-                size="sm" variant="outline" colorScheme="purple"
+                size="sm"
+                variant="outline"
+                colorScheme="purple"
                 onClick={() => void handleExtract()}
               >
-                {t("keyPoints.btnReextract")}
+                {/* Shorten label on mobile */}
+                <Box display={{ base: "none", md: "inline" }}>
+                  {t("keyPoints.btnReextract")}
+                </Box>
+                <Box display={{ base: "inline", md: "none" }}>
+                  {t("keyPoints.btnReextract").split(" ")[0]}
+                </Box>
               </Button>
             </>
           )}
@@ -271,7 +294,8 @@ export function KeyPointsSection({
           {state === "idle" && (
             <Button
               leftIcon={<Icon as={FiZap} />}
-              size="sm" colorScheme="purple"
+              size="sm"
+              colorScheme="purple"
               onClick={() => void handleExtract()}
             >
               {t("keyPoints.btnExtract")}
@@ -280,7 +304,9 @@ export function KeyPointsSection({
 
           {state === "error" && (
             <Button
-              size="sm" colorScheme="red" variant="outline"
+              size="sm"
+              colorScheme="red"
+              variant="outline"
               leftIcon={<RepeatIcon />}
               onClick={() => void handleExtract()}
             >
@@ -306,8 +332,11 @@ export function KeyPointsSection({
 
       {state === "error" && (
         <Box
-          bg="red.50" border="1px solid" borderColor="red.200"
-          borderRadius="lg" p={4}
+          bg="red.50"
+          border="1px solid"
+          borderColor="red.200"
+          borderRadius="lg"
+          p={{ base: 3, md: 4 }}
         >
           <Text color="red.600" fontSize="sm">{errorMsg}</Text>
         </Box>
@@ -316,7 +345,7 @@ export function KeyPointsSection({
       {state === "done" && items.length > 0 && (
         <VStack spacing={3} align="stretch">
 
-          {/* ── Always visible items ── */}
+          {/* ── Always-visible items ── */}
           <List spacing={2}>
             {visibleItems.map((item, index) => (
               <InsightItemRow
@@ -372,8 +401,12 @@ export function KeyPointsSection({
 
       {state === "done" && items.length === 0 && (
         <Box
-          bg={itemBg} border="1px solid" borderColor={sectionBorder}
-          borderRadius="xl" p={5} textAlign="center"
+          bg={itemBg}
+          border="1px solid"
+          borderColor={sectionBorder}
+          borderRadius="xl"
+          p={5}
+          textAlign="center"
         >
           <Text fontSize="sm" color={labelColor}>
             {t("keyPoints.toastEmpty")}
@@ -385,6 +418,7 @@ export function KeyPointsSection({
 }
 
 /* ─── Insight Item Row ───────────────────────────────────────────────── */
+
 function InsightItemRow({
   item,
   index,
@@ -404,15 +438,16 @@ function InsightItemRow({
 
   return (
     <ListItem>
-      <HStack
-        spacing={3}
-        p={3}
+      <Flex
+        gap={3}
+        p={{ base: 2.5, md: 3 }}
         bg={itemBg}
         borderRadius="lg"
         border="1px solid"
         borderColor={sectionBorder}
         _hover={{ bg: itemHoverBg }}
         align="flex-start"
+        wrap="wrap"
       >
         {/* Priority number */}
         <Flex
@@ -429,21 +464,29 @@ function InsightItemRow({
           <Text fontSize="11px" fontWeight="700">{index + 1}</Text>
         </Flex>
 
-        {/* Content */}
-        <Text fontSize="sm" color={textColor} flex={1}>
+        {/* Content — grows to fill available space */}
+        <Text
+          fontSize={{ base: "xs", md: "sm" }}
+          color={textColor}
+          flex={1}
+          minW="0"           /* prevents overflow blowing out the row */
+          wordBreak="break-word"
+        >
           {item.content}
         </Text>
 
-        {/* Category badge */}
+        {/* Category badge — always on its own line on xs screens */}
         <Badge
           colorScheme={config.color}
           fontSize="10px"
           borderRadius="md"
           flexShrink={0}
+          alignSelf={{ base: "flex-end", sm: "flex-start" }}
+          mt={{ base: 1, sm: 0 }}
         >
           {config.emoji} {config.label}
         </Badge>
-      </HStack>
+      </Flex>
     </ListItem>
   );
 }
@@ -451,22 +494,26 @@ function InsightItemRow({
 /* ─── Skeleton ───────────────────────────────────────────────────────── */
 
 function KeyPointsLoadingSkeleton() {
-  const bg     = useColorModeValue("gray.100", "gray.700");
-  const border = useColorModeValue("gray.200", "gray.600");
   const { t }  = useTranslation();
+  const bg = useColorModeValue("gray.100", "gray.700");
+  const border = useColorModeValue("gray.200", "gray.600");
 
   return (
     <VStack spacing={2} align="stretch">
       <HStack spacing={3} mb={2}>
         <Spinner size="sm" color="purple.500" />
         <Text fontSize="sm" color="purple.500">
-          {t("KeyPoints.loading")}
+          {t("keyPoints.loading")}
         </Text>
       </HStack>
       {[1, 2, 3].map((i) => (
         <Box
-          key={i} h="44px" borderRadius="lg"
-          bg={bg} border="1px solid" borderColor={border}
+          key={i}
+          h={{ base: "38px", md: "44px" }}
+          borderRadius="lg"
+          bg={bg}
+          border="1px solid"
+          borderColor={border}
         />
       ))}
     </VStack>
@@ -480,17 +527,33 @@ function EmptyState({
   title,
   description,
 }: Readonly<{
-  icon:        React.ComponentType;
-  title:       string;
+  icon: React.ComponentType;
+  title: string;
   description: string;
 }>) {
   const color = useColorModeValue("gray.400", "gray.500");
 
   return (
-    <Flex direction="column" align="center" justify="center" py={10} gap={2}>
-      <Icon as={icon} boxSize={8} color={color} />
-      <Text fontWeight="600" color={color}>{title}</Text>
-      <Text fontSize="xs" color={color} textAlign="center">{description}</Text>
+    <Flex
+      direction="column"
+      align="center"
+      justify="center"
+      py={{ base: 6, md: 10 }}
+      gap={2}
+      px={4}
+    >
+      <Icon as={icon} boxSize={{ base: 6, md: 8 }} color={color} />
+      <Text fontWeight="600" color={color} fontSize="sm" textAlign="center">
+        {title}
+      </Text>
+      <Text
+        fontSize="xs"
+        color={color}
+        textAlign="center"
+        maxW={{ base: "240px", md: "320px" }}
+      >
+        {description}
+      </Text>
     </Flex>
   );
 }

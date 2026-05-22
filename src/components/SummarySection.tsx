@@ -43,10 +43,10 @@ export function SummarySection({
   const [errorMsg, setErrorMsg] = useState("");
 
   const sectionBorder = useColorModeValue("gray.200", "gray.600");
-  const labelColor = useColorModeValue("gray.600", "gray.300");
-  const summaryBg = useColorModeValue("gray.50", "gray.750");
-  const summaryText = useColorModeValue("gray.800", "gray.100");
-  const iconBg = useColorModeValue("blue.50", "rgba(59,130,246,0.12)");
+  const labelColor    = useColorModeValue("gray.600", "gray.300");
+  const summaryBg     = useColorModeValue("gray.50",  "gray.750");
+  const summaryText   = useColorModeValue("gray.800", "gray.100");
+  const iconBg        = useColorModeValue("blue.50",  "rgba(59,130,246,0.12)");
 
   const isRTL = i18n.language === "ar";
 
@@ -55,16 +55,10 @@ export function SummarySection({
     setErrorMsg("");
 
     try {
-      const result = (await documentsService.summarizeDocument(
-        documentId
-      )) as any;
+      const result = (await documentsService.summarizeDocument(documentId)) as any;
 
       setSummary(result.summary);
-
-      if (onSummaryUpdate) {
-        onSummaryUpdate(result.summary);
-      }
-
+      if (onSummaryUpdate) onSummaryUpdate(result.summary);
       setState("done");
 
       toast({
@@ -86,7 +80,6 @@ export function SummarySection({
 
   const handleCopy = () => {
     navigator.clipboard.writeText(summary);
-
     toast({
       title: t("summarysection.toastCopied"),
       status: "success",
@@ -96,18 +89,25 @@ export function SummarySection({
 
   const handleDownload = () => {
     const blob = new Blob([summary], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = window.document.createElement("a");
-    a.href = url;
-    a.download = `summary-${documentId}.txt`;
-    a.click();
+    const url  = URL.createObjectURL(blob);
+    const downloadLink    = window.document.createElement("a");
+    downloadLink.href     = url;
+    downloadLink.download = `summary-${documentId}.txt`;
+    downloadLink.click();
     URL.revokeObjectURL(url);
   };
 
   return (
     <VStack spacing={0} align="stretch" dir={isRTL ? "rtl" : "ltr"}>
+
       {/* ── Section Header ── */}
-      <Flex justify="space-between" align="center" mb={4}>
+      <Flex
+        justify="space-between"
+        align={{ base: "flex-start", sm: "center" }}
+        direction={{ base: "column", sm: "row" }}
+        gap={{ base: 3, sm: 0 }}
+        mb={4}
+      >
         <HStack spacing={3}>
           <Flex
             w="36px"
@@ -124,12 +124,11 @@ export function SummarySection({
           <VStack spacing={0} align="flex-start">
             <Text
               fontWeight="700"
-              fontSize="md"
+              fontSize={{ base: "sm", md: "md" }}
               color={useColorModeValue("gray.900", "white")}
             >
               {t("summarysection.title")}
             </Text>
-
             <Text fontSize="xs" color={labelColor}>
               {state === "done"
                 ? t("summarysection.subtitleDone")
@@ -139,7 +138,7 @@ export function SummarySection({
         </HStack>
 
         {/* Action buttons */}
-        <HStack spacing={2}>
+        <HStack spacing={2} flexShrink={0}>
           {state === "done" && (
             <>
               <Tooltip label={t("summarysection.tooltipCopy")}>
@@ -174,7 +173,13 @@ export function SummarySection({
                 borderRadius="lg"
                 onClick={handleGenerate}
               >
-                {t("summarysection.btnResummarize")}
+                {/* Full label on md+, icon-only on mobile */}
+                <Box display={{ base: "none", md: "inline" }}>
+                  {t("summarysection.btnResummarize")}
+                </Box>
+                <Box display={{ base: "inline", md: "none" }}>
+                  {t("summarysection.btnResummarize").split(" ")[0]}
+                </Box>
               </Button>
             </>
           )}
@@ -225,7 +230,7 @@ export function SummarySection({
           border="1px solid"
           borderColor="red.200"
           borderRadius="lg"
-          p={4}
+          p={{ base: 3, md: 4 }}
         >
           <Text color="red.600" fontSize="sm">
             {errorMsg || t("summarysection.errorDefault")}
@@ -239,13 +244,14 @@ export function SummarySection({
           border="1px solid"
           borderColor={sectionBorder}
           borderRadius="xl"
-          p={5}
+          p={{ base: 4, md: 5 }}
           position="relative"
         >
-          {/* Accent bar */}
+          {/* Accent bar — left in LTR, right in RTL */}
           <Box
             position="absolute"
-            left={0}
+            left={isRTL ? "auto" : 0}
+            right={isRTL ? 0 : "auto"}
             top={4}
             bottom={4}
             w="3px"
@@ -254,10 +260,11 @@ export function SummarySection({
           />
 
           <Text
-            fontSize="sm"
+            fontSize={{ base: "xs", md: "sm" }}
             lineHeight="1.85"
             color={summaryText}
-            pl={3}
+            pl={isRTL ? 0 : 3}
+            pr={isRTL ? 3 : 0}
             whiteSpace="pre-wrap"
           >
             {summary}
@@ -272,8 +279,7 @@ export function SummarySection({
 
 function SummaryLoadingSkeleton() {
   const { t } = useTranslation();
-
-  const bg = useColorModeValue("gray.100", "gray.700");
+  const bg    = useColorModeValue("gray.100", "gray.700");
 
   return (
     <Box
@@ -281,7 +287,7 @@ function SummaryLoadingSkeleton() {
       border="1px solid"
       borderColor={useColorModeValue("gray.200", "gray.600")}
       borderRadius="xl"
-      p={5}
+      p={{ base: 4, md: 5 }}
     >
       <HStack spacing={3} mb={4}>
         <Spinner size="sm" color="blue.500" />
@@ -301,7 +307,7 @@ function SummaryLoadingSkeleton() {
             sx={{
               "@keyframes shimmer": {
                 "0%,100%": { opacity: 0.5 },
-                "50%": { opacity: 1 },
+                "50%":     { opacity: 1 },
               },
               animation: `shimmer 1.4s ease-in-out ${i * 0.15}s infinite`,
             }}
@@ -330,17 +336,23 @@ function EmptyState({
       direction="column"
       align="center"
       justify="center"
-      py={10}
+      py={{ base: 6, md: 10 }}
       gap={2}
       border="1px dashed"
       borderColor={useColorModeValue("gray.200", "gray.600")}
       borderRadius="xl"
+      px={4}
     >
-      <Icon as={icon} boxSize={8} color={color} />
-      <Text fontWeight="600" color={color} fontSize="sm">
+      <Icon as={icon} boxSize={{ base: 6, md: 8 }} color={color} />
+      <Text fontWeight="600" color={color} fontSize="sm" textAlign="center">
         {title}
       </Text>
-      <Text color={color} fontSize="xs" maxW="320px" textAlign="center">
+      <Text
+        color={color}
+        fontSize="xs"
+        maxW={{ base: "240px", md: "320px" }}
+        textAlign="center"
+      >
         {description}
       </Text>
     </Flex>
