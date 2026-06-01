@@ -89,6 +89,28 @@ export const documentsService = {
   async ask(id: string, question: string): Promise<{ answer: string }> {
     const { data } = await api.post<{ answer: string }>(`/summarize/${id}/ask`, { question });
     return data;
-  }
-  
+  },
+
+    // Get file as raw text (for DOCX/TXT preview)
+  async getFileText(id: string): Promise<string> {
+    const { data } = await api.get(`/documents/${id}/file`, {
+      responseType: "arraybuffer",
+    });
+    const decoder = new TextDecoder("utf-8");
+    return decoder.decode(data);
+  },
+
+  // Get file URL (for PDF iframe)
+  getFileUrl(id: string): string {
+    return `${api.defaults.baseURL}/documents/${id}/file`;
+  },
+  getPreviewUrl(id: string): string {
+    return `${api.defaults.baseURL}/documents/${id}/preview#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
+  },
+  // async getPreviewUrl(id: string): Promise<string> {
+  //   const { data } = await api.get(`/documents/${id}/preview`, {
+  //     responseType: "blob",
+  //   });
+  //   return URL.createObjectURL(data);
+  // },
 };
