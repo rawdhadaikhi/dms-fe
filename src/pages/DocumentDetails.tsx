@@ -18,7 +18,7 @@ import {
   Spinner,
   Flex,
 } from "@chakra-ui/react";
-import { ArrowBackIcon, ChevronRightIcon } from "@chakra-ui/icons";
+import { ArrowBackIcon, ChevronRightIcon, TimeIcon } from "@chakra-ui/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -107,35 +107,54 @@ export default function DocumentDetailPage() {
         px={{ base: 3, sm: 4, md: 6 }}
         py={{ base: 4, md: 6 }}
       >
-        {/* Breadcrumb */}
-        <Breadcrumb
-          spacing={1.5}
-          separator={<ChevronRightIcon color="gray.400" />}
+        {/* ── Top bar: breadcrumb + View History button ────────────────── */}
+        <Flex
+          align={{ base: "flex-start", sm: "center" }}
+          justify="space-between"
+          direction={{ base: "column", sm: "row" }}
+          gap={{ base: 3, sm: 0 }}
           mb={{ base: 4, md: 6 }}
-          fontSize={{ base: "xs", md: "sm" }}
         >
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              onClick={() => navigate("/documents")}
-              color="gray.500"
-              _hover={{ color: "blue.500" }}
-            >
-              {t("nav.documents")}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
+          <Breadcrumb
+            spacing={1.5}
+            separator={<ChevronRightIcon color="gray.400" />}
+            fontSize={{ base: "xs", md: "sm" }}
+          >
+            <BreadcrumbItem>
+              <BreadcrumbLink
+                onClick={() => navigate("/documents")}
+                color="gray.500"
+                _hover={{ color: "blue.500" }}
+              >
+                {t("nav.documents")}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
 
-          <BreadcrumbItem isCurrentPage>
-            <Text
-              color="gray.700"
-              fontWeight="medium"
-              noOfLines={1}
-              maxW={{ base: "180px", sm: "280px", md: "420px" }}
-              fontSize={{ base: "xs", md: "sm" }}
-            >
-              {detail.docName}
-            </Text>
-          </BreadcrumbItem>
-        </Breadcrumb>
+            <BreadcrumbItem isCurrentPage>
+              <Text
+                color="gray.700"
+                fontWeight="medium"
+                noOfLines={1}
+                maxW={{ base: "180px", sm: "280px", md: "420px" }}
+                fontSize={{ base: "xs", md: "sm" }}
+              >
+                {detail.docName}
+              </Text>
+            </BreadcrumbItem>
+          </Breadcrumb>
+
+          {/* View History button — navigates to the version history page */}
+          <Button
+            leftIcon={<TimeIcon />}
+            size={{ base: "xs", md: "sm" }}
+            variant="outline"
+            // colorScheme="blue"
+            flexShrink={0}
+            onClick={() => navigate(`/documents/${id}/history`)}
+          >
+            {t("versionHistory.viewHistory", "View History")}
+          </Button>
+        </Flex>
 
         <VStack spacing={{ base: 4, md: 6 }} align="stretch">
 

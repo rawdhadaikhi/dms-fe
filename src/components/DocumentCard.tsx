@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { MouseEvent } from "react";
 import {
   Box,
   Flex,
@@ -76,16 +77,21 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
   const hoverShadow = useColorModeValue("lg", "dark-lg");
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
-
   const canThumbnail = doc.format.toLowerCase() === "pdf";
   const thumbUrl = canThumbnail ? documentsService.thumbnailUrl(doc.id, 480) : null;
   const showImage = canThumbnail && !imgError;
-
   const fmtDate = new Date(doc.uploadDate).toLocaleDateString(i18n.language, {
     year: "numeric",
     month: "short",
     day: "numeric",
   });
+
+  // helper to stop propagation before calling handler
+  const callAndStop = (e: MouseEvent, fn?: () => void) => {
+    e.stopPropagation();
+    e.preventDefault();
+    fn && fn();
+  };
 
   return (
     <Box
@@ -133,18 +139,10 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
           </Flex>
         )}
       </AspectRatio>
-
       <Box p={4} flex="1" display="flex" flexDirection="column">
-        <Text
-          fontWeight="semibold"
-          noOfLines={2}
-          title={doc.docName}
-          mb={2}
-          minH="48px"
-        >
+        <Text fontWeight="semibold" noOfLines={2} title={doc.docName} mb={2} minH="48px">
           {doc.docName}
         </Text>
-
         <HStack spacing={2} mb={3} flexWrap="wrap">
           <Badge colorScheme={statusColor[doc.status] ?? "gray"}>{doc.status}</Badge>
           {doc.type && (
@@ -158,12 +156,10 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
             </Badge>
           )}
         </HStack>
-
         <Flex fontSize="xs" color="gray.500" justify="space-between" mb={3}>
           <Text>{formatBytes(doc.size)}</Text>
           <Text>{fmtDate}</Text>
         </Flex>
-
         <HStack mt="auto" justify="flex-end" spacing={1}>
           <IconButton
             aria-label={t("documents.details")}
@@ -171,7 +167,7 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
             size="sm"
             variant="ghost"
             icon={<EditIcon />}
-            onClick={onView}
+            onClick={(e: MouseEvent) => callAndStop(e, onView)}
           />
           <IconButton
             aria-label={t("common.delete")}
@@ -180,7 +176,7 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
             variant="ghost"
             colorScheme="red"
             icon={<DeleteIcon />}
-            onClick={onDelete}
+            onClick={(e: MouseEvent) => callAndStop(e, onDelete)}
           />
         </HStack>
       </Box>

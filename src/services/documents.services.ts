@@ -8,16 +8,53 @@ import type {
 } from "../types/api";
 
 export const documentsService = {
+  // async upload(file: File, uploadedBy?: string): Promise<DocumentUploadResponse> {
+  //   const form = new FormData();
+  //   form.append("file", file);
+
+  //   // Use explicitly passed uploadedBy, or fall back to the logged-in user's email.
+  //   // The backend stores this on the document and on every version created,
+  //   // so version history shows the correct uploader permanently.
+  //   const uploader = uploadedBy ?? localStorage.getItem("idms.email") ?? undefined;
+  //   if (uploader) form.append("uploaded_by", uploader);
+
+  //   const { data } = await api.post<DocumentUploadResponse>("/documents/upload", form, {
+  //     headers: { "Content-Type": "multipart/form-data" },
+  //   });
+  //   return data;
+  // },
   async upload(file: File, uploadedBy?: string): Promise<DocumentUploadResponse> {
     const form = new FormData();
     form.append("file", file);
-    if (uploadedBy) form.append("uploaded_by", uploadedBy);
+  
+    // Robust uploader lookup — tries argument first, then stored user object, then fallback key
+    const uploadedEmailFromArg = uploadedBy ?? undefined;
+  
+    let storedUserEmail: string | undefined;
+    const storedUser = localStorage.getItem("idms.user"); // ← change this key if your auth stores user differently
+    if (storedUser) {
+      try {
+        const userObj = JSON.parse(storedUser);
+        storedUserEmail = userObj?.email;
+      } catch {
+        // ignore parse errors
+      }
+    }
+  
+    const fallbackEmail = localStorage.getItem("idms.email");
+  
+    const uploader =
+      uploadedEmailFromArg ?? storedUserEmail ?? fallbackEmail ?? undefined;
+  
+    if (uploader) {
+      form.append("uploadedBy", uploader); // ← IMPORTANT: camelCase (matches DB field)
+    }
+  
     const { data } = await api.post<DocumentUploadResponse>("/documents/upload", form, {
       headers: { "Content-Type": "multipart/form-data" },
     });
     return data;
   },
-
   async list(skip = 0, limit = 50): Promise<DocumentListResponse> {
     const { data } = await api.get<DocumentListResponse>("/documents/", {
       params: { skip, limit },
@@ -64,7 +101,6 @@ export const documentsService = {
     return data;
   },
 
-  // Generate (or re-generate) a summary
   async summarizeDocument(id: string): Promise<{ summary: string }> {
     const { data } = await api.post<{ summary: string }>(`/summarize/document/${id}`);
     console.log("Summary response:", data);
@@ -85,13 +121,12 @@ export const documentsService = {
     const { data } = await api.get<{ insights: string }>(`/summarize/${id}/get-insights`);
     return data;
   },
-  
+
   async ask(id: string, question: string): Promise<{ answer: string }> {
     const { data } = await api.post<{ answer: string }>(`/summarize/${id}/ask`, { question });
     return data;
   },
 
-    // Get file as raw text (for DOCX/TXT preview)
   async getFileText(id: string): Promise<string> {
     const { data } = await api.get(`/documents/${id}/file`, {
       responseType: "arraybuffer",
@@ -100,17 +135,11 @@ export const documentsService = {
     return decoder.decode(data);
   },
 
-  // Get file URL (for PDF iframe)
   getFileUrl(id: string): string {
     return `${api.defaults.baseURL}/documents/${id}/file`;
   },
+
   getPreviewUrl(id: string): string {
     return `${api.defaults.baseURL}/documents/${id}/preview#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
   },
-  // async getPreviewUrl(id: string): Promise<string> {
-  //   const { data } = await api.get(`/documents/${id}/preview`, {
-  //     responseType: "blob",
-  //   });
-  //   return URL.createObjectURL(data);
-  // },
 };

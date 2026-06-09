@@ -144,20 +144,19 @@ export default function DocumentsPage() {
 
     runStep();
   };
-
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const file = files[0];
     setUploading(true);
     setAiStep("processing");
     setAiProgress(0);
-
+ 
     const uploadPromise = documentsService.upload(file);
-
+ 
     const simulationPromise = new Promise<void>((resolve) => {
       simulateProgress(resolve);
     });
-
+ 
     try {
       const [result] = await Promise.all([uploadPromise, simulationPromise]);
       setPendingUpload(result);
@@ -174,12 +173,20 @@ export default function DocumentsPage() {
     } catch (err) {
       setAiStep(null);
       setAiProgress(0);
-      toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
+      // 409 = duplicate content, show as warning not error
+      const status =
+        (err as { response?: { status?: number } })?.response?.status === 409
+          ? "warning"
+          : "error";
+      toast({
+        status,
+        title: extractErrorMessage(err, t("errors.serverError")),
+      });
     } finally {
       setUploading(false);
     }
   };
-
+ 
   const handleConfirmAI = async () => {
     if (!pendingUpload || !aiExplanation) {
       setAiStep(null);
@@ -191,7 +198,21 @@ export default function DocumentsPage() {
         languageCode: aiExplanation.extractedLanguage ?? null,
         tags: aiExplanation.tags,
       });
-      toast({ status: "success", title: t("documents.uploaded") });
+ 
+      // Show different message for reupload vs new document
+      const isReupload = (pendingUpload as { isReupload?: boolean }).isReupload;
+      const newVersion = (pendingUpload as { newVersion?: string }).newVersion;
+ 
+      toast({
+        status: "success",
+        title: isReupload
+          ? t("documents.reuploaded", "New version created")
+          : t("documents.uploaded"),
+        description: isReupload && newVersion
+          ? `v${newVersion} saved`
+          : undefined,
+      });
+ 
       await load();
     } catch (err) {
       toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
@@ -201,14 +222,27 @@ export default function DocumentsPage() {
       setPendingUpload(null);
     }
   };
-
+ 
   const handleRejectAI = () => {
     setAiStep(null);
     setAiProgress(0);
+ 
+    const isReupload = (pendingUpload as { isReupload?: boolean } | null)?.isReupload;
+    const newVersion = (pendingUpload as { newVersion?: string } | null)?.newVersion;
+ 
     setPendingUpload(null);
-    toast({ status: "info", title: t("documents.uploaded") });
+ 
+    toast({
+      status: "info",
+      title: isReupload
+        ? t("documents.reuploaded", "New version created")
+        : t("documents.uploaded"),
+      description: isReupload && newVersion
+        ? `v${newVersion} saved`
+        : undefined,
+    });
   };
-
+  
   const requestDelete = (doc: DocumentSummary) => {
     setToDelete(doc);
     onOpen();

@@ -131,7 +131,7 @@ const SmartSearch: React.FC = () => {
     setSelectedResult(result);
     setActiveChunkId(result.topChunk.id);
     // On mobile, open the drawer when a result is selected
-    onOpen();
+    // onOpen();
   };
 
   const sortedResults = sortResults(results, sortKey);
