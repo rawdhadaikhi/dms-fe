@@ -81,7 +81,7 @@ export default function DocumentDetailPage() {
       }
     } catch (err) {
       toast({
-        title: extractErrorMessage(err, t("errors.serverError")),
+        title: extractErrorMessage(err, t("errors.serverError", "Server error")),
         status: "error",
         duration: 3000,
         isClosable: true,
@@ -126,7 +126,7 @@ export default function DocumentDetailPage() {
                 color="gray.500"
                 _hover={{ color: "blue.500" }}
               >
-                {t("nav.documents")}
+                {t("nav.documents", "Documents")}
               </BreadcrumbLink>
             </BreadcrumbItem>
 
@@ -148,7 +148,6 @@ export default function DocumentDetailPage() {
             leftIcon={<TimeIcon />}
             size={{ base: "xs", md: "sm" }}
             variant="outline"
-            // colorScheme="blue"
             flexShrink={0}
             onClick={() => navigate(`/documents/${id}/history`)}
           >
@@ -175,13 +174,15 @@ export default function DocumentDetailPage() {
             p={{ base: 4, sm: 5, md: 6 }}
           >
             <Heading size={{ base: "xs", md: "sm" }} mb={4}>
-              {t("summarysection.summaryTitle")}
+              {t("summarysection.summaryTitle", "Summary")}
             </Heading>
 
             {summaryLoading ? (
               <HStack justify="center" py={{ base: 5, md: 8 }}>
-                <Spinner />
-                <Text fontSize={{ base: "sm", md: "md" }}>{t("common.loading")}</Text>
+                <Spinner aria-label={t("common.loading", "Loading...")} />
+                <Text fontSize={{ base: "sm", md: "md" }}>
+                  {t("common.loading", "Loading...")}
+                </Text>
               </HStack>
             ) : canShowAiSections ? (
               <SummarySection
@@ -203,7 +204,7 @@ export default function DocumentDetailPage() {
               />
             ) : (
               <Text color={muted} fontSize={{ base: "sm", md: "md" }}>
-                {t("documents.noAiResult")}
+                {t("documents.noAiResult", "AI analysis not available for this document.")}
               </Text>
             )}
           </Box>
@@ -311,11 +312,11 @@ function DocumentNotFound({ onBack }: Readonly<{ onBack: () => void }>) {
         color="gray.600"
         textAlign="center"
       >
-        {t("errors.notFound")}
+        {t("errors.notFound", "Document not found.")}
       </Text>
 
       <Button leftIcon={<ArrowBackIcon />} onClick={onBack} variant="outline">
-        {t("common.cancel")}
+        {t("common.back", "Back to document")}
       </Button>
     </Flex>
   );

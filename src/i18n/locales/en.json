@@ -298,6 +298,31 @@
   "sortRelevance": "Sort by relevance",
   "sortDate": "Sort by date",
   "sortName": "Sort by name"
+},
+"versionHistory": {
+  "title": "Version history",
+  "viewHistory": "View History",
+  "restore": "Restore this version",
+  "showChanges": "Show changes",
+  "currentVersion": "Current version",
+  "nameVersion": "Name this version",
+  "namePlaceholder": "e.g. Final version",
+  "delete": "Delete version",
+  "noVersions": "No versions yet",
+  "noVersionsFilter": "No versions match this filter",
+  "restored": "restored",
+  "words": "words",
+  "chars": "chars",
+  "loadingContent": "Loading content...",
+  "selectPrompt": "Select a version to preview its content",
+  "contentUnavailable": "Content unavailable for this version.",
+  "bannerRestored": "{{label}} — this version is now current.",
+  "bannerSnapshot": "Viewing version {{number}}{{label}}. Read-only snapshot.",
+  "filters": {
+    "all": "All versions",
+    "manual": "Named only",
+    "auto": "Auto-saved"
+  }
 }
-  
+
 }

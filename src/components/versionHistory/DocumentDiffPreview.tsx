@@ -3,6 +3,7 @@ import {
   Box, Text, VStack, Divider, Flex, Badge, Spinner,
   useColorModeValue,
 } from "@chakra-ui/react";
+import { useTranslation } from "react-i18next";
 import type { VersionDetail, DiffLine } from "../../types/versionHistory";
 
 // ── Diff line renderer ────────────────────────────────────────────────────────
@@ -58,6 +59,7 @@ function DiffLineItem({ line }: { line: DiffLine }) {
 // ── Version banner ────────────────────────────────────────────────────────────
 
 function VersionBanner({ version }: { version: VersionDetail }) {
+  const { t } = useTranslation();
   const bg     = useColorModeValue("blue.50",  "blue.900");
   const color  = useColorModeValue("blue.700", "blue.200");
   const border = useColorModeValue("blue.200", "blue.700");
@@ -71,8 +73,14 @@ function VersionBanner({ version }: { version: VersionDetail }) {
       borderRadius="md" px={4} py={2} mb={5}>
       <Text fontSize="12px" color={color} fontWeight="500">
         {isRestored
-          ? `${version.label} — this version is now current.`
-          : `Viewing version ${version.versionNumber}${version.label ? ` — ${version.label}` : ""}. Read-only snapshot.`
+          ? t("versionHistory.bannerRestored", "{{label}} — this version is now current.", { label: version.label })
+          : t("versionHistory.bannerSnapshot",
+              "Viewing version {{number}}{{label}}. Read-only snapshot.",
+              {
+                number: version.versionNumber,
+                label: version.label ? ` — ${version.label}` : "",
+              }
+            )
         }
       </Text>
     </Box>
@@ -98,11 +106,14 @@ function PlainTextContent({ text }: { text: string }) {
 // ── Loading skeleton ──────────────────────────────────────────────────────────
 
 function ContentLoading() {
+  const { t } = useTranslation();
   const color = useColorModeValue("gray.400", "gray.500");
   return (
     <Flex align="center" justify="center" py={12} gap={3}>
       <Spinner size="sm" color="blue.400" />
-      <Text fontSize="13px" color={color}>Loading content...</Text>
+      <Text fontSize="13px" color={color}>
+        {t("versionHistory.loadingContent", "Loading content...")}
+      </Text>
     </Flex>
   );
 }
@@ -110,11 +121,12 @@ function ContentLoading() {
 // ── Empty state ───────────────────────────────────────────────────────────────
 
 function EmptyState() {
+  const { t } = useTranslation();
   const color = useColorModeValue("gray.400", "gray.500");
   return (
     <Flex align="center" justify="center" minH="400px">
       <Text fontSize="sm" color={color}>
-        Select a version to preview its content
+        {t("versionHistory.selectPrompt", "Select a version to preview its content")}
       </Text>
     </Flex>
   );
@@ -135,11 +147,12 @@ export default function DocumentDiffPreview({
   plainContent,
   contentLoading,
 }: DocumentDiffPreviewProps) {
+  const { t } = useTranslation();
+
   const pageBg      = useColorModeValue("white",    "gray.800");
   const border      = useColorModeValue("gray.200", "gray.700");
   const textPrimary = useColorModeValue("gray.800", "gray.100");
   const textMuted   = useColorModeValue("gray.500", "gray.400");
-  // ✅ Hoisted — no longer inside .map()
   const cleanTextColor = useColorModeValue("gray.700", "gray.300");
 
   if (!version) return <EmptyState />;
@@ -148,7 +161,7 @@ export default function DocumentDiffPreview({
   const hasDiff         = version.diff.length > 0;
   const isRestored      = (version.label ?? "").startsWith("Restored from");
 
-  const showPlainText       = version.isCurrent || isRestored || !hasDiff;
+  const showPlainText        = version.isCurrent || isRestored || !hasDiff;
   const renderDiffHighlights = !showPlainText && showDiff && hasDiff;
 
   return (
@@ -176,7 +189,7 @@ export default function DocumentDiffPreview({
         )}
         {version.isCurrent && (
           <Badge colorScheme="green" variant="solid" fontSize="10px" px={2} borderRadius="full">
-            Current
+            {t("versionHistory.currentVersion", "Current")}
           </Badge>
         )}
       </Flex>
@@ -188,9 +201,9 @@ export default function DocumentDiffPreview({
         })}
         {version.author.name && ` · ${version.author.name}`}
         {" · "}
-        {version.wordCount.toLocaleString()} words
+        {version.wordCount.toLocaleString()} {t("versionHistory.words", "words")}
         {" · "}
-        {version.charCount.toLocaleString()} chars
+        {version.charCount.toLocaleString()} {t("versionHistory.chars", "chars")}
       </Text>
 
       <Divider borderColor={border} mb={6} />
@@ -205,23 +218,20 @@ export default function DocumentDiffPreview({
           <PlainTextContent text={plainContent!} />
         ) : (
           <Text fontSize="13px" color={textMuted}>
-            Content unavailable for this version.
+            {t("versionHistory.contentUnavailable", "Content unavailable for this version.")}
           </Text>
         )
       ) : renderDiffHighlights ? (
-        // Diff view — with highlights
         <VStack align="stretch" spacing={1}>
           {version.diff.map((line, i) => (
             <DiffLineItem key={i} line={line} />
           ))}
         </VStack>
       ) : (
-        // Clean view — historical, diff off, non-deletion lines only
         <VStack align="stretch" spacing={1}>
           {version.diff
             .filter((l) => l.type !== "deletion")
             .map((line, i) => (
-              // ✅ Uses hoisted cleanTextColor — no Hook inside map
               <Text key={i} fontSize="14px" lineHeight={1.85} color={cleanTextColor}>
                 {line.content}
               </Text>

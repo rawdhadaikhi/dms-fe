@@ -30,12 +30,6 @@ interface VersionSidebarProps {
   onToggleDiff:   () => void;
 }
 
-const FILTER_LABELS: Record<VersionFilter, string> = {
-  all:    "All versions",
-  manual: "Named only",
-  auto:   "Auto-saved",
-};
-
 // ── Inner panel ───────────────────────────────────────────────────────────────
 
 function SidebarContent({
@@ -57,6 +51,14 @@ function SidebarContent({
   const border      = useColorModeValue("gray.200", "gray.700");
   const textPrimary = useColorModeValue("gray.800", "gray.100");
   const textMuted   = useColorModeValue("gray.500", "gray.400");
+
+  // Moved inside the component so t() is in scope and labels re-render on language change.
+  // Previously this was a module-level const with hardcoded strings.
+  const FILTER_LABELS: Record<VersionFilter, string> = {
+    all:    t("versionHistory.filters.all",    "All versions"),
+    manual: t("versionHistory.filters.manual", "Named only"),
+    auto:   t("versionHistory.filters.auto",   "Auto-saved"),
+  };
 
   return (
     /*
@@ -119,8 +121,8 @@ function SidebarContent({
           {groups.length === 0 ? (
             <Text fontSize="12px" color={textMuted} textAlign="center" py={8}>
               {activeFilter === "all"
-                ? t("versionHistory.noVersions", "No versions yet")
-                : "No versions match this filter"}
+                ? t("versionHistory.noVersions",       "No versions yet")
+                : t("versionHistory.noVersionsFilter", "No versions match this filter")}
             </Text>
           ) : (
             groups.map((group, i) => (
@@ -172,6 +174,7 @@ export default function VersionSidebar({
   onClose,
   ...props
 }: VersionSidebarProps) {
+  const { t } = useTranslation();
   const isMobile = useBreakpointValue({ base: true, md: false });
   const border   = useColorModeValue("gray.200", "gray.700");
 
@@ -180,7 +183,7 @@ export default function VersionSidebar({
       <Drawer isOpen={isOpen} placement="right" onClose={onClose ?? (() => {})} size="xs">
         <DrawerOverlay />
         <DrawerContent maxW="320px">
-          <DrawerCloseButton />
+          <DrawerCloseButton aria-label={t("common.close", "Close")} />
           <Box h="full" pt={8}>
             <SidebarContent {...props} />
           </Box>

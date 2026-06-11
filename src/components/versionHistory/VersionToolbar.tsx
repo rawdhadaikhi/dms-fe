@@ -18,7 +18,7 @@ interface VersionToolbarProps {
   selectedVersion: VersionDetail | null;
   onBack:          () => void;
   onRestore:       (id: string) => Promise<void>;
-  onOpenSidebar?:  () => void;   // mobile: open sidebar drawer
+  onOpenSidebar?:  () => void;
   isSidebarOpen?:  boolean;
 }
 
@@ -30,8 +30,8 @@ export default function VersionToolbar({
   onOpenSidebar,
   isSidebarOpen,
 }: VersionToolbarProps) {
-  const { t }     = useTranslation();
-  const isMobile  = useBreakpointValue({ base: true, md: false });
+  const { t }    = useTranslation();
+  const isMobile = useBreakpointValue({ base: true, md: false });
 
   const bg          = useColorModeValue("white",    "gray.800");
   const border      = useColorModeValue("gray.200", "gray.700");
@@ -61,7 +61,7 @@ export default function VersionToolbar({
           isDisabled={isMobile}
         >
           <IconButton
-            aria-label={t("common.back", "Back")}
+            aria-label={t("common.back", "Back to document")}
             icon={<ArrowBackIcon />}
             size="sm"
             variant="ghost"
@@ -95,7 +95,7 @@ export default function VersionToolbar({
 
       {/* ── Right: restore btn (desktop/tablet) + sidebar toggle (mobile) */}
       <Flex flex={1} justify="flex-end" gap={2} align="center">
-        {/* Restore button — desktop/tablet only, shown when non-current */}
+        {/* Restore button — desktop/tablet only */}
         {isNonCurrent && (
           <Button
             leftIcon={<FiRotateCcw size={13} />}
@@ -114,7 +114,7 @@ export default function VersionToolbar({
         {/* Mobile: small restore icon button */}
         {isNonCurrent && (
           <IconButton
-            aria-label={t("versionHistory.restore", "Restore")}
+            aria-label={t("versionHistory.restore", "Restore this version")}
             icon={<FiRotateCcw size={14} />}
             size="sm"
             colorScheme="blue"
@@ -126,7 +126,7 @@ export default function VersionToolbar({
 
         {/* Mobile: sidebar toggle button */}
         <IconButton
-          aria-label="Toggle version history"
+          aria-label={t("versionHistory.title", "Version history")}
           icon={<HamburgerIcon />}
           size="sm"
           variant={isSidebarOpen ? "solid" : "ghost"}

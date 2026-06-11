@@ -63,8 +63,10 @@ export default function DocumentVersionHistoryPage() {
   if (loading) {
     return (
       <Flex h="100%" align="center" justify="center" gap={3} bg={pageBg}>
-        <Spinner size="md" color="blue.500" />
-        <Text fontSize="sm" color={mutedColor}>{t("common.loading")}</Text>
+        <Spinner size="md" color="blue.500" aria-label={t("common.loading", "Loading...")} />
+        <Text fontSize="sm" color={mutedColor}>
+          {t("common.loading", "Loading...")}
+        </Text>
       </Flex>
     );
   }
@@ -106,7 +108,11 @@ export default function DocumentVersionHistoryPage() {
               bg="blackAlpha.100"
               zIndex={1}
             >
-              <Spinner size="md" color="blue.500" />
+              <Spinner
+                size="md"
+                color="blue.500"
+                aria-label={t("common.loadingDetail", "Loading version...")}
+              />
             </Flex>
           )}
 

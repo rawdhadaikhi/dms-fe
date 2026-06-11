@@ -298,5 +298,30 @@
   "sortRelevance": "ترتيب حسب الصلة",
   "sortDate": "ترتيب حسب التاريخ",
   "sortName": "ترتيب حسب الاسم"
+},
+"versionHistory": {
+  "title": "سجل الإصدارات",
+  "viewHistory": "عرض السجل",
+  "restore": "استعادة هذا الإصدار",
+  "showChanges": "إظهار التغييرات",
+  "currentVersion": "الإصدار الحالي",
+  "nameVersion": "تسمية هذا الإصدار",
+  "namePlaceholder": "مثال: النسخة النهائية",
+  "delete": "حذف الإصدار",
+  "noVersions": "لا توجد إصدارات بعد",
+  "noVersionsFilter": "لا توجد إصدارات تطابق هذا الفلتر",
+  "restored": "مُستعادة",
+  "words": "كلمة",
+  "chars": "حرف",
+  "loadingContent": "جارٍ تحميل المحتوى...",
+  "selectPrompt": "اختر إصداراً لمعاينة محتواه",
+  "contentUnavailable": "المحتوى غير متاح لهذا الإصدار.",
+  "bannerRestored": "{{label}} — هذا الإصدار هو الحالي الآن.",
+  "bannerSnapshot": "عرض الإصدار {{number}}{{label}}. لقطة للقراءة فقط.",
+  "filters": {
+    "all": "جميع الإصدارات",
+    "manual": "المسمّاة فقط",
+    "auto": "الحفظ التلقائي"
+  }
 }
 }

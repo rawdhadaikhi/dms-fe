@@ -298,5 +298,30 @@
   "sortRelevance": "Trier par pertinence",
   "sortDate": "Trier par date",
   "sortName": "Trier par nom"
+},
+"versionHistory": {
+  "title": "Historique des versions",
+  "viewHistory": "Voir l'historique",
+  "restore": "Restaurer cette version",
+  "showChanges": "Afficher les modifications",
+  "currentVersion": "Version actuelle",
+  "nameVersion": "Nommer cette version",
+  "namePlaceholder": "ex. Version finale",
+  "delete": "Supprimer la version",
+  "noVersions": "Aucune version pour l'instant",
+  "noVersionsFilter": "Aucune version ne correspond à ce filtre",
+  "restored": "restaurée",
+  "words": "mots",
+  "chars": "car.",
+  "loadingContent": "Chargement du contenu...",
+  "selectPrompt": "Sélectionnez une version pour prévisualiser son contenu",
+  "contentUnavailable": "Contenu indisponible pour cette version.",
+  "bannerRestored": "{{label}} — cette version est maintenant active.",
+  "bannerSnapshot": "Affichage de la version {{number}}{{label}}. Instantané en lecture seule.",
+  "filters": {
+    "all": "Toutes les versions",
+    "manual": "Nommées uniquement",
+    "auto": "Sauvegarde auto"
+  }
 }
 }

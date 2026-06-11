@@ -298,5 +298,30 @@
   "sortRelevance": "関連度で並び替え",
   "sortDate": "日付で並び替え",
   "sortName": "名前で並び替え"
+},
+"versionHistory": {
+  "title": "バージョン履歴",
+  "viewHistory": "履歴を表示",
+  "restore": "このバージョンを復元",
+  "showChanges": "変更を表示",
+  "currentVersion": "現在のバージョン",
+  "nameVersion": "このバージョンに名前を付ける",
+  "namePlaceholder": "例：最終版",
+  "delete": "バージョンを削除",
+  "noVersions": "バージョンはまだありません",
+  "noVersionsFilter": "このフィルターに一致するバージョンはありません",
+  "restored": "復元済み",
+  "words": "語",
+  "chars": "字",
+  "loadingContent": "コンテンツを読み込み中...",
+  "selectPrompt": "バージョンを選択してコンテンツをプレビュー",
+  "contentUnavailable": "このバージョンのコンテンツは利用できません。",
+  "bannerRestored": "{{label}} — このバージョンが現在のバージョンになりました。",
+  "bannerSnapshot": "バージョン {{number}}{{label}} を表示中。読み取り専用のスナップショットです。",
+  "filters": {
+    "all": "すべてのバージョン",
+    "manual": "名前付きのみ",
+    "auto": "自動保存"
+  }
 }
 }
