@@ -33,7 +33,9 @@
     "users": "المستخدمون",
     "logs": "السجلات",
     "settings": "الإعدادات",
-    "smartSearch": "البحث الذكي"
+    "smartSearch": "البحث الذكي",
+    "workflows": "سير العمل",
+    "notifications": "الإشعارات"
   },
   "auth": {
     "email": "البريد الإلكتروني",
@@ -323,5 +325,136 @@
     "manual": "المسمّاة فقط",
     "auto": "الحفظ التلقائي"
   }
-}
+},
+"workflows": {
+    "title": "سير العمل",
+    "subtitle": "إدارة خطوط الموافقة للمستندات",
+    "startWorkflow": "بدء سير عمل",
+    "noWorkflows": "لا يوجد سير عمل بعد",
+    "noWorkflowsDesc": "ابدأ سير عمل على أي مستند لتوجيهه عبر خط موافقة.",
+    "status": {
+      "in_progress": "قيد التنفيذ",
+      "completed": "مكتمل",
+      "rejected": "مرفوض",
+      "cancelled": "ملغى"
+    },
+    "stepStatus": {
+      "pending": "في الانتظار",
+      "in_progress": "قيد التنفيذ",
+      "approved": "موافق عليه",
+      "rejected": "مرفوض"
+    },
+    "stats": {
+      "total": "الإجمالي",
+      "pending": "يحتاج إجراء",
+      "completed": "مكتملة",
+      "rejected": "مرفوضة"
+    },
+    "card": {
+      "startedOn": "بدأ بتاريخ {{date}}",
+      "dueOn": "الموعد النهائي {{date}}",
+      "step": "الخطوة {{current}} من {{total}}",
+      "initiatedBy": "بدأه {{email}}"
+    },
+    "detail": {
+      "pipeline": "خط الموافقة",
+      "activity": "النشاط",
+      "currentStep": "الخطوة الحالية",
+      "assignedTo": "مُسند إلى",
+      "dueDate": "تاريخ الاستحقاق",
+      "stepType": "نوع الخطوة",
+      "noAssignee": "لا يوجد مُكلَّف",
+      "commentPlaceholder": "أضف تعليقاً (اختياري)…",
+      "approveBtn": "موافقة",
+      "rejectBtn": "رفض",
+      "requestChangesBtn": "طلب تعديلات",
+      "cancelWorkflow": "إلغاء سير العمل",
+      "cancelReason": "سبب الإلغاء (اختياري)",
+      "cancelConfirm": "هل تريد إلغاء سير العمل هذا؟",
+      "cancelSuccess": "تم إلغاء سير العمل",
+      "actionSuccess": "تم تقديم الإجراء بنجاح",
+      "actionFailed": "فشل تقديم الإجراء",
+      "notAssigned": "أنت غير مُكلَّف بهذه الخطوة",
+      "alreadyActed": "تم اتخاذ إجراء بالفعل على هذه الخطوة",
+      "rejectionReason": "سبب الرفض",
+      "completedOn": "اكتمل بتاريخ {{date}}",
+      "back": "العودة إلى سير العمل"
+    },
+    "start": {
+      "title": "بدء سير عمل",
+      "workflowName": "اسم سير العمل",
+      "workflowNamePlaceholder": "مثال: موافقة العقد — الربع الرابع 2024",
+      "selectTemplate": "اختر قالباً",
+      "selectTemplatePlaceholder": "اختر قالباً…",
+      "assignees": "المُكلَّفون",
+      "assignStep": "تعيين الخطوة {{step}}",
+      "assignPlaceholder": "البريد الإلكتروني أو معرف المستخدم",
+      "overallDueDate": "الموعد النهائي الكلي (اختياري)",
+      "submit": "بدء سير العمل",
+      "success": "تم بدء سير العمل بنجاح",
+      "failed": "فشل بدء سير العمل"
+    }
+  },
+  "templates": {
+    "title": "قوالب سير العمل",
+    "subtitle": "نماذج خطوط قابلة لإعادة الاستخدام — للمسؤول فقط",
+    "newTemplate": "قالب جديد",
+    "noTemplates": "لا توجد قوالب بعد",
+    "noTemplatesDesc": "أنشئ قالباً لتحديد خط موافقة قابل لإعادة الاستخدام.",
+    "steps": "{{count}} خطوة",
+    "steps_plural": "{{count}} خطوات",
+    "useTemplate": "استخدام القالب",
+    "edit": "تعديل",
+    "deactivate": "تعطيل",
+    "deactivateConfirm": "تعطيل هذا القالب؟ لن تتأثر سير العمل الموجودة.",
+    "deactivateSuccess": "تم تعطيل القالب",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "form": {
+      "createTitle": "إنشاء قالب",
+      "editTitle": "تعديل القالب",
+      "name": "اسم القالب",
+      "namePlaceholder": "مثال: موافقة العقد",
+      "description": "الوصف (اختياري)",
+      "descriptionPlaceholder": "صف متى تستخدم هذا القالب…",
+      "steps": "الخطوات",
+      "addStep": "إضافة خطوة",
+      "removeStep": "حذف",
+      "stepName": "اسم الخطوة",
+      "stepNamePlaceholder": "مثال: المراجعة القانونية",
+      "deadlineDays": "المهلة (بالأيام)",
+      "saveTemplate": "حفظ القالب",
+      "createSuccess": "تم إنشاء القالب",
+      "updateSuccess": "تم تحديث القالب",
+      "failed": "فشل حفظ القالب"
+    }
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "allRead": "تمت القراءة ✓",
+    "noNotifications": "لا توجد إشعارات",
+    "noNotificationsDesc": "أنت على اطلاع بكل شيء.",
+    "tabs": {
+      "all": "الكل",
+      "unread": "غير مقروء",
+      "urgent": "عاجل"
+    },
+    "types": {
+      "approval_request": "موافقة مطلوبة",
+      "workflow_completed": "سير العمل مكتمل",
+      "workflow_rejected": "سير العمل مرفوض",
+      "workflow_cancelled": "سير العمل ملغى",
+      "step_approved": "تمت الموافقة على الخطوة",
+      "step_rejected": "تم رفض الخطوة",
+      "deadline_approaching": "الموعد النهائي قريب",
+      "deadline_overdue": "متأخر"
+    },
+    "timeAgo": {
+      "justNow": "الآن",
+      "minutesAgo": "منذ {{count}} دقيقة",
+      "hoursAgo": "منذ {{count}} ساعة",
+      "daysAgo": "منذ {{count}} يوم"
+    }
+  }
 }

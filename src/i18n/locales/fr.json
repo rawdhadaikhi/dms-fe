@@ -33,7 +33,9 @@
     "users": "Utilisateurs",
     "logs": "Journaux",
     "settings": "Paramètres",
-    "smartSearch": "Recherche intelligente"
+    "smartSearch": "Recherche intelligente",
+    "workflows": "Flux de travail",
+    "notifications": "Notifications"
   },
   "auth": {
     "email": "Adresse email",
@@ -323,5 +325,136 @@
     "manual": "Nommées uniquement",
     "auto": "Sauvegarde auto"
   }
-}
+},
+"workflows": {
+    "title": "Flux de travail",
+    "subtitle": "Gérez les pipelines d'approbation de vos documents",
+    "startWorkflow": "Démarrer un flux",
+    "noWorkflows": "Aucun flux de travail",
+    "noWorkflowsDesc": "Démarrez un flux sur n'importe quel document pour le soumettre à un pipeline d'approbation.",
+    "status": {
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "rejected": "Rejeté",
+      "cancelled": "Annulé"
+    },
+    "stepStatus": {
+      "pending": "En attente",
+      "in_progress": "En cours",
+      "approved": "Approuvé",
+      "rejected": "Rejeté"
+    },
+    "stats": {
+      "total": "Total",
+      "pending": "Action requise",
+      "completed": "Terminés",
+      "rejected": "Rejetés"
+    },
+    "card": {
+      "startedOn": "Démarré le {{date}}",
+      "dueOn": "Échéance {{date}}",
+      "step": "Étape {{current}} sur {{total}}",
+      "initiatedBy": "Démarré par {{email}}"
+    },
+    "detail": {
+      "pipeline": "Pipeline d'approbation",
+      "activity": "Activité",
+      "currentStep": "Étape en cours",
+      "assignedTo": "Assigné à",
+      "dueDate": "Date d'échéance",
+      "stepType": "Type d'étape",
+      "noAssignee": "Aucun responsable",
+      "commentPlaceholder": "Ajouter un commentaire (optionnel)…",
+      "approveBtn": "Approuver",
+      "rejectBtn": "Rejeter",
+      "requestChangesBtn": "Demander des modifications",
+      "cancelWorkflow": "Annuler le flux",
+      "cancelReason": "Raison de l'annulation (optionnel)",
+      "cancelConfirm": "Annuler ce flux de travail ?",
+      "cancelSuccess": "Flux annulé",
+      "actionSuccess": "Action soumise avec succès",
+      "actionFailed": "Échec de la soumission de l'action",
+      "notAssigned": "Vous n'êtes pas assigné à cette étape",
+      "alreadyActed": "Cette étape a déjà été traitée",
+      "rejectionReason": "Motif du rejet",
+      "completedOn": "Terminé le {{date}}",
+      "back": "Retour aux flux"
+    },
+    "start": {
+      "title": "Démarrer un flux de travail",
+      "workflowName": "Nom du flux",
+      "workflowNamePlaceholder": "ex. Approbation contrat — T4 2024",
+      "selectTemplate": "Sélectionner un modèle",
+      "selectTemplatePlaceholder": "Choisir un modèle…",
+      "assignees": "Responsables",
+      "assignStep": "Assigner l'étape {{step}}",
+      "assignPlaceholder": "Email ou ID de l'utilisateur",
+      "overallDueDate": "Date d'échéance globale (optionnel)",
+      "submit": "Démarrer le flux",
+      "success": "Flux de travail démarré avec succès",
+      "failed": "Échec du démarrage du flux"
+    }
+  },
+  "templates": {
+    "title": "Modèles de flux",
+    "subtitle": "Blueprints de pipelines réutilisables — admin uniquement",
+    "newTemplate": "Nouveau modèle",
+    "noTemplates": "Aucun modèle",
+    "noTemplatesDesc": "Créez un modèle pour définir un pipeline d'approbation réutilisable.",
+    "steps": "{{count}} étape",
+    "steps_plural": "{{count}} étapes",
+    "useTemplate": "Utiliser ce modèle",
+    "edit": "Modifier",
+    "deactivate": "Désactiver",
+    "deactivateConfirm": "Désactiver ce modèle ? Les flux existants ne seront pas affectés.",
+    "deactivateSuccess": "Modèle désactivé",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "form": {
+      "createTitle": "Créer un modèle",
+      "editTitle": "Modifier le modèle",
+      "name": "Nom du modèle",
+      "namePlaceholder": "ex. Approbation de contrat",
+      "description": "Description (optionnel)",
+      "descriptionPlaceholder": "Décrivez quand utiliser ce modèle…",
+      "steps": "Étapes",
+      "addStep": "Ajouter une étape",
+      "removeStep": "Supprimer",
+      "stepName": "Nom de l'étape",
+      "stepNamePlaceholder": "ex. Révision juridique",
+      "deadlineDays": "Délai (jours)",
+      "saveTemplate": "Enregistrer le modèle",
+      "createSuccess": "Modèle créé",
+      "updateSuccess": "Modèle mis à jour",
+      "failed": "Échec de l'enregistrement du modèle"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Tout marquer comme lu",
+    "allRead": "Tout lu ✓",
+    "noNotifications": "Aucune notification",
+    "noNotificationsDesc": "Vous êtes à jour.",
+    "tabs": {
+      "all": "Tout",
+      "unread": "Non lus",
+      "urgent": "Urgent"
+    },
+    "types": {
+      "approval_request": "Approbation requise",
+      "workflow_completed": "Flux terminé",
+      "workflow_rejected": "Flux rejeté",
+      "workflow_cancelled": "Flux annulé",
+      "step_approved": "Étape approuvée",
+      "step_rejected": "Étape rejetée",
+      "deadline_approaching": "Échéance proche",
+      "deadline_overdue": "En retard"
+    },
+    "timeAgo": {
+      "justNow": "À l'instant",
+      "minutesAgo": "Il y a {{count}} min",
+      "hoursAgo": "Il y a {{count}} h",
+      "daysAgo": "Il y a {{count}} j"
+    }
+  }
 }

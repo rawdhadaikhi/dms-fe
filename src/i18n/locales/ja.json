@@ -33,7 +33,9 @@
     "users": "ユーザー",
     "logs": "ログ",
     "settings": "設定",
-    "smartSearch": "スマート検索"
+    "smartSearch": "スマート検索",
+    "workflows": "ワークフロー",
+    "notifications": "通知"
   },
   "auth": {
     "email": "メールアドレス",
@@ -322,6 +324,137 @@
     "all": "すべてのバージョン",
     "manual": "名前付きのみ",
     "auto": "自動保存"
+  }
+},
+"workflows": {
+  "title": "ワークフロー",
+  "subtitle": "文書の承認パイプラインを管理する",
+  "startWorkflow": "ワークフローを開始",
+  "noWorkflows": "ワークフローがありません",
+  "noWorkflowsDesc": "任意の文書でワークフローを開始して、承認パイプラインに通しましょう。",
+  "status": {
+    "in_progress": "進行中",
+    "completed": "完了",
+    "rejected": "却下",
+    "cancelled": "キャンセル"
+  },
+  "stepStatus": {
+    "pending": "保留中",
+    "in_progress": "進行中",
+    "approved": "承認済み",
+    "rejected": "却下"
+  },
+  "stats": {
+    "total": "合計",
+    "pending": "要対応",
+    "completed": "完了",
+    "rejected": "却下"
+  },
+  "card": {
+    "startedOn": "開始日: {{date}}",
+    "dueOn": "期限: {{date}}",
+    "step": "ステップ {{current}} / {{total}}",
+    "initiatedBy": "開始者: {{email}}"
+  },
+  "detail": {
+    "pipeline": "承認パイプライン",
+    "activity": "アクティビティ",
+    "currentStep": "現在のステップ",
+    "assignedTo": "担当者",
+    "dueDate": "期限日",
+    "stepType": "ステップタイプ",
+    "noAssignee": "担当者なし",
+    "commentPlaceholder": "コメントを追加（任意）…",
+    "approveBtn": "承認",
+    "rejectBtn": "却下",
+    "requestChangesBtn": "修正を依頼",
+    "cancelWorkflow": "ワークフローをキャンセル",
+    "cancelReason": "キャンセル理由（任意）",
+    "cancelConfirm": "このワークフローをキャンセルしますか？",
+    "cancelSuccess": "ワークフローをキャンセルしました",
+    "actionSuccess": "アクションが正常に送信されました",
+    "actionFailed": "アクションの送信に失敗しました",
+    "notAssigned": "このステップに割り当てられていません",
+    "alreadyActed": "このステップはすでに処理済みです",
+    "rejectionReason": "却下理由",
+    "completedOn": "完了日: {{date}}",
+    "back": "ワークフロー一覧に戻る"
+  },
+  "start": {
+    "title": "ワークフローを開始",
+    "workflowName": "ワークフロー名",
+    "workflowNamePlaceholder": "例: 契約承認 — 2024年Q4",
+    "selectTemplate": "テンプレートを選択",
+    "selectTemplatePlaceholder": "テンプレートを選択…",
+    "assignees": "担当者",
+    "assignStep": "ステップ {{step}} の担当者",
+    "assignPlaceholder": "メールアドレスまたはユーザーID",
+    "overallDueDate": "全体の期限（任意）",
+    "submit": "ワークフローを開始",
+    "success": "ワークフローを正常に開始しました",
+    "failed": "ワークフローの開始に失敗しました"
+  }
+},
+"templates": {
+  "title": "ワークフローテンプレート",
+  "subtitle": "再利用可能なパイプラインの設計図 — 管理者専用",
+  "newTemplate": "新しいテンプレート",
+  "noTemplates": "テンプレートがありません",
+  "noTemplatesDesc": "テンプレートを作成して、再利用可能な承認パイプラインを定義しましょう。",
+  "steps": "{{count}} ステップ",
+  "steps_plural": "{{count}} ステップ",
+  "useTemplate": "テンプレートを使用",
+  "edit": "編集",
+  "deactivate": "無効化",
+  "deactivateConfirm": "このテンプレートを無効化しますか？既存のワークフローには影響しません。",
+  "deactivateSuccess": "テンプレートを無効化しました",
+  "active": "有効",
+  "inactive": "無効",
+  "form": {
+    "createTitle": "テンプレートを作成",
+    "editTitle": "テンプレートを編集",
+    "name": "テンプレート名",
+    "namePlaceholder": "例: 契約承認",
+    "description": "説明（任意）",
+    "descriptionPlaceholder": "このテンプレートの使用場面を説明…",
+    "steps": "ステップ",
+    "addStep": "ステップを追加",
+    "removeStep": "削除",
+    "stepName": "ステップ名",
+    "stepNamePlaceholder": "例: 法務レビュー",
+    "deadlineDays": "期限（日数）",
+    "saveTemplate": "テンプレートを保存",
+    "createSuccess": "テンプレートを作成しました",
+    "updateSuccess": "テンプレートを更新しました",
+    "failed": "テンプレートの保存に失敗しました"
+  }
+},
+"notifications": {
+  "title": "通知",
+  "markAllRead": "すべて既読にする",
+  "allRead": "すべて既読 ✓",
+  "noNotifications": "通知はありません",
+  "noNotificationsDesc": "すべて確認済みです。",
+  "tabs": {
+    "all": "すべて",
+    "unread": "未読",
+    "urgent": "緊急"
+  },
+  "types": {
+    "approval_request": "承認が必要です",
+    "workflow_completed": "ワークフロー完了",
+    "workflow_rejected": "ワークフロー却下",
+    "workflow_cancelled": "ワークフローキャンセル",
+    "step_approved": "ステップ承認済み",
+    "step_rejected": "ステップ却下",
+    "deadline_approaching": "期限が近づいています",
+    "deadline_overdue": "期限超過"
+  },
+  "timeAgo": {
+    "justNow": "たった今",
+    "minutesAgo": "{{count}}分前",
+    "hoursAgo": "{{count}}時間前",
+    "daysAgo": "{{count}}日前"
   }
 }
 }

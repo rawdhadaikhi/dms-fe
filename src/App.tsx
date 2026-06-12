@@ -17,6 +17,10 @@ import NotFoundPage from "./pages/NotFound";
 import DocumentDetailPage from "./pages/DocumentDetails";
 import SmartSearch from "./pages/SmartSearch";
 import DocumentVersionHistoryPage from "./pages/DocumentVersionHistory";
+import WorkflowsPage         from "./pages/Workflows";
+import WorkflowDetailPage    from "./pages/WorkflowDetail";
+import WorkflowTemplatesPage from "./pages/WorkflowTemplates";
+import NotificationsPage     from "./pages/Notifications";
 
 export default function App() {
   return (
@@ -44,6 +48,10 @@ export default function App() {
                 <Route path="/documents/:id/history" element={<DocumentVersionHistoryPage />} />
                 <Route path="/documents/:id" element={<DocumentDetailPage />} />
                 <Route path="/users" element={<UsersPage />} />
+                <Route path="/workflows" element={<WorkflowsPage />} />
+                <Route path="/workflows/templates" element={<WorkflowTemplatesPage />} />
+                <Route path="/workflows/:id" element={<WorkflowDetailPage />} />
+                <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/logs" element={<LogsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
               </Route>

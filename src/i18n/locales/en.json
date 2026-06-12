@@ -33,7 +33,9 @@
     "users": "Users",
     "logs": "Logs",
     "settings": "Settings",
-    "smartSearch": "Smart Search"
+    "smartSearch": "Smart Search",
+    "workflows": "Workflows",
+    "notifications": "Notifications"
   },
   "auth": {
     "email": "Email",
@@ -323,6 +325,136 @@
     "manual": "Named only",
     "auto": "Auto-saved"
   }
+},
+"workflows": {
+  "title": "Workflows",
+  "subtitle": "Manage approval pipelines for your documents",
+  "startWorkflow": "Start workflow",
+  "noWorkflows": "No workflows yet",
+  "noWorkflowsDesc": "Start a workflow on any document to route it through an approval pipeline.",
+  "status": {
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "stepStatus": {
+    "pending": "Pending",
+    "in_progress": "In progress",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "stats": {
+    "total": "Total",
+    "pending": "Pending action",
+    "completed": "Completed",
+    "rejected": "Rejected"
+  },
+  "card": {
+    "startedOn": "Started {{date}}",
+    "dueOn": "Due {{date}}",
+    "step": "Step {{current}} of {{total}}",
+    "initiatedBy": "Started by {{email}}"
+  },
+  "detail": {
+    "pipeline": "Approval pipeline",
+    "activity": "Activity",
+    "currentStep": "Current step",
+    "assignedTo": "Assigned to",
+    "dueDate": "Due date",
+    "stepType": "Step type",
+    "noAssignee": "No assignee",
+    "commentPlaceholder": "Add a comment (optional)…",
+    "approveBtn": "Approve",
+    "rejectBtn": "Reject",
+    "requestChangesBtn": "Request changes",
+    "cancelWorkflow": "Cancel workflow",
+    "cancelReason": "Reason for cancellation (optional)",
+    "cancelConfirm": "Cancel this workflow?",
+    "cancelSuccess": "Workflow cancelled",
+    "actionSuccess": "Action submitted successfully",
+    "actionFailed": "Failed to submit action",
+    "notAssigned": "You are not assigned to this step",
+    "alreadyActed": "This step has already been acted upon",
+    "rejectionReason": "Rejection reason",
+    "completedOn": "Completed {{date}}",
+    "back": "Back to workflows"
+  },
+  "start": {
+    "title": "Start a workflow",
+    "workflowName": "Workflow name",
+    "workflowNamePlaceholder": "e.g. Contract approval — Q4 2024",
+    "selectTemplate": "Select a template",
+    "selectTemplatePlaceholder": "Choose a template…",
+    "assignees": "Assignees",
+    "assignStep": "Assign step {{step}}",
+    "assignPlaceholder": "Enter user email or ID",
+    "overallDueDate": "Overall due date (optional)",
+    "submit": "Start workflow",
+    "success": "Workflow started successfully",
+    "failed": "Failed to start workflow"
+  }
+},
+"templates": {
+  "title": "Workflow templates",
+  "subtitle": "Reusable pipeline blueprints — admin only",
+  "newTemplate": "New template",
+  "noTemplates": "No templates yet",
+  "noTemplatesDesc": "Create a template to define a reusable approval pipeline.",
+  "steps": "{{count}} step",
+  "steps_plural": "{{count}} steps",
+  "useTemplate": "Use template",
+  "edit": "Edit",
+  "deactivate": "Deactivate",
+  "deactivateConfirm": "Deactivate this template? Existing workflows are not affected.",
+  "deactivateSuccess": "Template deactivated",
+  "active": "Active",
+  "inactive": "Inactive",
+  "form": {
+    "createTitle": "Create template",
+    "editTitle": "Edit template",
+    "name": "Template name",
+    "namePlaceholder": "e.g. Contract Approval",
+    "description": "Description (optional)",
+    "descriptionPlaceholder": "Describe when to use this template…",
+    "steps": "Steps",
+    "addStep": "Add step",
+    "removeStep": "Remove",
+    "stepName": "Step name",
+    "stepNamePlaceholder": "e.g. Legal Review",
+    "deadlineDays": "Deadline (days)",
+    "saveTemplate": "Save template",
+    "createSuccess": "Template created",
+    "updateSuccess": "Template updated",
+    "failed": "Failed to save template"
+  }
+},
+"notifications": {
+  "title": "Notifications",
+  "markAllRead": "Mark all as read",
+  "allRead": "All read ✓",
+  "noNotifications": "No notifications",
+  "noNotificationsDesc": "You're all caught up.",
+  "tabs": {
+    "all": "All",
+    "unread": "Unread",
+    "urgent": "Urgent"
+  },
+  "types": {
+    "approval_request": "Approval required",
+    "workflow_completed": "Workflow completed",
+    "workflow_rejected": "Workflow rejected",
+    "workflow_cancelled": "Workflow cancelled",
+    "step_approved": "Step approved",
+    "step_rejected": "Step rejected",
+    "deadline_approaching": "Deadline approaching",
+    "deadline_overdue": "Overdue"
+  },
+  "timeAgo": {
+    "justNow": "Just now",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago"
+  }
 }
-
 }
