@@ -7,19 +7,21 @@
 import {
   Flex, HStack, Text, IconButton, Button,
   useColorModeValue, Tooltip, useBreakpointValue,
+  Icon,
 } from "@chakra-ui/react";
 import { ArrowBackIcon, HamburgerIcon } from "@chakra-ui/icons";
-import { FiRotateCcw } from "react-icons/fi";
+import { FiRotateCcw, FiUploadCloud } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import type { VersionDetail } from "../../types/versionHistory";
 
 interface VersionToolbarProps {
-  docName:         string;
+  docName: string;
   selectedVersion: VersionDetail | null;
-  onBack:          () => void;
-  onRestore:       (id: string) => Promise<void>;
-  onOpenSidebar?:  () => void;
-  isSidebarOpen?:  boolean;
+  onBack: () => void;
+  onRestore: (id: string) => Promise<void>;
+  onOpenSidebar?: () => void;
+  isSidebarOpen?: boolean;
+  onUploadNewVersion: () => void;
 }
 
 export default function VersionToolbar({
@@ -29,14 +31,15 @@ export default function VersionToolbar({
   onRestore,
   onOpenSidebar,
   isSidebarOpen,
+  onUploadNewVersion
 }: VersionToolbarProps) {
-  const { t }    = useTranslation();
+  const { t } = useTranslation();
   const isMobile = useBreakpointValue({ base: true, md: false });
 
-  const bg          = useColorModeValue("white",    "gray.800");
-  const border      = useColorModeValue("gray.200", "gray.700");
+  const bg = useColorModeValue("white", "gray.800");
+  const border = useColorModeValue("gray.200", "gray.700");
   const textPrimary = useColorModeValue("gray.800", "gray.100");
-  const textMuted   = useColorModeValue("gray.500", "gray.400");
+  const textMuted = useColorModeValue("gray.500", "gray.400");
 
   const isNonCurrent = selectedVersion && !selectedVersion.isCurrent;
 
@@ -110,7 +113,27 @@ export default function VersionToolbar({
             {t("versionHistory.restore", "Restore this version")}
           </Button>
         )}
+        <Button
+          leftIcon={<Icon as={FiUploadCloud} />}
+          size="sm"
+          variant="outline"
+          colorScheme="blue"
+          onClick={onUploadNewVersion}
+          display={{ base: "none", md: "flex" }}  // hide on mobile
+        >
+          {t("versionHistory.uploadNew", "Upload New Version")}
+        </Button>
 
+        {/* Icon-only button for mobile */}
+        <IconButton
+          icon={<Icon as={FiUploadCloud} />}
+          aria-label={t("versionHistory.uploadNew", "Upload New Version")}
+          size="sm"
+          variant="outline"
+          colorScheme="blue"
+          onClick={onUploadNewVersion}
+          display={{ base: "flex", md: "none" }}  // show only on mobile
+        />
         {/* Mobile: small restore icon button */}
         {isNonCurrent && (
           <IconButton

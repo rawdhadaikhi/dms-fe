@@ -1,15 +1,11 @@
-// components/VersionHistory/VersionRow.tsx
-// Fixes:
-//   Issue 2: menu lag/shift — removed transition="all", isolated menu trigger
-//   Issue 4: username — show email initial or "?" instead of "Unknown"
-
 import {
-  Box, Flex, HStack, Text, Badge, Avatar,
+  Box, HStack, Text, Badge, Avatar,
   Menu, MenuButton, MenuList, MenuItem,
   IconButton, useColorModeValue,
   Modal, ModalOverlay, ModalContent, ModalHeader,
   ModalBody, ModalFooter, Button, Input,
   useDisclosure,
+  ModalCloseButton,
 } from "@chakra-ui/react";
 import { FiRotateCcw, FiEdit2, FiMoreVertical, FiTrash2 } from "react-icons/fi";
 import { useRef, useState, memo } from "react";
@@ -26,13 +22,10 @@ function formatDateTime(dateStr: string): string {
   );
 }
 
-// Resolve display name strictly from the version's stored author data.
-// Never fall back to the currently logged-in user — that would show the
-// wrong user when viewing versions uploaded by someone else.
+
 function getDisplayName(author: VersionSummary["author"]): string {
   if (author.name && author.name.trim()) return author.name.split(" ")[0];
   if (author.email && author.email.trim()) return author.email.split("@")[0];
-  if (author.userId) return "User";
   return "Unknown";
 }
 
@@ -43,16 +36,16 @@ function getAvatarLabel(author: VersionSummary["author"]): string {
 }
 
 interface VersionRowProps {
-  version:    VersionSummary;
+  version: VersionSummary;
   isSelected: boolean;
   isRestored: boolean;
-  onSelect:   () => void;
-  onRestore:  () => void;
-  onDelete:   () => void;
-  onRename:   (label: string) => void;
+  currentUserId: string | null;
+  onSelect: () => void;
+  onRestore: () => void;
+  onDelete: () => void;
+  onRename: (label: string) => void;
 }
 
-// memo: prevent re-renders when parent re-renders but this row's props haven't changed
 const VersionRow = memo(function VersionRow({
   version,
   isSelected,
@@ -61,20 +54,23 @@ const VersionRow = memo(function VersionRow({
   onRestore,
   onDelete,
   onRename,
+  currentUserId,
 }: VersionRowProps) {
   const { t } = useTranslation();
   const { isOpen: isRenameOpen, onOpen: openRename, onClose: closeRename } = useDisclosure();
+  const { isOpen: isDeleteOpen, onOpen: openDelete, onClose: closeDelete } = useDisclosure();
+
   const [labelInput, setLabelInput] = useState(version.label ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const selectedBg    = useColorModeValue("blue.50",   "blue.900");
-  const hoverBg       = useColorModeValue("gray.50",   "gray.750");
-  const accentBorder  = useColorModeValue("blue.400",  "blue.400");
-  const restoredBg    = useColorModeValue("green.50",  "green.900");
-  const textPrimary   = useColorModeValue("gray.800",  "gray.100");
-  const textSecondary = useColorModeValue("gray.500",  "gray.400");
-  const currentLabel  = useColorModeValue("blue.600",  "blue.300");
-  const selectedText  = useColorModeValue("blue.700",  "blue.200");
+  const selectedBg = useColorModeValue("blue.50", "blue.900");
+  const hoverBg = useColorModeValue("gray.50", "gray.750");
+  const accentBorder = useColorModeValue("blue.400", "blue.400");
+  const restoredBg = useColorModeValue("green.50", "green.900");
+  const textPrimary = useColorModeValue("gray.800", "gray.100");
+  const textSecondary = useColorModeValue("gray.500", "gray.400");
+  const currentLabel = useColorModeValue("blue.600", "blue.300");
+  const selectedText = useColorModeValue("blue.700", "blue.200");
 
   const rowBg = isRestored ? restoredBg : isSelected ? selectedBg : "transparent";
 
@@ -86,13 +82,6 @@ const VersionRow = memo(function VersionRow({
 
   return (
     <>
-      {/*
-        Issue 2 fix:
-        - Removed transition="all" — was animating layout props causing shift
-        - Used transition="background" only — safe, no layout impact
-        - position="relative" kept but menu button uses stopPropagation correctly
-        - No layout-affecting CSS on the menu trigger
-      */}
       <Box
         position="relative"
         px={{ base: 3, md: 4 }}
@@ -108,14 +97,12 @@ const VersionRow = memo(function VersionRow({
         role="button"
         aria-selected={isSelected}
       >
-        {/* Current version label */}
         {version.isCurrent && (
           <Text fontSize="10px" fontWeight="500" color={currentLabel} mb={0.5}>
             {t("versionHistory.currentVersion", "Current version")}
           </Text>
         )}
 
-        {/* Timestamp + badges */}
         <HStack spacing={1.5} align="center" mb={0.5} flexWrap="wrap">
           <Text
             fontSize="13px"
@@ -142,7 +129,6 @@ const VersionRow = memo(function VersionRow({
           )}
         </HStack>
 
-        {/* Issue 4 fix: use getDisplayName instead of hardcoded "Unknown" fallback */}
         <HStack spacing={1.5} mt={1}>
           <Avatar
             size="2xs"
@@ -157,12 +143,10 @@ const VersionRow = memo(function VersionRow({
           </Text>
         </HStack>
 
-        {/* Change chips */}
         {!version.isCurrent && (
           <VersionChangeBadges changeCount={version.changeCount} />
         )}
 
-        {/* Word/char count when selected */}
         {isSelected && (
           <Text fontSize="10px" color={textSecondary} mt={1.5}>
             {version.wordCount.toLocaleString()} words ·{" "}
@@ -170,12 +154,6 @@ const VersionRow = memo(function VersionRow({
           </Text>
         )}
 
-        {/*
-          Issue 2 fix: menu button
-          - Wrapped in a div that stops click propagation independently
-          - No opacity transition on the button itself (was causing repaints)
-          - Always visible (opacity:1) — simpler, no hover detection race
-        */}
         <Box
           position="absolute"
           right={1}
@@ -209,11 +187,11 @@ const VersionRow = memo(function VersionRow({
               >
                 {t("versionHistory.nameVersion", "Name this version")}
               </MenuItem>
-              {!version.isCurrent && (
+              {!version.isCurrent && version.author?.userId === currentUserId && (
                 <MenuItem
                   icon={<FiTrash2 size={13} />}
                   color="red.500"
-                  onClick={onDelete}
+                  onClick={openDelete}
                 >
                   {t("versionHistory.delete", "Delete version")}
                 </MenuItem>
@@ -251,6 +229,39 @@ const VersionRow = memo(function VersionRow({
               isDisabled={!labelInput.trim()}
             >
               {t("common.save", "Save")}
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+      {/* Delete confirm modal */}
+      <Modal isOpen={isDeleteOpen} onClose={closeDelete} isCentered size="sm">
+        <ModalOverlay />
+        <ModalContent mt="80px">
+          <ModalHeader fontSize="sm" fontWeight="semibold">
+            {t("versionHistory.deleteConfirmTitle", "Delete version")}
+          </ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <Text fontSize="sm" color={textSecondary}>
+              {t("versionHistory.deleteConfirmBody",
+                "Are you sure you want to delete version {{version}}? This action cannot be undone.",
+                { version: version.versionNumber }
+              )}
+            </Text>
+          </ModalBody>
+          <ModalFooter gap={2}>
+            <Button size="sm" variant="ghost" onClick={closeDelete}>
+              {t("common.cancel", "Cancel")}
+            </Button>
+            <Button
+              size="sm"
+              colorScheme="red"
+              onClick={() => {
+                onDelete();
+                closeDelete();
+              }}
+            >
+              {t("versionHistory.deleteConfirm", "Delete")}
             </Button>
           </ModalFooter>
         </ModalContent>

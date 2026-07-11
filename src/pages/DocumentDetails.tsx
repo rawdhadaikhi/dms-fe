@@ -163,7 +163,6 @@ export default function DocumentDetailPage() {
             onDetailUpdated={setDetail}
             onDeleted={() => navigate("/documents")}
           />
-
           {/* Summary */}
           <Box
             bg={cardBg}

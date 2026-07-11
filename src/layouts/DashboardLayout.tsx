@@ -12,13 +12,14 @@ import {
 import { Outlet, useMatch } from "react-router-dom";
 import { Sidebar } from "../components/Sidebar";
 import { Navbar } from "../components/Navbar";
+import { useSSENotifications } from "../hooks/useSSeNotifications";
 
 export function DashboardLayout() {
+  useSSENotifications();                          // ← opens SSE once while logged in
+
   const { isOpen, onOpen, onClose } = useDisclosure();
   const mainBg = useColorModeValue("gray.50", "gray.900");
 
-  // Version history needs full-height layout — no padding, no scroll on the container.
-  // All other pages use the standard padded scrollable container.
   const isVersionHistory = useMatch("/documents/:id/history");
   const isFullHeightPage = Boolean(isVersionHistory);
 
@@ -43,15 +44,6 @@ export function DashboardLayout() {
         <Navbar onOpenSidebar={onOpen} />
 
         {isFullHeightPage ? (
-          /*
-           * Full-height page (version history).
-           * Matches exactly how Document Detail looks:
-           * - No padding on the container (Document Detail has its own internal padding)
-           * - overflow hidden so the page controls its own scroll areas
-           * - bg matches the app background
-           * The page itself (DocumentVersionHistoryPage) renders its own toolbar
-           * flush to the top, identical to how DocumentDetailPage renders its breadcrumb.
-           */
           <Box
             as="main"
             flex={1}
@@ -63,10 +55,6 @@ export function DashboardLayout() {
             <Outlet />
           </Box>
         ) : (
-          /*
-           * Standard scrollable page (Dashboard, Documents, Users, etc.)
-           * Padding creates the visual gap seen on all regular pages.
-           */
           <Box
             as="main"
             flex={1}

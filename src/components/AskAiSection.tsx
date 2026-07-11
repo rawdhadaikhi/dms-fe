@@ -39,6 +39,29 @@ const SUGGESTED_QUESTIONS = [
   "What are the main obligations or commitments?",
 ];
 
+// ── Conversation persistence (localStorage, per document) ──
+const STORAGE_PREFIX = "askAI:conversation:";
+
+function loadStoredMessages(documentId: string): Message[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + documentId);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as Message[];
+    // timestamps come back as strings from JSON — revive them into Date objects
+    return parsed.map((m) => ({ ...m, timestamp: new Date(m.timestamp) }));
+  } catch {
+    return [];
+  }
+}
+
+function saveStoredMessages(documentId: string, messages: Message[]) {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + documentId, JSON.stringify(messages));
+  } catch {
+    // storage full or unavailable — fail silently, not critical to app function
+  }
+}
+
 export function AskAISection({
   documentId,
   documentName,
@@ -47,7 +70,7 @@ export function AskAISection({
   const bottomRef = useRef<HTMLDivElement>(null);
   const { t }     = useTranslation();
 
-  const [messages,  setMessages]  = useState<Message[]>([]);
+  const [messages,  setMessages]  = useState<Message[]>(() => loadStoredMessages(documentId));
   const [input,     setInput]     = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -66,6 +89,16 @@ export function AskAISection({
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  // Reload the conversation whenever the user navigates to a different document
+  useEffect(() => {
+    setMessages(loadStoredMessages(documentId));
+  }, [documentId]);
+
+  // Persist to localStorage whenever the conversation changes
+  useEffect(() => {
+    saveStoredMessages(documentId, messages);
+  }, [documentId, messages]);
 
   const handleSend = async (question?: string) => {
     const text = (question ?? input).trim();
@@ -96,6 +129,15 @@ export function AskAISection({
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSend();
+    }
+  };
+
+  const handleClear = () => {
+    setMessages([]);
+    try {
+      localStorage.removeItem(STORAGE_PREFIX + documentId);
+    } catch {
+      // ignore
     }
   };
 
@@ -148,7 +190,7 @@ export function AskAISection({
             variant="ghost"
             colorScheme="gray"
             alignSelf={{ base: "flex-end", sm: "auto" }}
-            onClick={() => setMessages([])}
+            onClick={handleClear}
           >
             {t("askAI.clear")}
           </Button>

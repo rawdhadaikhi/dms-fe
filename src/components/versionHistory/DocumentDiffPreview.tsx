@@ -1,4 +1,3 @@
-// components/VersionHistory/DocumentDiffPreview.tsx
 import {
   Box, Text, VStack, Divider, Flex, Badge, Spinner,
   useColorModeValue,
@@ -7,50 +6,59 @@ import { useTranslation } from "react-i18next";
 import type { VersionDetail, DiffLine } from "../../types/versionHistory";
 
 // ── Diff line renderer ────────────────────────────────────────────────────────
-
 function DiffLineItem({ line }: { line: DiffLine }) {
-  const addBg    = useColorModeValue("green.50",  "green.900");
-  const addColor = useColorModeValue("green.700", "green.300");
-  const delColor = useColorModeValue("red.500",   "red.300");
-  const modBg    = useColorModeValue("orange.50", "orange.900");
-  const modColor = useColorModeValue("orange.700","orange.300");
-  const textColor= useColorModeValue("gray.700",  "gray.300");
+  const addBg       = useColorModeValue("#f0fff4", "rgba(46,160,67,0.08)");
+  const addWordBg   = useColorModeValue("#dcffe4", "rgba(46,160,67,0.2)");
+  const addColor    = useColorModeValue("#24292f", "#c9d1d9");
+
+  const delBg       = useColorModeValue("#fff5f5", "rgba(248,81,73,0.08)");
+  const delWordBg   = useColorModeValue("#ffe0e0", "rgba(248,81,73,0.2)");
+  const delColor    = useColorModeValue("#24292f", "#c9d1d9");
+
+  const textColor   = useColorModeValue("#24292f", "#c9d1d9");
 
   if (line.type === "addition") {
     return (
-      <Text fontSize="14px" lineHeight={1.85}>
-        <Box as="span" bg={addBg} color={addColor} borderRadius="sm" px="2px">
-          {line.content}
-        </Box>
-      </Text>
+      <Box w="100%" bg={addBg} px="4px" borderRadius="sm">
+        <Text fontSize="14px" lineHeight={1.85}>
+          <Box as="span" bg={addWordBg} color={addColor} borderRadius="sm" px="2px">
+            {line.content}
+          </Box>
+        </Text>
+      </Box>
     );
   }
   if (line.type === "deletion") {
     return (
-      <Text fontSize="14px" lineHeight={1.85}>
-        <Box as="span" color={delColor} textDecoration="line-through">
-          {line.content}
-        </Box>
-      </Text>
+      <Box w="100%" bg={delBg} px="4px" borderRadius="sm">
+        <Text fontSize="14px" lineHeight={1.85}>
+          <Box as="span" bg={delWordBg} color={delColor} borderRadius="sm" px="2px">
+            {line.content}
+          </Box>
+        </Text>
+      </Box>
     );
   }
   if (line.type === "modification") {
     return (
-      <Text fontSize="14px" lineHeight={1.85}>
+      <Flex w="100%" fontSize="14px" lineHeight={1.85} align="stretch" flexWrap="wrap">
         {line.oldContent && (
-          <Box as="span" color={delColor} textDecoration="line-through" mr={1}>
-            {line.oldContent}
+          <Box bg={delBg} borderRadius="sm" px="4px" display="flex" alignItems="center">
+            <Box as="span" bg={delWordBg} color={delColor} borderRadius="sm" px="2px">
+              {line.oldContent}
+            </Box>
           </Box>
         )}
-        {" "}
-        <Box as="span" bg={modBg} color={modColor} borderRadius="sm" px="2px">
-          {line.content}
+        <Box flex={1} bg={addBg} borderRadius="sm" px="4px" display="flex" alignItems="center">
+          <Box as="span" bg={addWordBg} color={addColor} borderRadius="sm" px="2px">
+            {line.content}
+          </Box>
         </Box>
-      </Text>
+      </Flex>
     );
   }
   return (
-    <Text fontSize="14px" lineHeight={1.85} color={textColor}>
+    <Text w="100%" fontSize="14px" lineHeight={1.85} color={textColor}>
       {line.content}
     </Text>
   );
@@ -161,8 +169,11 @@ export default function DocumentDiffPreview({
   const hasDiff         = version.diff.length > 0;
   const isRestored      = (version.label ?? "").startsWith("Restored from");
 
-  const showPlainText        = version.isCurrent || isRestored || !hasDiff;
-  const renderDiffHighlights = !showPlainText && showDiff && hasDiff;
+  // The "Show changes" toggle now genuinely controls whether we render
+  // colored diff highlights, for ANY version — current, restored, or
+  // historical — as long as diff data exists. It's no longer overridden
+  // by isCurrent/isRestored.
+  const renderDiffHighlights = showDiff && hasDiff;
 
   return (
     <Box
@@ -211,23 +222,23 @@ export default function DocumentDiffPreview({
       <VersionBanner version={version} />
 
       {/* Content area */}
-      {showPlainText ? (
-        contentLoading ? (
-          <ContentLoading />
-        ) : hasPlainContent ? (
-          <PlainTextContent text={plainContent!} />
-        ) : (
-          <Text fontSize="13px" color={textMuted}>
-            {t("versionHistory.contentUnavailable", "Content unavailable for this version.")}
-          </Text>
-        )
-      ) : renderDiffHighlights ? (
+      {renderDiffHighlights ? (
+        // Toggle ON + diff data exists → colored highlights, works for
+        // current/restored/historical versions alike.
         <VStack align="stretch" spacing={1}>
           {version.diff.map((line, i) => (
             <DiffLineItem key={i} line={line} />
           ))}
         </VStack>
-      ) : (
+      ) : contentLoading ? (
+        <ContentLoading />
+      ) : hasPlainContent ? (
+        // Toggle OFF (or no diff) → prefer the actually-fetched plain content
+        <PlainTextContent text={plainContent!} />
+      ) : hasDiff ? (
+        // No separately-fetched plain content (common for historical
+        // versions), but we can reconstruct clean readable text from the
+        // diff by dropping deletion lines.
         <VStack align="stretch" spacing={1}>
           {version.diff
             .filter((l) => l.type !== "deletion")
@@ -238,6 +249,10 @@ export default function DocumentDiffPreview({
             ))
           }
         </VStack>
+      ) : (
+        <Text fontSize="13px" color={textMuted}>
+          {t("versionHistory.contentUnavailable", "Content unavailable for this version.")}
+        </Text>
       )}
     </Box>
   );

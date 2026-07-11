@@ -1,28 +1,22 @@
+// src/components/Navbar.tsx
 import {
-  Flex,
-  HStack,
-  IconButton,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  Avatar,
-  Text,
-  useColorModeValue,
-  Box,
+  Flex, HStack, IconButton, Menu, MenuButton,
+  MenuList, MenuItem, Avatar, Text,
+  useColorModeValue, Box,
 } from "@chakra-ui/react";
 import { HamburgerIcon } from "@chakra-ui/icons";
 import { useTranslation } from "react-i18next";
-import { LanguageSwitcher } from "./LanguageSwitcher";
-import { ColorModeToggle } from "./ColorModeToggle";
-import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { LanguageSwitcher }    from "./LanguageSwitcher";
+import { ColorModeToggle }     from "./ColorModeToggle";
+import { NotificationBell }    from "./NotificationBell";       // ← NEW
+import { useAuth }             from "../context/AuthContext";
+import { useNavigate }         from "react-router-dom";
 
 export function Navbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
-  const { t } = useTranslation();
+  const { t }  = useTranslation();
   const { email, logout } = useAuth();
-  const nav = useNavigate();
-  const bg = useColorModeValue("white", "gray.800");
+  const nav    = useNavigate();
+  const bg     = useColorModeValue("white",    "gray.800");
   const border = useColorModeValue("gray.200", "gray.700");
 
   return (
@@ -39,6 +33,7 @@ export function Navbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
       top={0}
       zIndex={5}
     >
+      {/* Left: hamburger (mobile only) */}
       <HStack>
         <IconButton
           aria-label="Open menu"
@@ -49,9 +44,11 @@ export function Navbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
         />
       </HStack>
 
+      {/* Right: lang switcher + color mode + bell + avatar */}
       <HStack spacing={2}>
         <LanguageSwitcher />
         <ColorModeToggle />
+        <NotificationBell />                                    {/* ← NEW */}
         <Menu placement="bottom-end">
           <MenuButton
             as={Box}
@@ -64,7 +61,11 @@ export function Navbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
           >
             <HStack>
               <Avatar size="sm" name={email ?? "?"} />
-              <Text display={{ base: "none", md: "block" }} fontSize="sm" fontWeight="medium">
+              <Text
+                display={{ base: "none", md: "block" }}
+                fontSize="sm"
+                fontWeight="medium"
+              >
                 {email ?? "—"}
               </Text>
             </HStack>

@@ -1,4 +1,3 @@
-// src/hooks/useVersionHistory.ts
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
@@ -22,7 +21,11 @@ export type VersionFilter = "all" | "manual" | "auto";
 
 // ── Date grouping helper ──────────────────────────────────────────────────────
 
-function groupVersionsByDate(versions: VersionSummary[]): VersionGroup[] {
+function groupVersionsByDate(
+  versions: VersionSummary[],
+  t: (key: string, fallback: string) => string,
+  locale: string
+): VersionGroup[] {
   const today     = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
@@ -34,11 +37,11 @@ function groupVersionsByDate(versions: VersionSummary[]): VersionGroup[] {
     let label: string;
 
     if (d.toDateString() === today.toDateString()) {
-      label = "Today";
+      label = t("versionHistory.today", "Today");
     } else if (d.toDateString() === yesterday.toDateString()) {
-      label = "Yesterday";
+      label = t("versionHistory.yesterday", "Yesterday");
     } else {
-      label = d.toLocaleDateString("en-US", {
+      label = d.toLocaleDateString(locale, { 
         weekday: "long",
         day:     "numeric",
         month:   "long",
@@ -54,7 +57,6 @@ function groupVersionsByDate(versions: VersionSummary[]): VersionGroup[] {
     versions,
   }));
 }
-
 // ── Hook ──────────────────────────────────────────────────────────────────────
 
 export interface UseVersionHistoryReturn {
@@ -81,7 +83,7 @@ export interface UseVersionHistoryReturn {
 
 export function useVersionHistory(documentId: string): UseVersionHistoryReturn {
   const toast = useToast();
-  const { t } = useTranslation();
+  const { t , i18n} = useTranslation();
 
   const [versions,        setVersions]        = useState<VersionSummary[]>([]);
   const [selectedId,      setSelectedId]      = useState<string>("");
@@ -93,10 +95,8 @@ export function useVersionHistory(documentId: string): UseVersionHistoryReturn {
   const [versionContent,  setVersionContent]  = useState<string | null>(null);
   const [showDiff,        setShowDiff]        = useState(false);
   const [restoredId,      setRestoredId]      = useState<string | null>(null);
-  const [activeFilter,    setActiveFilter]    = useState<VersionFilter>("all"); // Issue 1
+  const [activeFilter,    setActiveFilter]    = useState<VersionFilter>("all");
 
-  // Issue 3: use a ref to track the in-flight selectedId so we can
-  // cancel stale detail responses without an AbortController waterfall
   const selectedIdRef = useRef<string>("");
 
   // ── Issue 1: filtered groups ─────────────────────────────────────────────
@@ -107,8 +107,8 @@ export function useVersionHistory(documentId: string): UseVersionHistoryReturn {
     } else if (activeFilter === "auto") {
       filtered = versions.filter((v) => v.isAutoSave);
     }
-    return groupVersionsByDate(filtered);
-  }, [versions, activeFilter]);
+    return groupVersionsByDate(filtered,t, i18n.language);
+  }, [versions, activeFilter, t]);
 
   const setFilter = useCallback((f: VersionFilter) => {
     setActiveFilter(f);
@@ -145,13 +145,11 @@ export function useVersionHistory(documentId: string): UseVersionHistoryReturn {
     void fetchList();
   }, [fetchList]);
 
-  // Issue 3 fix: merge detail + content fetch into ONE effect, ONE loading state.
-  // No waterfall — both concerns handled sequentially inside a single async fn.
   useEffect(() => {
     if (!selectedId || !documentId) return;
 
     selectedIdRef.current = selectedId;
-    const requestedId = selectedId;  // capture for stale-closure check
+    const requestedId = selectedId;
 
     setDetailLoading(true);
     setVersionContent(null);
@@ -160,12 +158,10 @@ export function useVersionHistory(documentId: string): UseVersionHistoryReturn {
       try {
         const detail = await versionsService.get(documentId, requestedId);
 
-        // Stale check — if user clicked another version while this was in flight, discard
         if (selectedIdRef.current !== requestedId) return;
 
         setSelectedVersion(detail);
 
-        // Decide if we need plain text from the /content endpoint
         const needsPlainText =
           detail.isCurrent ||
           (detail.label ?? "").startsWith("Restored from") ||
@@ -205,7 +201,6 @@ export function useVersionHistory(documentId: string): UseVersionHistoryReturn {
     void run();
   }, [selectedId, documentId, toast, t]);
 
-  // selectVersion — just set id, no diff auto-toggle (issue 3 fix)
   const selectVersion = useCallback((id: string) => {
     setSelectedId(id);
     selectedIdRef.current = id;

@@ -21,6 +21,11 @@ export interface DocumentSummary {
   status: "uploaded" | "processing" | "analyzed" | "to_verify" | "failed";
   languageCode: string | null;
   languageName: string | null;
+  lifecycle_status?: "draft" | "active" | "archived" | "expired";
+  deadline?:         string | null;
+  last_viewed_at?:   string | null;
+  uploadedBy?:      string | null;
+  
 }
 
 export interface DocumentListResponse {
@@ -143,4 +148,25 @@ export interface LanguageDetectionResponse {
 
 export interface ApiError {
   message: string;
+}
+
+export interface SimilarityMatch {
+  documentId:    string;
+  docName:       string;
+  displayTitle:  string;
+  similarity:    number;
+  versionNumber?: string | number;
+  uploadedBy?:   string | null;
+  lastModified?: string | null;
+}
+
+export interface SimilarityCheckResponse {
+  matches:  SimilarityMatch[];
+  hasMatch: boolean;
+}
+ 
+export interface SimpleVersionUploadResponse {
+  documentId: string;
+  versionId: string;
+  versionNumber: string;
 }

@@ -1,69 +1,68 @@
-// src/components/Sidebar.tsx
 import { useEffect, useState } from "react";
 import {
   Box, VStack, HStack, Text, Icon,
   Flex, Image, useColorModeValue,
 } from "@chakra-ui/react";
 import { NavLink, useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useTranslation }       from "react-i18next";
 import {
   FiGrid, FiFileText, FiUsers, FiList,
   FiSettings, FiSearch, FiGitMerge, FiBell,
 } from "react-icons/fi";
-import type { IconType } from "react-icons";
-import { notificationsService } from "../services/workflow.service";
+import type { IconType }        from "react-icons";
+import { notificationService }  from "../services/notification.service";
+import type { AppNotification } from "../types/notifications";
 
 interface NavItem {
   to:       string;
   labelKey: string;
   icon:     IconType;
-  badge?:   string | number;
-  isNew?:   boolean;           // renders the purple "New" chip
-  isNotif?: boolean;           // renders the red unread counter
+  isNew?:   boolean;
+  isNotif?: boolean;
 }
 
-// Static items — unread count is injected dynamically below
 const staticItems: NavItem[] = [
-  { to: "/",             labelKey: "nav.dashboard",     icon: FiGrid },
-  { to: "/documents",    labelKey: "nav.documents",     icon: FiFileText },
-  { to: "/smart-search", labelKey: "nav.smartSearch",   icon: FiSearch,   isNew: true },
-  { to: "/workflows",    labelKey: "nav.workflows",     icon: FiGitMerge },
-  { to: "/users",        labelKey: "nav.users",         icon: FiUsers },
-  { to: "/logs",         labelKey: "nav.logs",          icon: FiList },
-  { to: "/notifications",labelKey: "nav.notifications", icon: FiBell,     isNotif: true },
-  { to: "/settings",     labelKey: "nav.settings",      icon: FiSettings },
+  { to: "/",              labelKey: "nav.dashboard",     icon: FiGrid },
+  { to: "/documents",     labelKey: "nav.documents",     icon: FiFileText },
+  { to: "/smart-search",  labelKey: "nav.smartSearch",   icon: FiSearch,   isNew: true },
+  { to: "/workflows",     labelKey: "nav.workflows",     icon: FiGitMerge },
+  { to: "/users",         labelKey: "nav.users",         icon: FiUsers },
+  { to: "/logs",          labelKey: "nav.logs",          icon: FiList },
+  { to: "/notifications", labelKey: "nav.notifications", icon: FiBell,     isNotif: true },
+  { to: "/settings",      labelKey: "nav.settings",      icon: FiSettings },
 ];
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
-  const { t }      = useTranslation();
-  const location   = useLocation();
+  const { t }    = useTranslation();
+  const location = useLocation();
   const [unread, setUnread] = useState(0);
 
-  const bg          = useColorModeValue("white",       "gray.800");
-  const border      = useColorModeValue("gray.200",    "gray.700");
-  const activeBg    = useColorModeValue("brand.50",    "whiteAlpha.100");
-  const activeColor = useColorModeValue("brand.600",   "brand.200");
-  const hoverBg     = useColorModeValue("gray.100",    "whiteAlpha.50");
+  const bg          = useColorModeValue("white",         "gray.800");
+  const border      = useColorModeValue("gray.200",      "gray.700");
+  const activeBg    = useColorModeValue("brand.50",      "whiteAlpha.100");
+  const activeColor = useColorModeValue("brand.600",     "brand.200");
+  const hoverBg     = useColorModeValue("gray.100",      "whiteAlpha.50");
 
-  // ── Poll unread notification count every 30 s ─────────────────────────────
+  const syncBadge = (notifications: AppNotification[]) => {
+    const unread = notifications.filter(n => !n.is_read).length;
+    window.dispatchEvent(new CustomEvent("notif:unread", { detail: unread }));
+  };
   useEffect(() => {
-    let mounted = true;
+    // ── 1. Fetch initial unread count once on mount ───────────────────────
+    notificationService
+      .getUnreadCount()
+      .then(({ unread_count }) => setUnread(unread_count))
+      .catch(() => {});
 
-    const fetchCount = async () => {
-      try {
-        const { unread_count } = await notificationsService.getUnreadCount();
-        if (mounted) setUnread(unread_count);
-      } catch {
-        // silently ignore — user may not be logged in yet
-      }
+    // ── 2. Listen for live updates dispatched by NotificationBell's SSE ──
+    //   NotificationBell fires window.dispatchEvent(new CustomEvent("notif:unread",
+    //   { detail: count })) whenever the count changes.
+    const handler = (e: Event) => {
+      const count = (e as CustomEvent<number>).detail;
+      setUnread(count);
     };
-
-    void fetchCount();
-    const interval = setInterval(() => void fetchCount(), 30_000);
-    return () => {
-      mounted = false;
-      clearInterval(interval);
-    };
+    window.addEventListener("notif:unread", handler);
+    return () => window.removeEventListener("notif:unread", handler);
   }, []);
 
   return (

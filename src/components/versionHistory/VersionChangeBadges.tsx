@@ -1,6 +1,3 @@
-// components/VersionHistory/VersionChangeBadges.tsx
-// Small colored chips showing additions / deletions / modifications count.
-
 import { HStack, Tag, TagLabel } from "@chakra-ui/react";
 import type { VersionChangeCount } from "../../types/versionHistory";
 

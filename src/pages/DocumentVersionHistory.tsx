@@ -1,33 +1,35 @@
-// pages/DocumentVersionHistoryPage.tsx
-// Fixes:
-//   Issue 6: content alignment — removed double padding (page px + component px)
-//   Wires: activeFilter / setFilter props to VersionSidebar
-
 import { useEffect, useState } from "react";
 import {
   Box, Flex, Text, Spinner,
-  useColorModeValue, useDisclosure,
+  useColorModeValue, useDisclosure,useToast
 } from "@chakra-ui/react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import VersionToolbar        from "../components/versionHistory/VersionToolbar";
 import VersionSidebar        from "../components/versionHistory/VersionSidebar";
 import DocumentDiffPreview   from "../components/versionHistory/DocumentDiffPreview";
+import UploadVersionModal from "../components/versionHistory/UploadVersionModal";
 import { useVersionHistory } from "../hooks/useVersionHistory";
 import { documentsService }  from "../services/documents.services";
+import { useAuth } from "../context/AuthContext";
+import { extractErrorMessage } from "../services/api.services";
 
 export default function DocumentVersionHistoryPage() {
   const { id }   = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { t }    = useTranslation();
+  const location = useLocation();
+  const toast = useToast();
 
   const { isOpen: isSidebarOpen, onOpen: openSidebar, onClose: closeSidebar } = useDisclosure();
+  const { isOpen: isUploadOpen, onOpen: openUpload, onClose: closeUpload } = useDisclosure();
 
   const pageBg     = useColorModeValue("gray.50",  "gray.900");
   const mutedColor = useColorModeValue("gray.500", "gray.400");
 
   const [docName, setDocName] = useState("document");
+
   useEffect(() => {
     if (!id) return;
     documentsService
@@ -35,6 +37,43 @@ export default function DocumentVersionHistoryPage() {
       .then((doc) => setDocName(doc.docName ?? "document"))
       .catch(() => {});
   }, [id]);
+
+  useEffect(() => {
+    const file = (location.state as { autoUploadFile?: File } | null)
+      ?.autoUploadFile;
+    if (!file || !id) return;
+  
+    // Clear the state so a refresh doesn't re-trigger the upload
+    window.history.replaceState({}, "");
+  
+    const autoUpload = async () => {
+      try {
+        const result = await documentsService.simpleVersionUpload(
+          id,
+          file,
+          userId ?? undefined,
+        );
+        await refresh();
+        toast({
+          status: "success",
+          title: t("documents.versionCreated", "New version created"),
+          description: `v${result.versionNumber} saved`,
+          duration: 4000,
+          isClosable: true,
+        });
+      } catch (err) {
+        toast({
+          status: "error",
+          title: extractErrorMessage(err, t("errors.serverError")),
+          duration: 5000,
+          isClosable: true,
+        });
+      }
+    };
+  
+    void autoUpload();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const {
     filteredGroups,
@@ -53,11 +92,18 @@ export default function DocumentVersionHistoryPage() {
     restoreVersion,
     deleteVersion,
     renameVersion,
+    refresh,
   } = useVersionHistory(id ?? "");
+  const { userId } = useAuth();
 
   const handleSelect = (vid: string) => {
     selectVersion(vid);
     closeSidebar();
+  };
+
+  const handleUploadNewVersion = async (file: File) => {
+    await documentsService.simpleVersionUpload(id ?? "", file, userId ?? undefined);
+    await refresh();
   };
 
   if (loading) {
@@ -72,7 +118,14 @@ export default function DocumentVersionHistoryPage() {
   }
 
   return (
-    <Flex direction="column" h="100%" overflow="hidden" bg={pageBg}>
+    <Flex
+      direction="column"
+      h="100%"
+      overflow="hidden"
+      bg={pageBg}
+      pl={{ base: 0, md: 8, lg: 10 }}
+      pt={{ base: 0, md: 6 }}
+    >
 
       <VersionToolbar
         docName={docName}
@@ -81,17 +134,10 @@ export default function DocumentVersionHistoryPage() {
         onRestore={restoreVersion}
         onOpenSidebar={openSidebar}
         isSidebarOpen={isSidebarOpen}
+        onUploadNewVersion={openUpload} 
       />
 
       <Flex flex={1} overflow="hidden" minH={0}>
-
-        {/*
-          Issue 6 fix: removed px from this Box entirely.
-          DocumentDiffPreview owns its own internal padding (px={{ base:4, sm:6, md:10 }}).
-          Having padding on BOTH the container and the component caused the
-          content to be indented twice relative to the title, breaking alignment.
-          Now the container is edge-to-edge and the component handles its own spacing.
-        */}
         <Box
           flex={1}
           overflowY="auto"
@@ -139,7 +185,11 @@ export default function DocumentVersionHistoryPage() {
           onRename={renameVersion}
           onToggleDiff={toggleDiff}
         />
-
+        <UploadVersionModal
+          isOpen={isUploadOpen}
+          onClose={closeUpload}
+          onUpload={handleUploadNewVersion}
+        />
       </Flex>
     </Flex>
   );

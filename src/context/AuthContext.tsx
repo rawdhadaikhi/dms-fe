@@ -5,21 +5,23 @@ import { authService } from "../services/auth.services";
 
 interface AuthContextValue {
   email:           string | null;
-  role:            string | null;   // NEW: "admin" | "user" | null
-  userId:          string | null;   // NEW: MongoDB _id
+  role:            string | null;
+  userId:          string | null;
+  username:        string | null;
   isAuthenticated: boolean;
-  isAdmin:         boolean;         // NEW: shortcut for role === "admin"
+  isAdmin:         boolean;
   login:    (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string) => Promise<void>;
+  register: (email: string, password: string, username: string) => Promise<void>;
   logout:   () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [email,  setEmail]  = useState<string | null>(authService.currentEmail());
-  const [role,   setRole]   = useState<string | null>(authService.currentRole());
-  const [userId, setUserId] = useState<string | null>(authService.currentUserId());
+  const [email,    setEmail]    = useState<string | null>(authService.currentEmail());
+  const [role,     setRole]     = useState<string | null>(authService.currentRole());
+  const [userId,   setUserId]   = useState<string | null>(authService.currentUserId());
+  const [username, setUsername] = useState<string | null>(authService.currentUsername());
 
   // Sync state if another tab logs in / out
   useEffect(() => {
@@ -27,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setEmail(authService.currentEmail());
       setRole(authService.currentRole());
       setUserId(authService.currentUserId());
+      setUsername(authService.currentUsername());
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -37,6 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       role,
       userId,
+      username,
       isAuthenticated: Boolean(email),
       isAdmin: role === "admin",
 
@@ -45,10 +49,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setEmail(authService.currentEmail());
         setRole(authService.currentRole());
         setUserId(authService.currentUserId());
+        setUsername(authService.currentUsername());
       },
 
-      async register(e, p) {
-        await authService.register(e, p);
+      async register(e, p, u) {
+        await authService.register(e, p, u);
       },
 
       logout() {
@@ -56,9 +61,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setEmail(null);
         setRole(null);
         setUserId(null);
+        setUsername(null);
       },
     }),
-    [email, role, userId]
+    [email, role, userId, username]
   );
 
   return (

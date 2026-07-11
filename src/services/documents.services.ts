@@ -5,56 +5,53 @@ import type {
   ClassificationResponse,
   LanguageDetectionResponse,
   DocumentDetail,
+  SimilarityCheckResponse,
+  SimpleVersionUploadResponse,
 } from "../types/api";
+import { authService } from "./auth.services";
+import type { AnalyticsSummary } from "../types/analytics";
+
+
+function getCurrentUserId(): string | undefined {
+  return localStorage.getItem("idms.userId") ?? undefined;
+}
+
+export function filterVisibleDocs<T extends {
+  lifecycle_status?: string;
+  status?: string;          // AI pipeline status: "uploaded" | "analyzed" | "to_verify"
+  uploadedBy?: string;
+}>(docs: T[]): T[] {
+  const currentUserId = getCurrentUserId();
+  return docs.filter(doc => {
+    const lifecycleStatus = doc.lifecycle_status ?? "draft";
+    const aiStatus        = doc.status ?? "uploaded";
+    const isOwnerOnly =
+      lifecycleStatus === "draft" ||
+      (aiStatus === "to_verify" && lifecycleStatus !== "active" && lifecycleStatus !== "archived" && lifecycleStatus !== "expired");
+
+    if (!isOwnerOnly) return true;          // non-draft, non-to_verify → always visible
+    if (!currentUserId)  return false;       // owner-only but no user context → hide
+    return doc.uploadedBy === currentUserId; // show only to the owner
+  });
+}
 
 export const documentsService = {
-  // async upload(file: File, uploadedBy?: string): Promise<DocumentUploadResponse> {
-  //   const form = new FormData();
-  //   form.append("file", file);
 
-  //   // Use explicitly passed uploadedBy, or fall back to the logged-in user's email.
-  //   // The backend stores this on the document and on every version created,
-  //   // so version history shows the correct uploader permanently.
-  //   const uploader = uploadedBy ?? localStorage.getItem("idms.email") ?? undefined;
-  //   if (uploader) form.append("uploaded_by", uploader);
-
-  //   const { data } = await api.post<DocumentUploadResponse>("/documents/upload", form, {
-  //     headers: { "Content-Type": "multipart/form-data" },
-  //   });
-  //   return data;
-  // },
-  async upload(file: File, uploadedBy?: string): Promise<DocumentUploadResponse> {
+  async upload(file: File, uploadedBy?: string, forceNew = false): Promise<DocumentUploadResponse> {
     const form = new FormData();
     form.append("file", file);
-  
-    // Robust uploader lookup — tries argument first, then stored user object, then fallback key
-    const uploadedEmailFromArg = uploadedBy ?? undefined;
-  
-    let storedUserEmail: string | undefined;
-    const storedUser = localStorage.getItem("idms.user"); // ← change this key if your auth stores user differently
-    if (storedUser) {
-      try {
-        const userObj = JSON.parse(storedUser);
-        storedUserEmail = userObj?.email;
-      } catch {
-        // ignore parse errors
-      }
-    }
-  
-    const fallbackEmail = localStorage.getItem("idms.email");
-  
-    const uploader =
-      uploadedEmailFromArg ?? storedUserEmail ?? fallbackEmail ?? undefined;
-  
-    if (uploader) {
-      form.append("uploadedBy", uploader); // ← IMPORTANT: camelCase (matches DB field)
-    }
-  
+
+    const userId = uploadedBy ?? authService.currentUserId() ?? undefined;
+    if (userId) form.append("uploaded_by", userId);
+
+    if (forceNew) form.append("force_new", "true");
+
     const { data } = await api.post<DocumentUploadResponse>("/documents/upload", form, {
       headers: { "Content-Type": "multipart/form-data" },
     });
     return data;
   },
+
   async list(skip = 0, limit = 50): Promise<DocumentListResponse> {
     const { data } = await api.get<DocumentListResponse>("/documents/", {
       params: { skip, limit },
@@ -141,5 +138,38 @@ export const documentsService = {
 
   getPreviewUrl(id: string): string {
     return `${api.defaults.baseURL}/documents/${id}/preview#toolbar=0&navpanes=0&scrollbar=1&view=FitH`;
+  },
+
+  async checkSimilarity(file: File): Promise<SimilarityCheckResponse> {
+    const form = new FormData();
+    form.append("file", file);
+    const { data } = await api.post<SimilarityCheckResponse>("/documents/check-similarity", form, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    return data;
+  },
+
+  async simpleVersionUpload(
+    documentId: string,
+    file: File,
+    uploadedBy?: string,
+  ): Promise<SimpleVersionUploadResponse> {
+    const form = new FormData();
+    form.append("file", file);
+
+    const userId = uploadedBy ?? authService.currentUserId() ?? undefined;
+    if (userId) form.append("uploaded_by", userId);
+
+    const { data } = await api.post<SimpleVersionUploadResponse>(
+      `/documents/${documentId}/versions/simple-upload`,
+      form,
+      { headers: { "Content-Type": "multipart/form-data" } },
+    );
+    return data;
+  },
+
+  async getAnalytics(): Promise<AnalyticsSummary> {
+    const { data } = await api.get<AnalyticsSummary>("/analytics/summary");
+    return data;
   },
 };

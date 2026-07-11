@@ -6,6 +6,7 @@ import {
 import { ChevronDownIcon, ChevronRightIcon } from "@chakra-ui/icons";
 import type { VersionGroup } from "../../hooks/useVersionHistory";
 import VersionRow from "./VersionRow";
+import { useAuth } from "../../context/AuthContext";
 
 interface VersionGroupSectionProps {
   group:      VersionGroup;
@@ -16,7 +17,6 @@ interface VersionGroupSectionProps {
   onDelete:   (id: string) => void;
   onRename:   (id: string, label: string) => void;
 }
-
 export default function VersionGroupSection({
   group,
   selectedId,
@@ -29,6 +29,7 @@ export default function VersionGroupSection({
   const { isOpen, onToggle } = useDisclosure({ defaultIsOpen: true });
   const labelColor = useColorModeValue("gray.400", "gray.500");
   const lineColor  = useColorModeValue("gray.200", "gray.700");
+  const { userId } = useAuth();
 
   return (
     <Box mb={1}>
@@ -72,6 +73,7 @@ export default function VersionGroupSection({
               onRestore={() => onRestore(v._id)}
               onDelete={() => onDelete(v._id)}
               onRename={(label) => onRename(v._id, label)}
+              currentUserId={userId}
             />
           ))}
         </VStack>

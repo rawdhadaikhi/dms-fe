@@ -1,8 +1,3 @@
-// components/VersionHistory/VersionSidebar.tsx
-// Fixes:
-//   Issue 1: "All Versions" filter — now functional with 3 options
-//   Issue 5: sidebar height — flex layout fixed so toggle never scrolls off
-
 import {
   Box, Flex, Text, VStack, Switch,
   Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton,
@@ -52,8 +47,6 @@ function SidebarContent({
   const textPrimary = useColorModeValue("gray.800", "gray.100");
   const textMuted   = useColorModeValue("gray.500", "gray.400");
 
-  // Moved inside the component so t() is in scope and labels re-render on language change.
-  // Previously this was a module-level const with hardcoded strings.
   const FILTER_LABELS: Record<VersionFilter, string> = {
     all:    t("versionHistory.filters.all",    "All versions"),
     manual: t("versionHistory.filters.manual", "Named only"),
@@ -61,15 +54,6 @@ function SidebarContent({
   };
 
   return (
-    /*
-      Issue 5 fix:
-      - Outer Flex is direction="column" with h="100%" and overflow="hidden"
-      - Middle scroll box has flex={1} AND minH={0}
-        minH={0} is the critical CSS fix: by default flex children have
-        minHeight:auto which prevents them from shrinking below content size.
-        Setting minH={0} allows the box to shrink and respect flex constraints,
-        making the footer always visible without scrolling.
-    */
     <Flex direction="column" h="100%" maxH="100%" overflow="hidden" bg={bg}>
 
       {/* ── Header ──────────────────────────────────────────────────── */}
@@ -77,12 +61,6 @@ function SidebarContent({
         <Text fontSize="14px" fontWeight="600" color={textPrimary} mb={3}>
           {t("versionHistory.title", "Version history")}
         </Text>
-
-        {/*
-          Issue 1 fix: filter pill is now a real Menu with 3 options.
-          Selecting "All versions", "Named only", or "Auto-saved" updates
-          activeFilter in the hook which recomputes filteredGroups.
-        */}
         <Menu placement="bottom-start" isLazy>
           <MenuButton
             as={Button}
@@ -193,11 +171,6 @@ export default function VersionSidebar({
   }
 
   return (
-    /*
-      Issue 5 fix: desktop wrapper uses display="flex" not display="block"
-      so the inner SidebarContent's h="100%" is correctly resolved.
-      With display="block", h="100%" has no flex context to resolve against.
-    */
     <Flex
       direction="column"
       w={{ md: "280px", lg: "320px", xl: "340px" }}

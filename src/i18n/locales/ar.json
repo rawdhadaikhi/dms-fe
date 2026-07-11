@@ -42,6 +42,7 @@
     "password": "كلمة المرور",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "٨ أحرف على الأقل",
+    "passwordPlaceholderlogin": "أدخل كلمة المرور الخاصة بك",
     "loginTitle": "مرحبًا بعودتك",
     "loginSubtitle": "سجّل الدخول إلى حسابك في IDMS",
     "registerTitle": "أنشئ حسابك",
@@ -50,18 +51,9 @@
     "haveAccount": "لديك حساب بالفعل؟",
     "signupCta": "إنشاء حساب",
     "signinCta": "دخول",
-    "loggedOut": "تم تسجيل خروجك"
-  },
-  "dashboard": {
-    "title": "لوحة التحكم",
-    "welcome": "مرحبًا بعودتك",
-    "statsDocuments": "إجمالي الوثائق",
-    "statsUsers": "المستخدمون النشطون",
-    "statsLanguages": "اللغات المكتشفة",
-    "statsAiRuns": "عمليات التحليل بالذكاء الاصطناعي",
-    "recentActivity": "النشاط الأخير",
-    "typesBreakdown": "أنواع الوثائق",
-    "uploadCta": "رفع وثيقة"
+    "loggedOut": "تم تسجيل خروجك",
+    "username": "اسم المستخدم",
+    "usernamePlaceholder": "أدخل اسم المستخدم الخاص بك"
   },
   "documents": {
     "title": "الوثائق",
@@ -211,250 +203,400 @@
   },
   "summarysection": {
     "summaryTitle": "الملخص",
-  "title": "ملخص الوثيقة",
-  "subtitleDone": "ملخص تم إنشاؤه بواسطة الذكاء الاصطناعي",
-  "subtitleIdle": "احصل على نظرة مختصرة عن هذه الوثيقة",
-  "tooltipCopy": "نسخ الملخص",
-  "tooltipDownload": "تحميل بصيغة .txt",
-  "btnResummarize": "إعادة التلخيص",
-  "btnGenerate": "إنشاء ملخص",
-  "btnRetry": "إعادة المحاولة",
-  "toastGenerated": "تم إنشاء الملخص",
-  "toastFailed": "فشل في إنشاء الملخص",
-  "toastCopied": "تم النسخ إلى الحافظة",
-  "emptyTitle": "لا يوجد ملخص بعد",
-  "emptyDescription": "انقر على \"إنشاء ملخص\" للحصول على ملخص تم إنشاؤه بواسطة الذكاء الاصطناعي لهذه الوثيقة.",
-  "loadingText": "جارٍ تحليل الوثيقة...",
-  "errorDefault": "حدث خطأ ما. الرجاء المحاولة مرة أخرى."
-},
-"keyPoints": {
-  "title": "النقاط الأساسية والإجراءات",
-  "subtitleIdle": "استخراج النقاط المهمة والإجراءات",
-  "subtitleDone": "تم استخراج {{count}} عنصر",
-
-  "btnExtract": "استخراج النقاط الأساسية",
-  "btnReextract": "إعادة الاستخراج",
-  "btnRetry": "إعادة المحاولة",
-  "btnCopy": "نسخ جميع النقاط",
-
-  "emptyTitle": "لا توجد نقاط بعد",
-  "emptyDescription": "انقر على \"استخراج النقاط الأساسية\" لتحديد أهم العناصر.",
-
-  "loading": "جارٍ استخراج النقاط…",
-
-  "toastCopied": "تم نسخ النقاط",
-  "toastExtracted": "تم استخراج {{count}} نقطة",
-  "toastEmpty": "اكتمل الاستخراج بدون نتائج",
-  "toastFailed": "فشل استخراج النقاط",
-  "showMore": "عرض المزيد",
-  "showLess": "عرض أقل"
-},
-"askAI": {
-  "title": "اسأل الذكاء الاصطناعي",
-  "subtitle": "اطرح أسئلة حول \"{{name}}\"",
-  "emptyTitle": "اطرح أي سؤال حول هذا المستند",
-  "suggestedTitle": "اقتراحات",
-  "placeholder": "اكتب سؤالاً حول هذا المستند…",
-  "enterHint": "Enter للإرسال",
-  "clear": "مسح المحادثة",
-  "sendError": "فشل في الحصول على الإجابة"
-},
-"searchDetailsPanel": {
-  "selectedDocument": "الوثيقة المحددة",
-  "matchingPassage": "{{count}} مقطع مطابق",
-  "matchingPassages": "{{count}} مقاطع مطابقة",
-  "pageLabel": "صفحة",
-  "openDocumentDetails": "فتح تفاصيل الوثيقة",
-  "untitled": "بدون عنوان",
-  "defaultType": "وثيقة"
-},
-"smartResultCard": {
-  "matchLabel": "{{score}}% تطابق",
-  "chunkLabel": "مقطع {{page}}",
-  "morePassage": "+{{count}} مقطع إضافي",
-  "morePassages": "+{{count}} مقاطع إضافية",
-  "openInDocument": "فتح داخل الوثيقة"
-},
-"documentMeta": {
-  "size": "الحجم",
-  "uploaded": "تاريخ الرفع"
-},
-"smartSearch": {
-  "pageTitle": "البحث الذكي",
-  "pageSubtitle": "اطرح سؤالًا أو ابحث دلاليًا عبر جميع الوثائق",
-  "searchPlaceholder": "مثال: ما هي شروط إنهاء عقد الموظفين؟",
-  "searchBtn": "بحث",
-  "searchingBtn": "جارٍ البحث…",
-  "tryAsking": "جرّب أن تسأل:",
-  "loadingText": "جارٍ البحث داخل الوثائق…",
-  "noResultsTitle": "لم يتم العثور على نتائج",
-  "noResultsDesc": "حاول إعادة صياغة سؤالك أو استخدام كلمات مفتاحية مختلفة.",
-  "emptyTitle": "بحث دلالي",
-  "emptyDesc": "اطرح سؤالًا بلغة طبيعية. سيقوم النظام بالعثور على أكثر المقاطع صلة عبر جميع وثائقك وترتيبها حسب التشابه الدلالي.",
-  "searchFailedTitle": "فشل البحث",
-  "searchFailedDesc": "حدث خطأ ما. الرجاء المحاولة مرة أخرى.",
-  "passagesMatched": "{{count}} مقاطع",
-  "documentsMatched": "{{count}} وثيقة",
-  "documentsMatchedPlural": "{{count}} وثائق",
-  "matchedAcross": "تمت مطابقتها عبر",
-  "sortRelevance": "ترتيب حسب الصلة",
-  "sortDate": "ترتيب حسب التاريخ",
-  "sortName": "ترتيب حسب الاسم"
-},
-"versionHistory": {
-  "title": "سجل الإصدارات",
-  "viewHistory": "عرض السجل",
-  "restore": "استعادة هذا الإصدار",
-  "showChanges": "إظهار التغييرات",
-  "currentVersion": "الإصدار الحالي",
-  "nameVersion": "تسمية هذا الإصدار",
-  "namePlaceholder": "مثال: النسخة النهائية",
-  "delete": "حذف الإصدار",
-  "noVersions": "لا توجد إصدارات بعد",
-  "noVersionsFilter": "لا توجد إصدارات تطابق هذا الفلتر",
-  "restored": "مُستعادة",
-  "words": "كلمة",
-  "chars": "حرف",
-  "loadingContent": "جارٍ تحميل المحتوى...",
-  "selectPrompt": "اختر إصداراً لمعاينة محتواه",
-  "contentUnavailable": "المحتوى غير متاح لهذا الإصدار.",
-  "bannerRestored": "{{label}} — هذا الإصدار هو الحالي الآن.",
-  "bannerSnapshot": "عرض الإصدار {{number}}{{label}}. لقطة للقراءة فقط.",
-  "filters": {
-    "all": "جميع الإصدارات",
-    "manual": "المسمّاة فقط",
-    "auto": "الحفظ التلقائي"
-  }
-},
-"workflows": {
+    "title": "ملخص الوثيقة",
+    "subtitleDone": "ملخص تم إنشاؤه بواسطة الذكاء الاصطناعي",
+    "subtitleIdle": "احصل على نظرة مختصرة عن هذه الوثيقة",
+    "tooltipCopy": "نسخ الملخص",
+    "tooltipDownload": "تحميل بصيغة .txt",
+    "btnResummarize": "إعادة التلخيص",
+    "btnGenerate": "إنشاء ملخص",
+    "btnRetry": "إعادة المحاولة",
+    "toastGenerated": "تم إنشاء الملخص",
+    "toastFailed": "فشل في إنشاء الملخص",
+    "toastCopied": "تم النسخ إلى الحافظة",
+    "emptyTitle": "لا يوجد ملخص بعد",
+    "emptyDescription": "انقر على \"إنشاء ملخص\" للحصول على ملخص تم إنشاؤه بواسطة الذكاء الاصطناعي لهذه الوثيقة.",
+    "loadingText": "جارٍ تحليل الوثيقة...",
+    "errorDefault": "حدث خطأ ما. الرجاء المحاولة مرة أخرى."
+  },
+  "keyPoints": {
+    "title": "النقاط الأساسية والإجراءات",
+    "subtitleIdle": "استخراج النقاط المهمة والإجراءات",
+    "subtitleDone": "تم استخراج {{count}} عنصر",
+    "btnExtract": "استخراج النقاط الأساسية",
+    "btnReextract": "إعادة الاستخراج",
+    "btnRetry": "إعادة المحاولة",
+    "btnCopy": "نسخ جميع النقاط",
+    "emptyTitle": "لا توجد نقاط بعد",
+    "emptyDescription": "انقر على \"استخراج النقاط الأساسية\" لتحديد أهم العناصر.",
+    "loading": "جارٍ استخراج النقاط…",
+    "toastCopied": "تم نسخ النقاط",
+    "toastExtracted": "تم استخراج {{count}} نقطة",
+    "toastEmpty": "اكتمل الاستخراج بدون نتائج",
+    "toastFailed": "فشل استخراج النقاط",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل"
+  },
+  "askAI": {
+    "title": "اسأل الذكاء الاصطناعي",
+    "subtitle": "اطرح أسئلة حول \"{{name}}\"",
+    "emptyTitle": "اطرح أي سؤال حول هذا المستند",
+    "suggestedTitle": "اقتراحات",
+    "placeholder": "اكتب سؤالاً حول هذا المستند…",
+    "enterHint": "Enter للإرسال",
+    "clear": "مسح المحادثة",
+    "sendError": "فشل في الحصول على الإجابة"
+  },
+  "searchDetailsPanel": {
+    "selectedDocument": "الوثيقة المحددة",
+    "matchingPassage": "{{count}} مقطع مطابق",
+    "matchingPassages": "{{count}} مقاطع مطابقة",
+    "pageLabel": "صفحة",
+    "openDocumentDetails": "فتح تفاصيل الوثيقة",
+    "untitled": "بدون عنوان",
+    "defaultType": "وثيقة"
+  },
+  "smartResultCard": {
+    "matchLabel": "{{score}}% تطابق",
+    "chunkLabel": "مقطع {{page}}",
+    "morePassage": "+{{count}} مقطع إضافي",
+    "morePassages": "+{{count}} مقاطع إضافية",
+    "openInDocument": "فتح داخل الوثيقة"
+  },
+  "documentMeta": {
+    "size": "الحجم",
+    "uploaded": "تاريخ الرفع"
+  },
+  "smartSearch": {
+    "pageTitle": "البحث الذكي",
+    "pageSubtitle": "اطرح سؤالًا أو ابحث دلاليًا عبر جميع الوثائق",
+    "searchPlaceholder": "مثال: ما هي شروط إنهاء عقد الموظفين؟",
+    "searchBtn": "بحث",
+    "searchingBtn": "جارٍ البحث…",
+    "tryAsking": "جرّب أن تسأل:",
+    "loadingText": "جارٍ البحث داخل الوثائق…",
+    "noResultsTitle": "لم يتم العثور على نتائج",
+    "noResultsDesc": "حاول إعادة صياغة سؤالك أو استخدام كلمات مفتاحية مختلفة.",
+    "emptyTitle": "بحث دلالي",
+    "emptyDesc": "اطرح سؤالًا بلغة طبيعية. سيقوم النظام بالعثور على أكثر المقاطع صلة عبر جميع وثائقك وترتيبها حسب التشابه الدلالي.",
+    "searchFailedTitle": "فشل البحث",
+    "searchFailedDesc": "حدث خطأ ما. الرجاء المحاولة مرة أخرى.",
+    "passagesMatched": "{{count}} مقاطع",
+    "documentsMatched": "{{count}} وثيقة",
+    "documentsMatchedPlural": "{{count}} وثائق",
+    "matchedAcross": "تمت مطابقتها عبر",
+    "sortRelevance": "ترتيب حسب الصلة",
+    "sortDate": "ترتيب حسب التاريخ",
+    "sortName": "ترتيب حسب الاسم"
+  },
+  "versionHistory": {
+    "title": "سجل الإصدارات",
+    "viewHistory": "عرض السجل",
+    "restore": "استعادة هذا الإصدار",
+    "showChanges": "إظهار التغييرات",
+    "currentVersion": "الإصدار الحالي",
+    "nameVersion": "تسمية هذا الإصدار",
+    "namePlaceholder": "مثال: النسخة النهائية",
+    "delete": "حذف الإصدار",
+    "noVersions": "لا توجد إصدارات بعد",
+    "noVersionsFilter": "لا توجد إصدارات تطابق هذا الفلتر",
+    "restored": "مُستعادة",
+    "words": "كلمة",
+    "chars": "حرف",
+    "loadingContent": "جارٍ تحميل المحتوى...",
+    "selectPrompt": "اختر إصداراً لمعاينة محتواه",
+    "contentUnavailable": "المحتوى غير متاح لهذا الإصدار.",
+    "bannerRestored": "{{label}} — هذا الإصدار هو الحالي الآن.",
+    "bannerSnapshot": "عرض الإصدار {{number}}{{label}}. لقطة للقراءة فقط.",
+    "filters": {
+      "all": "جميع الإصدارات",
+      "manual": "المسمّاة فقط",
+      "auto": "الحفظ التلقائي"
+    },
+    "uploadNew": "رفع إصدار جديد",
+    "dropHere": "أسقط ملفك هنا، أو",
+    "browse": "تصفح",
+    "anyFileType": "جميع أنواع الملفات مدعومة",
+    "selectedFile": "الملف المحدد",
+    "saving": "جارٍ الحفظ…",
+    "saveAsCurrentVersion": "حفظ كإصدار حالي",
+    "chooseDifferentFile": "اختر ملفاً مختلفاً",
+    "tryAnotherFile": "جرّب ملفاً مختلفاً، أو",
+    "uploadError": "فشل الرفع. يرجى المحاولة مجدداً.",
+    "identicalContent": "هذا الإصدار يحتوي على نفس محتوى الإصدار الحالي. لم يتم إنشاء إصدار جديد.",
+    "wrongDocument": "يبدو أن الملف المرفوع مستند مختلف. يرجى رفع إصدار جديد من نفس المستند.",
+    "deleteConfirmTitle": "حذف الإصدار",
+    "deleteConfirmBody": "هل أنت متأكد من حذف الإصدار {{version}}؟ لا يمكن التراجع عن هذا الإجراء.",
+    "deleteConfirm": "حذف",
+    "today": "اليوم",
+    "yesterday": "أمس"
+  },
+  "workflows": {
     "title": "سير العمل",
-    "subtitle": "إدارة خطوط الموافقة للمستندات",
-    "startWorkflow": "بدء سير عمل",
-    "noWorkflows": "لا يوجد سير عمل بعد",
-    "noWorkflowsDesc": "ابدأ سير عمل على أي مستند لتوجيهه عبر خط موافقة.",
+    "subtitle": "إدارة حالة دورة حياة المستندات",
+    "goToDocuments": "الذهاب إلى المستندات",
+    "banner": {
+      "expiringSoon_one": "مستند واحد سينتهي خلال 7 أيام",
+      "expiringSoon_other": "{{count}} مستندات ستنتهي خلال 7 أيام",
+      "due": "(الموعد النهائي {{date}})"
+    },
+    "panel": {
+      "selectPrompt": "اختر مستنداً أدناه لعرض دورة حياته",
+      "highConfidenceTooltip": "تمت معالجته تلقائياً بثقة عالية بواسطة خط الذكاء الاصطناعي",
+      "lowConfidenceTooltip": "ثقة منخفضة — يُنصح بالمراجعة اليدوية",
+      "highConfidenceBadge": "ثقة عالية · تلقائي",
+      "toVerifyBadge": "للتحقق",
+      "deadlineLabel": "الموعد النهائي:",
+      "deadlinePast": "تم تجاوز الموعد النهائي — بانتظار الانتهاء",
+      "expiringSoon": "سينتهي قريباً"
+    },
+    "row": {
+      "draftTooltip": "مسودة — مرئية لك فقط",
+      "expiringBadge": "ينتهي قريباً",
+      "manageLifecycle": "إدارة دورة الحياة"
+    },
+    "table": {
+      "empty": "لا توجد مستندات",
+      "columns": {
+        "name": "الاسم",
+        "format": "التنسيق",
+        "status": "الحالة",
+        "deadline": "الموعد النهائي",
+        "uploaded": "تاريخ الرفع"
+      }
+    },
     "status": {
-      "in_progress": "قيد التنفيذ",
-      "completed": "مكتمل",
-      "rejected": "مرفوض",
-      "cancelled": "ملغى"
+      "draft": "مسودة",
+      "active": "نشط",
+      "archived": "مؤرشف",
+      "expired": "منتهي"
     },
-    "stepStatus": {
-      "pending": "في الانتظار",
-      "in_progress": "قيد التنفيذ",
-      "approved": "موافق عليه",
-      "rejected": "مرفوض"
-    },
-    "stats": {
-      "total": "الإجمالي",
-      "pending": "يحتاج إجراء",
-      "completed": "مكتملة",
-      "rejected": "مرفوضة"
-    },
-    "card": {
-      "startedOn": "بدأ بتاريخ {{date}}",
-      "dueOn": "الموعد النهائي {{date}}",
-      "step": "الخطوة {{current}} من {{total}}",
-      "initiatedBy": "بدأه {{email}}"
-    },
-    "detail": {
-      "pipeline": "خط الموافقة",
-      "activity": "النشاط",
-      "currentStep": "الخطوة الحالية",
-      "assignedTo": "مُسند إلى",
-      "dueDate": "تاريخ الاستحقاق",
-      "stepType": "نوع الخطوة",
-      "noAssignee": "لا يوجد مُكلَّف",
-      "commentPlaceholder": "أضف تعليقاً (اختياري)…",
-      "approveBtn": "موافقة",
-      "rejectBtn": "رفض",
-      "requestChangesBtn": "طلب تعديلات",
-      "cancelWorkflow": "إلغاء سير العمل",
-      "cancelReason": "سبب الإلغاء (اختياري)",
-      "cancelConfirm": "هل تريد إلغاء سير العمل هذا؟",
-      "cancelSuccess": "تم إلغاء سير العمل",
-      "actionSuccess": "تم تقديم الإجراء بنجاح",
-      "actionFailed": "فشل تقديم الإجراء",
-      "notAssigned": "أنت غير مُكلَّف بهذه الخطوة",
-      "alreadyActed": "تم اتخاذ إجراء بالفعل على هذه الخطوة",
-      "rejectionReason": "سبب الرفض",
-      "completedOn": "اكتمل بتاريخ {{date}}",
-      "back": "العودة إلى سير العمل"
-    },
-    "start": {
-      "title": "بدء سير عمل",
-      "workflowName": "اسم سير العمل",
-      "workflowNamePlaceholder": "مثال: موافقة العقد — الربع الرابع 2024",
-      "selectTemplate": "اختر قالباً",
-      "selectTemplatePlaceholder": "اختر قالباً…",
-      "assignees": "المُكلَّفون",
-      "assignStep": "تعيين الخطوة {{step}}",
-      "assignPlaceholder": "البريد الإلكتروني أو معرف المستخدم",
-      "overallDueDate": "الموعد النهائي الكلي (اختياري)",
-      "submit": "بدء سير العمل",
-      "success": "تم بدء سير العمل بنجاح",
-      "failed": "فشل بدء سير العمل"
-    }
-  },
-  "templates": {
-    "title": "قوالب سير العمل",
-    "subtitle": "نماذج خطوط قابلة لإعادة الاستخدام — للمسؤول فقط",
-    "newTemplate": "قالب جديد",
-    "noTemplates": "لا توجد قوالب بعد",
-    "noTemplatesDesc": "أنشئ قالباً لتحديد خط موافقة قابل لإعادة الاستخدام.",
-    "steps": "{{count}} خطوة",
-    "steps_plural": "{{count}} خطوات",
-    "useTemplate": "استخدام القالب",
-    "edit": "تعديل",
-    "deactivate": "تعطيل",
-    "deactivateConfirm": "تعطيل هذا القالب؟ لن تتأثر سير العمل الموجودة.",
-    "deactivateSuccess": "تم تعطيل القالب",
-    "active": "نشط",
-    "inactive": "غير نشط",
-    "form": {
-      "createTitle": "إنشاء قالب",
-      "editTitle": "تعديل القالب",
-      "name": "اسم القالب",
-      "namePlaceholder": "مثال: موافقة العقد",
-      "description": "الوصف (اختياري)",
-      "descriptionPlaceholder": "صف متى تستخدم هذا القالب…",
-      "steps": "الخطوات",
-      "addStep": "إضافة خطوة",
-      "removeStep": "حذف",
-      "stepName": "اسم الخطوة",
-      "stepNamePlaceholder": "مثال: المراجعة القانونية",
-      "deadlineDays": "المهلة (بالأيام)",
-      "saveTemplate": "حفظ القالب",
-      "createSuccess": "تم إنشاء القالب",
-      "updateSuccess": "تم تحديث القالب",
-      "failed": "فشل حفظ القالب"
-    }
-  },
-  "notifications": {
-    "title": "الإشعارات",
-    "markAllRead": "تحديد الكل كمقروء",
-    "allRead": "تمت القراءة ✓",
-    "noNotifications": "لا توجد إشعارات",
-    "noNotificationsDesc": "أنت على اطلاع بكل شيء.",
     "tabs": {
-      "all": "الكل",
-      "unread": "غير مقروء",
-      "urgent": "عاجل"
+      "all": "الكل ({{count}})",
+      "draft": "المسودات ({{count}})",
+      "active": "النشطة ({{count}})",
+      "expiring": "تنتهي قريباً ({{count}})",
+      "archived": "المؤرشفة ({{count}})",
+      "expired": "المنتهية ({{count}})"
     },
-    "types": {
-      "approval_request": "موافقة مطلوبة",
-      "workflow_completed": "سير العمل مكتمل",
-      "workflow_rejected": "سير العمل مرفوض",
-      "workflow_cancelled": "سير العمل ملغى",
-      "step_approved": "تمت الموافقة على الخطوة",
-      "step_rejected": "تم رفض الخطوة",
-      "deadline_approaching": "الموعد النهائي قريب",
-      "deadline_overdue": "متأخر"
+    "stepper": {
+      "steps": {
+        "uploaded": {
+          "label": "تم الرفع",
+          "desc": "تم استلام الملف"
+        },
+        "to_verify": {
+          "label": "للتحقق",
+          "desc": "يحتاج مراجعة يدوية"
+        },
+        "draft": {
+          "label": "مسودة",
+          "desc": "قيد الإعداد"
+        },
+        "analysed": {
+          "label": "تم التحليل",
+          "desc": "تمت المعالجة تلقائياً"
+        },
+        "active": {
+          "label": "نشط",
+          "desc": "منشور وقيد الاستخدام"
+        },
+        "expiring": {
+          "label": "ينتهي قريباً",
+          "desc": "الموعد النهائي يقترب"
+        },
+        "expired": {
+          "label": "منتهي",
+          "desc": "تم تجاوز الموعد النهائي"
+        },
+        "archived": {
+          "label": "مؤرشف",
+          "desc": "لم يعد نشطاً"
+        }
+      }
     },
-    "timeAgo": {
-      "justNow": "الآن",
-      "minutesAgo": "منذ {{count}} دقيقة",
-      "hoursAgo": "منذ {{count}} ساعة",
-      "daysAgo": "منذ {{count}} يوم"
+    "manageModal": {
+      "subtitle": "إدارة دورة حياة المستند",
+      "aiSuggestion": {
+        "title": "اقتراح الذكاء الاصطناعي",
+        "runTooltip": "تشغيل استخراج التواريخ بالذكاء الاصطناعي",
+        "retryBtn": "إعادة المحاولة",
+        "extractBtn": "استخراج",
+        "loading": "جارٍ تحميل اقتراح الذكاء الاصطناعي…",
+        "processingTitle": "استخراج الذكاء الاصطناعي قيد التنفيذ…",
+        "processingDesc": "يقوم المجدول في الخلفية بمعالجة هذا المستند. يرجى التحقق لاحقاً.",
+        "loadError": "تعذر تحميل اقتراح الذكاء الاصطناعي",
+        "extractError": "فشل استخراج الذكاء الاصطناعي — حاول مرة أخرى",
+        "extractSuccess": "اكتمل استخراج الذكاء الاصطناعي",
+        "failedAlert": "فشل استخراج الذكاء الاصطناعي بعد {{attempts}} محاولة/محاولات. يمكنك إعادة المحاولة أو التعيين يدوياً.",
+        "noneYetTitle": "لم يتم إجراء استخراج بالذكاء الاصطناعي بعد",
+        "noneYetDesc": "سيقوم المجدول في الخلفية بمعالجة ذلك تلقائياً، أو انقر على استخراج لتشغيله الآن.",
+        "noDatesTitle": "لم يتم العثور على تواريخ يمكن التحقق منها",
+        "suggestedStatus": "الحالة المقترحة",
+        "noDeadlineFound": "لم يتم العثور على تاريخ انتهاء أو موعد نهائي — فقط تاريخ إصدار. تم تحديد المستند كنشط لكن لن يتم تعيين موعد نهائي تلقائياً. يمكنك تعيين واحد يدوياً إذا لزم الأمر.",
+        "allDatesFound": "جميع التواريخ الموجودة ({{count}})",
+        "applyBtn": "تطبيق اقتراح الذكاء الاصطناعي",
+        "appliedNote": "✓ تم تطبيق اقتراح الذكاء الاصطناعي — انقر على حفظ للتأكيد",
+        "matchesNote": "✓ دورة الحياة الحالية تطابق بالفعل اقتراح الذكاء الاصطناعي"
+      },
+      "dateTypes": {
+        "expiration_date": "تاريخ الانتهاء",
+        "deadline": "الموعد النهائي",
+        "renewal_date": "تاريخ التجديد",
+        "start_date": "تاريخ البدء",
+        "signature_date": "تاريخ التوقيع",
+        "other": "تاريخ"
+      },
+      "manualOverride": {
+        "title": "التعديل اليدوي",
+        "statusLabel": "الحالة",
+        "deadlineLabel": "الموعد النهائي",
+        "clearBtn": "مسح",
+        "autoActivateHint": "سيؤدي تعيين موعد نهائي إلى تفعيل هذا المستند تلقائياً حتى تعمل التذكيرات."
+      },
+      "openDocument": "فتح المستند",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "updateSuccess": "تم تحديث دورة الحياة",
+      "updateError": "فشل تحديث دورة الحياة"
     }
+  },
+
+  "dashboard": {
+  "title": "لوحة التحليلات",
+  "subtitle": "نظرة عامة على ذكاء المستندات على مستوى النظام",
+  "lastUpdated": "آخر تحديث: {{time}}",
+  "refreshTooltip": "تحديث البيانات",
+  "refreshBtn": "تحديث",
+  "loadError": "فشل تحميل التحليلات. يرجى المحاولة مرة أخرى.",
+  "kpi": {
+    "totalDocuments": "إجمالي المستندات",
+    "totalDocumentsSub": "{{count}} رفعاً هذا الشهر",
+    "activeDocuments": "المستندات النشطة",
+    "activeDocumentsSub": "{{count}} تم رفعها هذا الأسبوع",
+    "aiConfidenceRate": "معدل ثقة الذكاء الاصطناعي",
+    "aiConfidenceRateSub": "متوسط النتيجة: {{pct}}%",
+    "totalStorage": "إجمالي التخزين",
+    "totalStorageSub": "المتوسط: {{size}} / مستند"
+  },
+  "charts": {
+    "uploadActivity": "نشاط الرفع — آخر 30 يوماً",
+    "uploadsTooltipLabel": "الرفعات",
+    "documentTypes": "أنواع المستندات",
+    "lifecycleDistribution": "توزيع حالة دورة الحياة",
+    "formatBreakdown": "التوزيع حسب التنسيق",
+    "workflowsByStatus": "مثيلات سير العمل حسب الحالة",
+    "documentsByLanguage": "المستندات حسب اللغة"
+  },
+  "stats": {
+    "totalVersions": "إجمالي الإصدارات",
+    "multiVersionDocuments": "المستندات متعددة الإصدارات",
+    "activeUsers7d": "المستخدمون النشطون (7 أيام)",
+    "totalWorkflows": "إجمالي سير العمل",
+    "completedThisMonth": "المكتملة هذا الشهر",
+    "avgCompletionTime": "متوسط وقت الإنجاز",
+    "totalUsers": "إجمالي المستخدمين"
+  },
+  "chartValueLabels": {
+    "analyzed": "تم التحليل",
+    "to_verify": "للتحقق",
+    "uploaded": "تم الرفع",
+    "failed": "فشل",
+    "draft": "مسودة",
+    "active": "نشط",
+    "archived": "مؤرشف",
+    "expired": "منتهي",
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "txt": "TXT",
+    "eml": "EML",
+    "msg": "MSG",
+    "contract": "عقد",
+    "invoice": "فاتورة",
+    "report": "تقرير",
+    "email": "بريد إلكتروني",
+    "other": "أخرى",
+    "in_progress": "قيد التنفيذ",
+    "completed": "مكتمل",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى"
   }
+},
+"similarity": {
+  "checking": "جارٍ البحث عن مستندات مشابهة…",
+  "checkingDesc": "جارٍ مقارنة مستندك بالمكتبة…",
+  "foundTitle": "تم العثور على مستندات مشابهة",
+"description_zero": "لا يوجد مستندات مشابهة موجودة. يمكنك حفظه كمستند جديد.",
+"description_one": "مستندك مشابه جداً لمستند واحد موجود. يمكنك حفظه كمستند جديد تماماً، أو إضافته كإصدار جديد لإحدى المطابقات أدناه.",
+"description_two": "مستندك مشابه جداً لمستندين موجودين. يمكنك حفظه كمستند جديد تماماً، أو إضافته كإصدار جديد لإحدى المطابقات أدناه.",
+"description_few": "مستندك مشابه جداً لـ {{count}} مستندات موجودة. يمكنك حفظه كمستند جديد تماماً، أو إضافته كإصدار جديد لإحدى المطابقات أدناه.",
+"description_many": "مستندك مشابه جداً لـ {{count}} مستنداً موجوداً. يمكنك حفظه كمستند جديد تماماً، أو إضافته كإصدار جديد لإحدى المطابقات أدناه.",
+"description_other": "مستندك مشابه جداً لـ {{count}} مستند موجود. يمكنك حفظه كمستند جديد تماماً، أو إضافته كإصدار جديد لإحدى المطابقات أدناه.",
+  "veryHigh": "تشابه عالٍ جداً",
+  "high": "تشابه عالٍ",
+  "versionHint": "سيتم نقلك إلى سجل الإصدارات للرفع",
+  "addVersion": "إضافة كإصدار جديد",
+  "saveNewDocument": "حفظ كمستند جديد"
+},
+"notifications": {
+  "title": "الإشعارات",
+  "markAllRead": "تمييز الكل كمقروء",
+  "allRead": "تم تمييز جميع الإشعارات كمقروءة",
+  "noNotifications": "لا توجد إشعارات",
+  "noNotificationsDesc": "ستظهر هنا الإشعارات المتعلقة بمستنداتك وسير عملك.",
+  "types": {
+    "document_uploaded": "تم الرفع",
+    "version_uploaded": "إصدار جديد",
+    "version_restored": "تمت الاستعادة",
+    "version_renamed": "تمت إعادة التسمية",
+    "document_updated": "تم التحديث",
+    "status_changed": "الحالة",
+    "deadline_reminder": "الموعد النهائي",
+    "document_expired": "منتهي",
+    "document_archived": "مؤرشف",
+    "default": "معلومة"
+  },
+  "timeAgo": {
+    "justNow": "الآن",
+    "minutes_zero": "قبل أقل من دقيقة",
+    "minutes_one": "قبل دقيقة",
+    "minutes_two": "قبل دقيقتين",
+    "minutes_few": "قبل {{count}} دقائق",
+    "minutes_many": "قبل {{count}} دقيقة",
+    "minutes_other": "قبل {{count}} دقيقة",
+    "hours_zero": "قبل أقل من ساعة",
+    "hours_one": "قبل ساعة",
+    "hours_two": "قبل ساعتين",
+    "hours_few": "قبل {{count}} ساعات",
+    "hours_many": "قبل {{count}} ساعة",
+    "hours_other": "قبل {{count}} ساعة",
+    "days_zero": "قبل أقل من يوم",
+    "days_one": "قبل يوم",
+    "days_two": "قبل يومين",
+    "days_few": "قبل {{count}} أيام",
+    "days_many": "قبل {{count}} يوماً",
+    "days_other": "قبل {{count}} يوم"
+  },
+  "unreadBadge_zero": "لا يوجد غير مقروء",
+  "unreadBadge_one": "إشعار واحد غير مقروء",
+  "unreadBadge_two": "إشعاران غير مقروءين",
+  "unreadBadge_few": "{{count}} إشعارات غير مقروءة",
+  "unreadBadge_many": "{{count}} إشعاراً غير مقروء",
+  "unreadBadge_other": "{{count}} إشعار غير مقروء",
+  "tabs": {
+    "all": "الكل",
+    "unread": "غير مقروء",
+    "urgent": "عاجل",
+    "allWithCount_zero": "الكل (لا يوجد)",
+    "allWithCount_one": "الكل (واحد)",
+    "allWithCount_two": "الكل (اثنان)",
+    "allWithCount_few": "الكل ({{count}})",
+    "allWithCount_many": "الكل ({{count}})",
+    "allWithCount_other": "الكل ({{count}})"
+  },
+  "markReadAria": "وضع علامة كمقروء",
+  "deleteAria": "حذف",
+  "loadError": "خطأ في الخادم — تعذر تحميل الإشعارات",
+  "markAllError": "فشل وضع علامة على الكل كمقروء"
+}
 }
