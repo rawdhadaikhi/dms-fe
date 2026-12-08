@@ -1,7 +1,11 @@
 export interface User {
   _id: string;
   email: string;
+  username?: string | null;
+  role: "admin" | "user";
   is_active: boolean;
+  storage_used_bytes: number;
+  storage_quota_bytes: number;
   created_at: string;
   updated_at: string;
 }
@@ -21,6 +25,11 @@ export interface DocumentSummary {
   status: "uploaded" | "processing" | "analyzed" | "to_verify" | "failed";
   languageCode: string | null;
   languageName: string | null;
+  lifecycle_status?: "draft" | "active" | "archived" | "expired";
+  deadline?:         string | null;
+  last_viewed_at?:   string | null;
+  uploadedBy?:      string | null;
+  
 }
 
 export interface DocumentListResponse {
@@ -143,4 +152,42 @@ export interface LanguageDetectionResponse {
 
 export interface ApiError {
   message: string;
+}
+
+export interface SimilarityMatch {
+  documentId:    string;
+  docName:       string;
+  displayTitle:  string;
+  similarity:    number;
+  versionNumber?: string | number;
+  uploadedBy?:   string | null;
+  lastModified?: string | null;
+}
+
+export interface SimilarityCheckResponse {
+  matches:  SimilarityMatch[];
+  hasMatch: boolean;
+}
+ 
+export interface SimpleVersionUploadResponse {
+  documentId: string;
+  versionId: string;
+  versionNumber: string;
+}
+
+// ── admin user management payloads ──────────────────────────────────────
+
+export interface AdminUserCreatePayload {
+  email: string;
+  password: string;
+  username?: string;
+  role?: "admin" | "user";
+  storage_quota_bytes?: number;
+}
+
+export interface AdminUserUpdatePayload {
+  username?: string;
+  role?: "admin" | "user";
+  is_active?: boolean;
+  storage_quota_bytes?: number;
 }

@@ -1,6 +1,7 @@
+
 import axios, { AxiosError } from "axios";
 
-const API_BASE_URL =
+export const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
   "http://127.0.0.1:8000";
 
@@ -20,9 +21,6 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (error: AxiosError<{ message?: string }>) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem("idms.token");
-    }
     return Promise.reject(error);
   }
 );

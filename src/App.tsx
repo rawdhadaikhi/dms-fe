@@ -5,7 +5,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { DirectionProvider } from "./context/DirectionContext";
 import { DashboardLayout } from "./layouts/DashboardLayout";
 import { AuthLayout } from "./layouts/AuthLayout";
-import { ProtectedRoute } from "./routes/ProtectedRoute";
+import { ProtectedRoute, AdminRoute } from "./routes/ProtectedRoute";  // ← updated
 import LoginPage from "./pages/Login";
 import RegisterPage from "./pages/Register";
 import DashboardPage from "./pages/Dashboard";
@@ -14,6 +14,11 @@ import UsersPage from "./pages/Users";
 import LogsPage from "./pages/Logs";
 import SettingsPage from "./pages/Settings";
 import NotFoundPage from "./pages/NotFound";
+import DocumentDetailPage from "./pages/DocumentDetails";
+import SmartSearch from "./pages/SmartSearch";
+import DocumentVersionHistoryPage from "./pages/DocumentVersionHistory";
+import WorkflowsPage from "./pages/Workflows";
+import NotificationsPage from "./pages/Notifications";
 
 export default function App() {
   return (
@@ -37,8 +42,21 @@ export default function App() {
               >
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/documents" element={<DocumentsPage />} />
+                <Route path="/smart-search" element={<SmartSearch />} />
+                <Route path="/documents/:id/history" element={<DocumentVersionHistoryPage />} />
+                <Route path="/documents/:id" element={<DocumentDetailPage />} />
                 <Route path="/users" element={<UsersPage />} />
-                <Route path="/logs" element={<LogsPage />} />
+                <Route path="/workflows" element={<WorkflowsPage />} />
+                <Route path="/notifications" element={<NotificationsPage />} />
+                <Route
+                  path="/logs"
+                  element={
+                    <AdminRoute>
+                      <LogsPage />
+                    </AdminRoute>
+                  }
+
+                />
                 <Route path="/settings" element={<SettingsPage />} />
               </Route>
 

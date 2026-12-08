@@ -32,13 +32,17 @@
     "documents": "Documents",
     "users": "Users",
     "logs": "Logs",
-    "settings": "Settings"
+    "settings": "Settings",
+    "smartSearch": "Smart Search",
+    "workflows": "Workflows",
+    "notifications": "Notifications"
   },
   "auth": {
     "email": "Email",
     "password": "Password",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "At least 8 characters",
+    "passwordPlaceholderlogin": "Enter your password",
     "loginTitle": "Welcome back",
     "loginSubtitle": "Sign in to your IDMS account",
     "registerTitle": "Create your account",
@@ -47,18 +51,9 @@
     "haveAccount": "Already have an account?",
     "signupCta": "Sign up",
     "signinCta": "Sign in",
-    "loggedOut": "You have been logged out"
-  },
-  "dashboard": {
-    "title": "Dashboard",
-    "welcome": "Welcome back",
-    "statsDocuments": "Total documents",
-    "statsUsers": "Active users",
-    "statsLanguages": "Languages detected",
-    "statsAiRuns": "AI analyses run",
-    "recentActivity": "Recent activity",
-    "typesBreakdown": "Document types",
-    "uploadCta": "Upload a document"
+    "loggedOut": "You have been logged out",
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username"
   },
   "documents": {
     "title": "Documents",
@@ -99,7 +94,18 @@
     "verifyInfo": "This document has low AI confidence. You can correct the predictions manually.",
     "addTag": "Add tag",
     "verified": "Document verified",
-    "typeOptions": "report, email, contract, invoice"
+    "typeOptions": "report, email, contract, invoice",
+    "documentUpdated": "Document updated successfully",
+    "updateFailed": "Failed to update document",
+    "deleteFailed": "Failed to delete document",
+    "confirmDeleteName": "Delete \"{{name}}\"?",
+    "editDetails": "Edit document details",
+    "typePlaceholder": "Select or enter a document type",
+    "tagPlaceholder": "Add a tag",
+    "aiProcessed": "AI Processed",
+    "fileSize": "File Size",
+    "uploadedOn": "Uploaded On",
+    "noTagsAvailable": "No tags available"
   },
   "users": {
     "title": "Users",
@@ -161,7 +167,8 @@
     "registerFailed": "Registration failed",
     "emailTaken": "This email is already registered",
     "serverError": "Server error, please try again",
-    "networkError": "Network error, check your connection"
+    "networkError": "Network error, check your connection",
+    "notFound": "Document not found"
   },
   "ai": {
     "thinking": "AI is thinking...",
@@ -193,5 +200,353 @@
     "addTagPlaceholder": "Add a keyword and press Enter…",
     "confirmResults": "Confirm & save",
     "noTags": "no keywords detected"
+  },
+  "summarysection": {
+    "summaryTitle": "Summary",
+    "title": "Document Summary",
+    "subtitleDone": "AI-generated summary",
+    "subtitleIdle": "Get a concise overview of this document",
+    "tooltipCopy": "Copy summary",
+    "tooltipDownload": "Download as .txt",
+    "btnResummarize": "Re-summarize",
+    "btnGenerate": "Generate Summary",
+    "btnRetry": "Retry",
+    "toastGenerated": "Summary generated",
+    "toastFailed": "Failed to generate summary",
+    "toastCopied": "Copied to clipboard",
+    "emptyTitle": "No summary yet",
+    "emptyDescription": "Click \"Generate Summary\" to get an AI-generated overview of this document.",
+    "loadingText": "Analyzing document...",
+    "errorDefault": "Something went wrong. Please try again."
+  },
+  "keyPoints": {
+    "title": "Key Points & Actions",
+    "subtitleIdle": "Extract important points and action items",
+    "subtitleDone": "{{count}} items extracted",
+    "btnExtract": "Extract Key Points",
+    "btnReextract": "Re-extract",
+    "btnRetry": "Retry",
+    "btnCopy": "Copy all key points",
+    "emptyTitle": "No key points yet",
+    "emptyDescription": "Click \"Extract Key Points\" to identify the most important points and action items.",
+    "loading": "Extracting key points…",
+    "toastCopied": "Key points copied",
+    "toastExtracted": "{{count}} key points extracted",
+    "toastEmpty": "Extraction complete — no points found",
+    "toastFailed": "Failed to extract key points",
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "askAI": {
+    "title": "Ask AI",
+    "subtitle": "Ask questions about \"{{name}}\"",
+    "emptyTitle": "Ask anything about this document",
+    "suggestedTitle": "Suggested",
+    "placeholder": "Ask a question about this document…",
+    "enterHint": "Enter to send",
+    "clear": "Clear conversation",
+    "sendError": "Failed to get answer"
+  },
+  "searchDetailsPanel": {
+    "selectedDocument": "Selected document",
+    "matchingPassage": "{{count}} matching passage",
+    "matchingPassages": "{{count}} matching passages",
+    "pageLabel": "Page",
+    "openDocumentDetails": "Open document details",
+    "untitled": "Untitled",
+    "defaultType": "document"
+  },
+  "smartResultCard": {
+    "matchLabel": "{{score}}% match",
+    "chunkLabel": "Chunk {{page}}",
+    "morePassage": "+{{count}} more passage",
+    "morePassages": "+{{count}} more passages",
+    "openInDocument": "Open in document"
+  },
+  "documentMeta": {
+    "size": "Size",
+    "uploaded": "Uploaded"
+  },
+  "smartSearch": {
+    "pageTitle": "Smart Search",
+    "pageSubtitle": "Ask a question or search semantically across all documents",
+    "searchPlaceholder": "e.g. What are the termination conditions for employees?",
+    "searchBtn": "Search",
+    "searchingBtn": "Searching…",
+    "tryAsking": "Try asking:",
+    "loadingText": "Searching across documents…",
+    "noResultsTitle": "No results found",
+    "noResultsDesc": "Try rephrasing your query or using different keywords.",
+    "emptyTitle": "Semantic search",
+    "emptyDesc": "Ask a question in plain language. The system finds the most relevant passages across all your documents, ranked by semantic similarity.",
+    "searchFailedTitle": "Search failed",
+    "searchFailedDesc": "Something went wrong. Please try again.",
+    "passagesMatched": "{{count}} passages",
+    "documentsMatched": "{{count}} document",
+    "documentsMatchedPlural": "{{count}} documents",
+    "matchedAcross": "matched across",
+    "sortRelevance": "Sort by relevance",
+    "sortDate": "Sort by date",
+    "sortName": "Sort by name"
+  },
+  "versionHistory": {
+    "title": "Version history",
+    "viewHistory": "View History",
+    "restore": "Restore this version",
+    "showChanges": "Show changes",
+    "currentVersion": "Current version",
+    "nameVersion": "Name this version",
+    "namePlaceholder": "e.g. Final version",
+    "delete": "Delete version",
+    "noVersions": "No versions yet",
+    "noVersionsFilter": "No versions match this filter",
+    "restored": "restored",
+    "words": "words",
+    "chars": "chars",
+    "loadingContent": "Loading content...",
+    "selectPrompt": "Select a version to preview its content",
+    "contentUnavailable": "Content unavailable for this version.",
+    "bannerRestored": "{{label}} — this version is now current.",
+    "bannerSnapshot": "Viewing version {{number}}{{label}}. Read-only snapshot.",
+    "filters": {
+      "all": "All versions",
+      "manual": "Named only",
+      "auto": "Auto-saved"
+    },
+    "uploadNew": "Upload New Version",
+    "dropHere": "Drop your file here, or",
+    "browse": "browse",
+    "anyFileType": "Any file type supported",
+    "selectedFile": "Selected file",
+    "saving": "Saving…",
+    "saveAsCurrentVersion": "Save as Current Version",
+    "chooseDifferentFile": "Choose Different File",
+    "tryAnotherFile": "Try a different file, or",
+    "uploadError": "Upload failed. Please try again.",
+    "identicalContent": "This version has identical content to the current version. No new version was created.",
+    "wrongDocument": "The uploaded file appears to be a different document. Please upload a new version of the same document.",
+    "deleteConfirmTitle": "Delete version",
+    "deleteConfirmBody": "Are you sure you want to delete version {{version}}? This action cannot be undone.",
+    "deleteConfirm": "Delete",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+"workflows": {
+  "title": "Workflows",
+  "subtitle": "Manage document lifecycle status",
+  "goToDocuments": "Go to Documents",
+  "banner": {
+    "expiringSoon_one": "{{count}} document is expiring within 7 days",
+    "expiringSoon_other": "{{count}} documents are expiring within 7 days",
+    "due": "(due {{date}})"
+  },
+  "panel": {
+    "selectPrompt": "Select a document below to view its lifecycle",
+    "highConfidenceTooltip": "Automatically processed with high confidence by the AI pipeline",
+    "lowConfidenceTooltip": "Low confidence — manual review recommended",
+    "highConfidenceBadge": "High confidence · Auto",
+    "toVerifyBadge": "To verify",
+    "deadlineLabel": "Deadline:",
+    "deadlinePast": "Deadline passed — pending expiry",
+    "expiringSoon": "Expiring soon"
+  },
+  "row": {
+    "draftTooltip": "Draft — only visible to you",
+    "expiringBadge": "Expiring",
+    "manageLifecycle": "Manage lifecycle"
+  },
+  "table": {
+    "empty": "No documents found",
+    "columns": {
+      "name": "Name",
+      "format": "Format",
+      "status": "Status",
+      "deadline": "Deadline",
+      "uploaded": "Uploaded"
+    }
+  },
+  "status": {
+    "draft": "Draft",
+    "active": "Active",
+    "archived": "Archived",
+    "expired": "Expired"
+  },
+  "tabs": {
+    "all": "All ({{count}})",
+    "draft": "Draft ({{count}})",
+    "active": "Active ({{count}})",
+    "expiring": "Expiring ({{count}})",
+    "archived": "Archived ({{count}})",
+    "expired": "Expired ({{count}})"
+  },
+  "manageModal": {
+  "subtitle": "Manage document lifecycle",
+  "aiSuggestion": {
+    "title": "AI Suggestion",
+    "runTooltip": "Run AI date extraction",
+    "retryBtn": "Retry",
+    "extractBtn": "Extract",
+    "loading": "Loading AI suggestion…",
+    "processingTitle": "AI extraction in progress…",
+    "processingDesc": "The background scheduler is processing this document. Check back shortly.",
+    "loadError": "Could not load AI suggestion",
+    "extractError": "AI extraction failed — try again",
+    "extractSuccess": "AI extraction complete",
+    "failedAlert": "AI extraction failed after {{attempts}} attempt(s). You can retry or set manually.",
+    "noneYetTitle": "No AI extraction yet",
+    "noneYetDesc": "The background scheduler will process this automatically, or click Extract to run it now.",
+    "noDatesTitle": "No verifiable dates found",
+    "suggestedStatus": "Suggested status",
+    "noDeadlineFound": "No expiry or deadline found — only an issuance date. The document is marked active but no deadline will be set automatically. Set one manually if needed.",
+    "allDatesFound": "All dates found ({{count}})",
+    "applyBtn": "Apply AI suggestion",
+    "appliedNote": "✓ AI suggestion applied — click Save to confirm",
+    "matchesNote": "✓ Current lifecycle already matches AI suggestion"
+  },
+  "dateTypes": {
+    "expiration_date": "Expiration date",
+    "deadline": "Deadline",
+    "renewal_date": "Renewal date",
+    "start_date": "Start date",
+    "signature_date": "Signature date",
+    "other": "Date"
+  },
+  "manualOverride": {
+    "title": "Manual Override",
+    "statusLabel": "Status",
+    "deadlineLabel": "Deadline",
+    "clearBtn": "Clear",
+    "autoActivateHint": "Setting a deadline will automatically activate this document so reminders fire."
+  },
+  "openDocument": "Open document",
+  "cancel": "Cancel",
+  "save": "Save",
+  "updateSuccess": "Lifecycle updated",
+  "updateError": "Failed to update lifecycle"
+},
+"stepper": {
+  "steps": {
+    "uploaded":  { "label": "Uploaded",  "desc": "File received" },
+    "to_verify": { "label": "To Verify", "desc": "Needs manual review" },
+    "draft":     { "label": "Draft",     "desc": "Being prepared" },
+    "analysed":  { "label": "Analysed",  "desc": "Auto-processed" },
+    "active":    { "label": "Active",    "desc": "Published & in use" },
+    "expiring":  { "label": "Expiring",  "desc": "Deadline approaching" },
+    "expired":   { "label": "Expired",   "desc": "Deadline passed" },
+    "archived":  { "label": "Archived",  "desc": "No longer active" }
   }
+}},
+  "dashboard": {
+  "title": "Analytics Dashboard",
+  "subtitle": "System-wide document intelligence overview",
+  "lastUpdated": "Last updated: {{time}}",
+  "refreshTooltip": "Refresh data",
+  "refreshBtn": "Refresh",
+  "loadError": "Failed to load analytics. Please try again.",
+  "kpi": {
+    "totalDocuments": "Total Documents",
+    "totalDocumentsSub": "{{count}} uploads this month",
+    "activeDocuments": "Active Documents",
+    "activeDocumentsSub": "{{count}} uploaded this week",
+    "aiConfidenceRate": "AI Confidence Rate",
+    "aiConfidenceRateSub": "Avg score: {{pct}}%",
+    "totalStorage": "Total Storage",
+    "totalStorageSub": "Avg: {{size}} / doc"
+  },
+  "charts": {
+    "uploadActivity": "Upload Activity — Last 30 Days",
+    "uploadsTooltipLabel": "Uploads",
+    "documentTypes": "Document Types",
+    "lifecycleDistribution": "Lifecycle Status Distribution",
+    "formatBreakdown": "Format Breakdown",
+    "workflowsByStatus": "Workflow Instances by Status",
+    "documentsByLanguage": "Documents by Language"
+  },
+  "stats": {
+    "totalVersions": "Total Versions",
+    "multiVersionDocuments": "Multi-version Documents",
+    "activeUsers7d": "Active Users (7 days)",
+    "totalWorkflows": "Total Workflows",
+    "completedThisMonth": "Completed This Month",
+    "avgCompletionTime": "Avg Completion Time",
+    "totalUsers": "Total Users"
+  },
+  "chartValueLabels": {
+    "analyzed": "Analyzed",
+    "to_verify": "To Verify",
+    "uploaded": "Uploaded",
+    "failed": "Failed",
+    "draft": "Draft",
+    "active": "Active",
+    "archived": "Archived",
+    "expired": "Expired",
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "txt": "TXT",
+    "eml": "EML",
+    "msg": "MSG",
+    "contract": "Contract",
+    "invoice": "Invoice",
+    "report": "Report",
+    "email": "Email",
+    "other": "Other",
+    "in_progress": "In Progress",
+    "completed": "Completed",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  }
+},
+"similarity": {
+  "checking": "Checking for similar documents…",
+  "checkingDesc": "Comparing your document against the library…",
+  "foundTitle": "Similar documents found",
+  "description_one": "Your document is very similar to {{count}} existing document. You can save it as a brand-new document, or add it as a new version of one of the matches below.",
+  "description_other": "Your document is very similar to {{count}} existing documents. You can save it as a brand-new document, or add it as a new version of one of the matches below.",
+  "veryHigh": "Very high similarity",
+  "high": "High similarity",
+  "versionHint": "You'll be taken to the version history to upload",
+  "addVersion": "Add as new version",
+  "saveNewDocument": "Save as new document"
+},
+"notifications": {
+  "title": "Notifications",
+  "markAllRead": "Mark all as read",
+  "allRead": "All notifications marked as read",
+  "noNotifications": "No notifications",
+  "noNotificationsDesc": "Notifications about your documents and workflows will appear here.",
+  "types": {
+    "document_uploaded": "Uploaded",
+    "version_uploaded": "New Version",
+    "version_restored": "Restored",
+    "version_renamed": "Renamed",
+    "document_updated": "Updated",
+    "status_changed": "Status",
+    "deadline_reminder": "Deadline",
+    "document_expired": "Expired",
+    "document_archived": "Archived",
+    "default": "Info"
+  },
+  "timeAgo": {
+    "justNow": "Just now",
+    "minutes_one": "{{count}}m ago",
+    "minutes_other": "{{count}}m ago",
+    "hours_one": "{{count}}h ago",
+    "hours_other": "{{count}}h ago",
+    "days_one": "{{count}}d ago",
+    "days_other": "{{count}}d ago"
+  },
+  "unreadBadge_one": "{{count}} unread",
+  "unreadBadge_other": "{{count}} unread",
+  "tabs": {
+    "all": "All",
+    "unread": "Unread",
+    "urgent": "Urgent",
+    "allWithCount_one": "All ({{count}})",
+    "allWithCount_other": "All ({{count}})"
+  },
+  "markReadAria": "Mark as read",
+  "deleteAria": "Delete",
+  "loadError": "Server error — could not load notifications",
+  "markAllError": "Failed to mark all as read"
+}
 }

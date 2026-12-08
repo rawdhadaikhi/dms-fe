@@ -32,13 +32,17 @@
     "documents": "Documents",
     "users": "Utilisateurs",
     "logs": "Journaux",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "smartSearch": "Recherche intelligente",
+    "workflows": "Flux de travail",
+    "notifications": "Notifications"
   },
   "auth": {
     "email": "Adresse email",
     "password": "Mot de passe",
     "emailPlaceholder": "vous@exemple.com",
     "passwordPlaceholder": "Minimum 8 caractères",
+    "passwordPlaceholderlogin": "Entrez votre mot de passe",
     "loginTitle": "Bon retour",
     "loginSubtitle": "Connectez-vous à votre compte IDMS",
     "registerTitle": "Créer votre compte",
@@ -47,18 +51,9 @@
     "haveAccount": "Déjà un compte ?",
     "signupCta": "S'inscrire",
     "signinCta": "Se connecter",
-    "loggedOut": "Vous avez été déconnecté"
-  },
-  "dashboard": {
-    "title": "Tableau de bord",
-    "welcome": "Bon retour",
-    "statsDocuments": "Documents totaux",
-    "statsUsers": "Utilisateurs actifs",
-    "statsLanguages": "Langues détectées",
-    "statsAiRuns": "Analyses IA effectuées",
-    "recentActivity": "Activité récente",
-    "typesBreakdown": "Types de documents",
-    "uploadCta": "Téléverser un document"
+    "loggedOut": "Vous avez été déconnecté",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "Entrez votre nom d'utilisateur"
   },
   "documents": {
     "title": "Documents",
@@ -99,7 +94,18 @@
     "verifyInfo": "Ce document a une confiance IA faible. Vous pouvez corriger les prédictions manuellement.",
     "addTag": "Ajouter un tag",
     "verified": "Document vérifié",
-    "typeOptions": "report, email, contract, invoice"
+    "typeOptions": "report, email, contract, invoice",
+    "documentUpdated": "Document mis à jour avec succès",
+    "updateFailed": "Échec de la mise à jour du document",
+    "deleteFailed": "Échec de la suppression du document",
+    "confirmDeleteName": "Supprimer \"{{name}}\" ?",
+    "editDetails": "Modifier les détails du document",
+    "typePlaceholder": "Sélectionnez ou saisissez un type de document",
+    "tagPlaceholder": "Ajouter un tag",
+    "aiProcessed": "Traité par IA",
+    "fileSize": "Taille du fichier",
+    "uploadedOn": "Date d'import",
+    "noTagsAvailable": "Aucun tag disponible"
   },
   "users": {
     "title": "Utilisateurs",
@@ -161,7 +167,8 @@
     "registerFailed": "Échec de l'inscription",
     "emailTaken": "Cette adresse email est déjà utilisée",
     "serverError": "Erreur serveur, veuillez réessayer",
-    "networkError": "Erreur réseau, vérifiez votre connexion"
+    "networkError": "Erreur réseau, vérifiez votre connexion",
+    "notFound": "Document introuvable"
   },
   "ai": {
     "thinking": "L'IA est en cours d'analyse...",
@@ -193,5 +200,354 @@
     "addTagPlaceholder": "Ajouter un mot-clé et appuyer sur Entrée…",
     "confirmResults": "Confirmer et enregistrer",
     "noTags": "aucun mot-clé détecté"
+  },
+  "summarysection": {
+    "summaryTitle": "Résumé",
+    "title": "Résumé du document",
+    "subtitleDone": "Résumé généré par IA",
+    "subtitleIdle": "Obtenez un aperçu concis de ce document",
+    "tooltipCopy": "Copier le résumé",
+    "tooltipDownload": "Télécharger en .txt",
+    "btnResummarize": "Re-résumer",
+    "btnGenerate": "Générer un résumé",
+    "btnRetry": "Réessayer",
+    "toastGenerated": "Résumé généré",
+    "toastFailed": "Échec de génération du résumé",
+    "toastCopied": "Copié dans le presse-papiers",
+    "emptyTitle": "Aucun résumé pour le moment",
+    "emptyDescription": "Cliquez sur \"Générer un résumé\" pour obtenir un aperçu généré par IA de ce document.",
+    "loadingText": "Analyse du document...",
+    "errorDefault": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "keyPoints": {
+    "title": "Points clés et actions",
+    "subtitleIdle": "Extraire les points importants et les actions",
+    "subtitleDone": "{{count}} éléments extraits",
+    "btnExtract": "Extraire les points clés",
+    "btnReextract": "Réextraire",
+    "btnRetry": "Réessayer",
+    "btnCopy": "Copier tous les points",
+    "emptyTitle": "Aucun point clé",
+    "emptyDescription": "Cliquez sur \"Extraire les points clés\" pour identifier les éléments importants.",
+    "loading": "Extraction des points clés…",
+    "toastCopied": "Points copiés",
+    "toastExtracted": "{{count}} points extraits",
+    "toastEmpty": "Extraction terminée — aucun point trouvé",
+    "toastFailed": "Échec de l'extraction",
+    "showMore": "Afficher plus",
+    "showLess": "Afficher moins"
+  },
+  "askAI": {
+    "title": "Poser une question à l’IA",
+    "subtitle": "Posez des questions sur \"{{name}}\"",
+    "emptyTitle": "Posez n’importe quelle question sur ce document",
+    "suggestedTitle": "Suggestions",
+    "placeholder": "Posez une question sur ce document…",
+    "enterHint": "Entrée pour envoyer",
+    "clear": "Effacer la conversation",
+    "sendError": "Échec de la réponse"
+  },
+  "searchDetailsPanel": {
+    "selectedDocument": "Document sélectionné",
+    "matchingPassage": "{{count}} passage correspondant",
+    "matchingPassages": "{{count}} passages correspondants",
+    "pageLabel": "Page",
+    "openDocumentDetails": "Ouvrir les détails du document",
+    "untitled": "Sans titre",
+    "defaultType": "document"
+  },
+  "smartResultCard": {
+    "matchLabel": "{{score}}% correspondance",
+    "chunkLabel": "Extrait {{page}}",
+    "morePassage": "+{{count}} passage supplémentaire",
+    "morePassages": "+{{count}} passages supplémentaires",
+    "openInDocument": "Ouvrir dans le document"
+  },
+  "documentMeta": {
+    "size": "Taille",
+    "uploaded": "Importé"
+  },
+  "smartSearch": {
+    "pageTitle": "Recherche intelligente",
+    "pageSubtitle": "Posez une question ou recherchez sémantiquement dans tous les documents",
+    "searchPlaceholder": "ex : Quelles sont les conditions de résiliation des employés ?",
+    "searchBtn": "Rechercher",
+    "searchingBtn": "Recherche…",
+    "tryAsking": "Essayez de demander :",
+    "loadingText": "Recherche dans les documents…",
+    "noResultsTitle": "Aucun résultat trouvé",
+    "noResultsDesc": "Essayez de reformuler votre requête ou d'utiliser d'autres mots-clés.",
+    "emptyTitle": "Recherche sémantique",
+    "emptyDesc": "Posez une question en langage naturel. Le système trouve les passages les plus pertinents dans tous vos documents, classés par similarité sémantique.",
+    "searchFailedTitle": "Échec de la recherche",
+    "searchFailedDesc": "Une erreur est survenue. Veuillez réessayer.",
+    "passagesMatched": "{{count}} passages",
+    "documentsMatched": "{{count}} document",
+    "documentsMatchedPlural": "{{count}} documents",
+    "matchedAcross": "correspondants dans",
+    "sortRelevance": "Trier par pertinence",
+    "sortDate": "Trier par date",
+    "sortName": "Trier par nom"
+  },
+  "versionHistory": {
+    "title": "Historique des versions",
+    "viewHistory": "Voir l'historique",
+    "restore": "Restaurer cette version",
+    "showChanges": "Afficher les modifications",
+    "currentVersion": "Version actuelle",
+    "nameVersion": "Nommer cette version",
+    "namePlaceholder": "ex. Version finale",
+    "delete": "Supprimer la version",
+    "noVersions": "Aucune version pour l'instant",
+    "noVersionsFilter": "Aucune version ne correspond à ce filtre",
+    "restored": "restaurée",
+    "words": "mots",
+    "chars": "car.",
+    "loadingContent": "Chargement du contenu...",
+    "selectPrompt": "Sélectionnez une version pour prévisualiser son contenu",
+    "contentUnavailable": "Contenu indisponible pour cette version.",
+    "bannerRestored": "{{label}} — cette version est maintenant active.",
+    "bannerSnapshot": "Affichage de la version {{number}}{{label}}. Instantané en lecture seule.",
+    "filters": {
+      "all": "Toutes les versions",
+      "manual": "Nommées uniquement",
+      "auto": "Sauvegarde auto"
+    },
+    "uploadNew": "Téléverser une nouvelle version",
+    "dropHere": "Déposez votre fichier ici, ou",
+    "browse": "parcourir",
+    "anyFileType": "Tous les types de fichiers sont acceptés",
+    "selectedFile": "Fichier sélectionné",
+    "saving": "Enregistrement…",
+    "saveAsCurrentVersion": "Enregistrer comme version actuelle",
+    "chooseDifferentFile": "Choisir un autre fichier",
+    "tryAnotherFile": "Essayez un autre fichier, ou",
+    "uploadError": "Échec du téléversement. Veuillez réessayer.",
+    "identicalContent": "Cette version a un contenu identique à la version actuelle. Aucune nouvelle version n'a été créée.",
+    "wrongDocument": "Le fichier téléversé semble être un document différent. Veuillez téléverser une nouvelle version du même document.",
+    "deleteConfirmTitle": "Supprimer la version",
+    "deleteConfirmBody": "Êtes-vous sûr de vouloir supprimer la version {{version}} ? Cette action est irréversible.",
+    "deleteConfirm": "Supprimer",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier"
+  },
+  "workflows": {
+    "title": "Flux de travail",
+    "subtitle": "Gérer le statut du cycle de vie des documents",
+    "goToDocuments": "Aller aux documents",
+    "banner": {
+      "expiringSoon_one": "{{count}} document expire dans les 7 jours",
+      "expiringSoon_other": "{{count}} documents expirent dans les 7 jours",
+      "due": "(échéance {{date}})"
+    },
+    "panel": {
+      "selectPrompt": "Sélectionnez un document ci-dessous pour voir son cycle de vie",
+      "highConfidenceTooltip": "Traité automatiquement avec une confiance élevée par le pipeline IA",
+      "lowConfidenceTooltip": "Confiance faible — révision manuelle recommandée",
+      "highConfidenceBadge": "Confiance élevée · Auto",
+      "toVerifyBadge": "À vérifier",
+      "deadlineLabel": "Échéance :",
+      "deadlinePast": "Échéance dépassée — en attente d'expiration",
+      "expiringSoon": "Expire bientôt"
+    },
+    "row": {
+      "draftTooltip": "Brouillon — visible uniquement par vous",
+      "expiringBadge": "Expire bientôt",
+      "manageLifecycle": "Gérer le cycle de vie"
+    },
+    "table": {
+      "empty": "Aucun document trouvé",
+      "columns": {
+        "name": "Nom",
+        "format": "Format",
+        "status": "Statut",
+        "deadline": "Échéance",
+        "uploaded": "Téléversé le"
+      }
+    },
+    "status": {
+      "draft": "Brouillon",
+      "active": "Actif",
+      "archived": "Archivé",
+      "expired": "Expiré"
+    },
+    "tabs": {
+      "all": "Tous ({{count}})",
+      "draft": "Brouillons ({{count}})",
+      "active": "Actifs ({{count}})",
+      "expiring": "Expirent bientôt ({{count}})",
+      "archived": "Archivés ({{count}})",
+      "expired": "Expirés ({{count}})"
+    },
+    "stepper": {
+      "steps": {
+        "uploaded":  { "label": "Téléversé",   "desc": "Fichier reçu" },
+        "to_verify": { "label": "À vérifier",  "desc": "Révision manuelle nécessaire" },
+        "draft":     { "label": "Brouillon",   "desc": "En préparation" },
+        "analysed":  { "label": "Analysé",     "desc": "Traité automatiquement" },
+        "active":    { "label": "Actif",       "desc": "Publié et en cours d'utilisation" },
+        "expiring":  { "label": "Expire bientôt", "desc": "Échéance proche" },
+        "expired":   { "label": "Expiré",      "desc": "Échéance dépassée" },
+        "archived":  { "label": "Archivé",     "desc": "Plus actif" }
+      }
+    },
+    "manageModal": {
+  "subtitle": "Gérer le cycle de vie du document",
+  "aiSuggestion": {
+    "title": "Suggestion IA",
+    "runTooltip": "Lancer l'extraction de dates par IA",
+    "retryBtn": "Réessayer",
+    "extractBtn": "Extraire",
+    "loading": "Chargement de la suggestion IA…",
+    "processingTitle": "Extraction IA en cours…",
+    "processingDesc": "Le planificateur en arrière-plan traite ce document. Revenez bientôt.",
+    "loadError": "Impossible de charger la suggestion IA",
+    "extractError": "Échec de l'extraction IA — réessayez",
+    "extractSuccess": "Extraction IA terminée",
+    "failedAlert": "Échec de l'extraction IA après {{attempts}} tentative(s). Vous pouvez réessayer ou définir manuellement.",
+    "noneYetTitle": "Aucune extraction IA pour le moment",
+    "noneYetDesc": "Le planificateur en arrière-plan traitera cela automatiquement, ou cliquez sur Extraire pour le lancer maintenant.",
+    "noDatesTitle": "Aucune date vérifiable trouvée",
+    "suggestedStatus": "Statut suggéré",
+    "noDeadlineFound": "Aucune échéance ou expiration trouvée — seulement une date d'émission. Le document est marqué actif mais aucune échéance ne sera définie automatiquement. Définissez-en une manuellement si nécessaire.",
+    "allDatesFound": "Toutes les dates trouvées ({{count}})",
+    "applyBtn": "Appliquer la suggestion IA",
+    "appliedNote": "✓ Suggestion IA appliquée — cliquez sur Enregistrer pour confirmer",
+    "matchesNote": "✓ Le cycle de vie actuel correspond déjà à la suggestion IA"
+  },
+  "dateTypes": {
+    "expiration_date": "Date d'expiration",
+    "deadline": "Échéance",
+    "renewal_date": "Date de renouvellement",
+    "start_date": "Date de début",
+    "signature_date": "Date de signature",
+    "other": "Date"
+  },
+  "manualOverride": {
+    "title": "Modification manuelle",
+    "statusLabel": "Statut",
+    "deadlineLabel": "Échéance",
+    "clearBtn": "Effacer",
+    "autoActivateHint": "Définir une échéance activera automatiquement ce document pour que les rappels se déclenchent."
+  },
+  "openDocument": "Ouvrir le document",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "updateSuccess": "Cycle de vie mis à jour",
+  "updateError": "Échec de la mise à jour du cycle de vie"
+}
+  },
+  "dashboard": {
+  "title": "Tableau de bord analytique",
+  "subtitle": "Vue d'ensemble de l'intelligence documentaire à l'échelle du système",
+  "lastUpdated": "Dernière mise à jour : {{time}}",
+  "refreshTooltip": "Actualiser les données",
+  "refreshBtn": "Actualiser",
+  "loadError": "Échec du chargement des analyses. Veuillez réessayer.",
+  "kpi": {
+    "totalDocuments": "Total des documents",
+    "totalDocumentsSub": "{{count}} téléversements ce mois-ci",
+    "activeDocuments": "Documents actifs",
+    "activeDocumentsSub": "{{count}} téléversés cette semaine",
+    "aiConfidenceRate": "Taux de confiance IA",
+    "aiConfidenceRateSub": "Score moyen : {{pct}}%",
+    "totalStorage": "Stockage total",
+    "totalStorageSub": "Moyenne : {{size}} / document"
+  },
+  "charts": {
+    "uploadActivity": "Activité de téléversement — 30 derniers jours",
+    "uploadsTooltipLabel": "Téléversements",
+    "documentTypes": "Types de documents",
+    "lifecycleDistribution": "Répartition du statut de cycle de vie",
+    "formatBreakdown": "Répartition par format",
+    "workflowsByStatus": "Instances de flux de travail par statut",
+    "documentsByLanguage": "Documents par langue"
+  },
+  "stats": {
+    "totalVersions": "Total des versions",
+    "multiVersionDocuments": "Documents multi-versions",
+    "activeUsers7d": "Utilisateurs actifs (7 jours)",
+    "totalWorkflows": "Total des flux de travail",
+    "completedThisMonth": "Terminés ce mois-ci",
+    "avgCompletionTime": "Durée moyenne d'achèvement",
+    "totalUsers": "Total des utilisateurs"
+  },
+  "chartValueLabels": {
+    "analyzed": "Analysé",
+    "to_verify": "À vérifier",
+    "uploaded": "Téléversé",
+    "failed": "Échoué",
+    "draft": "Brouillon",
+    "active": "Actif",
+    "archived": "Archivé",
+    "expired": "Expiré",
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "txt": "TXT",
+    "eml": "EML",
+    "msg": "MSG",
+    "contract": "Contrat",
+    "invoice": "Facture",
+    "report": "Rapport",
+    "email": "E-mail",
+    "other": "Autre",
+    "in_progress": "En cours",
+    "completed": "Terminé",
+    "rejected": "Rejeté",
+    "cancelled": "Annulé"
   }
+},
+"similarity": {
+  "checking": "Recherche de documents similaires…",
+  "checkingDesc": "Comparaison de votre document avec la bibliothèque…",
+  "foundTitle": "Documents similaires trouvés",
+  "description_one": "Votre document est très similaire à {{count}} document existant. Vous pouvez l'enregistrer comme nouveau document, ou l'ajouter comme nouvelle version de l'une des correspondances ci-dessous.",
+  "description_other": "Votre document est très similaire à {{count}} documents existants. Vous pouvez l'enregistrer comme nouveau document, ou l'ajouter comme nouvelle version de l'une des correspondances ci-dessous.",
+  "veryHigh": "Similarité très élevée",
+  "high": "Similarité élevée",
+  "versionHint": "Vous serez redirigé vers l'historique des versions pour téléverser",
+  "addVersion": "Ajouter comme nouvelle version",
+  "saveNewDocument": "Enregistrer comme nouveau document"
+},
+"notifications": {
+  "title": "Notifications",
+  "markAllRead": "Tout marquer comme lu",
+  "allRead": "Toutes les notifications ont été marquées comme lues",
+  "noNotifications": "Aucune notification",
+  "noNotificationsDesc": "Les notifications concernant vos documents et flux de travail apparaîtront ici.",
+  "types": {
+    "document_uploaded": "Téléversé",
+    "version_uploaded": "Nouvelle version",
+    "version_restored": "Restauré",
+    "version_renamed": "Renommé",
+    "document_updated": "Mis à jour",
+    "status_changed": "Statut",
+    "deadline_reminder": "Échéance",
+    "document_expired": "Expiré",
+    "document_archived": "Archivé",
+    "default": "Info"
+  },
+  "timeAgo": {
+    "justNow": "À l'instant",
+    "minutes_one": "il y a {{count}} min",
+    "minutes_other": "il y a {{count}} min",
+    "hours_one": "il y a {{count}} h",
+    "hours_other": "il y a {{count}} h",
+    "days_one": "il y a {{count}} j",
+    "days_other": "il y a {{count}} j"
+  },
+  "unreadBadge_one": "{{count}} non lu",
+  "unreadBadge_other": "{{count}} non lus",
+  "tabs": {
+    "all": "Tous",
+    "unread": "Non lu",
+    "urgent": "Urgent",
+    "allWithCount_one": "Tous ({{count}})",
+    "allWithCount_other": "Tous ({{count}})"
+  },
+  "markReadAria": "Marquer comme lu",
+  "deleteAria": "Supprimer",
+  "loadError": "Erreur serveur — impossible de charger les notifications",
+  "markAllError": "Échec du marquage de toutes les notifications comme lues"
+}
 }

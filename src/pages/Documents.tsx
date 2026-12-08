@@ -34,14 +34,16 @@ import {
 import { DeleteIcon, ViewIcon } from "@chakra-ui/icons";
 import { FiUploadCloud, FiFile, FiList, FiGrid } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { documentsService } from "../services/documents.services.ts";
-import type { DocumentSummary, DocumentUploadResponse } from "../types/api";
+import { useNavigate } from "react-router-dom";
+import { documentsService, filterVisibleDocs, validateFileBeforeUpload } from "../services/documents.services.ts";
+import type { DocumentSummary, DocumentUploadResponse, SimilarityMatch } from "../types/api";
 import { extractErrorMessage } from "../services/api.services.ts";
-import { DocumentDetailDrawer } from "../components/DocumentDetailDrawer";
 import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
 import { DocumentCard } from "../components/DocumentCard";
 import { AIConfirmModal } from "../components/AIConfirmModal";
+import { SimilarDocumentModal } from "../components/SimilarDocumentModal";
 import type { AIExplanation } from "../types/ai";
+import { useAuth } from "../context/AuthContext";
 
 type ViewMode = "list" | "grid";
 const VIEW_MODE_KEY = "idms.docs.viewMode";
@@ -63,6 +65,8 @@ function formatBytes(n: number): string {
 export default function DocumentsPage() {
   const { t, i18n } = useTranslation();
   const toast = useToast();
+  const navigate = useNavigate();
+  const { isAdmin, userId } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cardBg = useColorModeValue("white", "gray.800");
   const border = useColorModeValue("gray.200", "gray.700");
@@ -76,19 +80,29 @@ export default function DocumentsPage() {
   const [toDelete, setToDelete] = useState<DocumentSummary | null>(null);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const [detailId, setDetailId] = useState<string | null>(null);
-  const detailDisc = useDisclosure();
+
+  // ── Filters ────────────────────────────────────────────────────────────────
   const [fTypes, setFTypes] = useState<FilterOption[]>([]);
   const [fStatuses, setFStatuses] = useState<FilterOption[]>([]);
   const [fFormats, setFFormats] = useState<FilterOption[]>([]);
   const [fLangs, setFLangs] = useState<FilterOption[]>([]);
+
   const [viewMode, setViewMode] = useState<ViewMode>(
     () => (localStorage.getItem(VIEW_MODE_KEY) as ViewMode) || "grid"
   );
+
+  // ── AI modal state ─────────────────────────────────────────────────────────
   const [aiStep, setAiStep] = useState<"processing" | "result" | null>(null);
   const [aiProgress, setAiProgress] = useState(0);
   const [aiExplanation, setAiExplanation] = useState<AIExplanation | null>(null);
   const [pendingUpload, setPendingUpload] = useState<DocumentUploadResponse | null>(null);
+
+  // ── Similarity modal state ─────────────────────────────────────────────────
+  const [showSimilarityModal, setShowSimilarityModal] = useState(false);
+  const [checkingSimilarity, setCheckingSimilarity] = useState(false);
+  const [similarityMatches, setSimilarityMatches] = useState<SimilarityMatch[]>([]);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+
   useEffect(() => {
     localStorage.setItem(VIEW_MODE_KEY, viewMode);
   }, [viewMode]);
@@ -97,7 +111,7 @@ export default function DocumentsPage() {
     setLoading(true);
     try {
       const res = await documentsService.list(0, 100);
-      setDocs(res.documents);
+      setDocs(filterVisibleDocs(res.documents));
     } catch (err) {
       toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
     } finally {
@@ -109,11 +123,12 @@ export default function DocumentsPage() {
     void load();
   }, [load]);
 
+  // ── NEW: single source of truth for delete permission ────────────────────
+  const canDelete = (doc: DocumentSummary) =>
+    isAdmin || (userId != null && doc.uploadedBy === userId);
+
+  // ── Progress simulation ────────────────────────────────────────────────────
   const simulateProgress = (onDone: () => void) => {
-    // Progression in 3 phases over ~15 seconds
-    // Phase 1: 0→40% in 5s (language detection)
-    // Phase 2: 40→75% in 5s (classification)
-    // Phase 3: 75→95% in 5s (tags), then proceeds to "result"
     const steps: Array<{ target: number; duration: number }> = [
       { target: 40, duration: 5000 },
       { target: 75, duration: 5000 },
@@ -123,48 +138,34 @@ export default function DocumentsPage() {
     let stepIndex = 0;
 
     const runStep = () => {
-      if (stepIndex >= steps.length) {
-        onDone();
-        return;
-      }
+      if (stepIndex >= steps.length) { onDone(); return; }
       const { target, duration } = steps[stepIndex];
       const start = current;
       const startTime = performance.now();
-
       const tick = () => {
         const elapsed = performance.now() - startTime;
         const ratio = Math.min(elapsed / duration, 1);
         current = Math.round(start + (target - start) * ratio);
         setAiProgress(current);
-        if (ratio < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          stepIndex++;
-          runStep();
-        }
+        if (ratio < 1) requestAnimationFrame(tick);
+        else { stepIndex++; runStep(); }
       };
       requestAnimationFrame(tick);
     };
-
     runStep();
   };
 
-  const handleFiles = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
-    const file = files[0];
+  // ── Core upload (after similarity check passes) ────────────────────────────
+
+  const proceedWithUpload = async (file: File, forceNew = false) => {
     setUploading(true);
     setAiStep("processing");
     setAiProgress(0);
 
-    // started upload and simulation in parallel
-    const uploadPromise = documentsService.upload(file);
-
-    const simulationPromise = new Promise<void>((resolve) => {
-      simulateProgress(resolve);
-    });
+    const uploadPromise = documentsService.upload(file, undefined, forceNew);
+    const simulationPromise = new Promise<void>((resolve) => { simulateProgress(resolve); });
 
     try {
-     // Wait for both: actual upload + 15 seconds of simulation
       const [result] = await Promise.all([uploadPromise, simulationPromise]);
       setPendingUpload(result);
       setAiProgress(100);
@@ -180,24 +181,92 @@ export default function DocumentsPage() {
     } catch (err) {
       setAiStep(null);
       setAiProgress(0);
-      toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
+      const status =
+        (err as { response?: { status?: number } })?.response?.status === 409
+          ? "warning"
+          : "error";
+      toast({ status, title: extractErrorMessage(err, t("errors.serverError")) });
     } finally {
       setUploading(false);
     }
   };
 
-  const handleConfirmAI = async () => {
-    if (!pendingUpload || !aiExplanation) {
-      setAiStep(null);
+  // ── File entry point: run similarity check first ───────────────────────────
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const file = files[0];
+
+    const validationError = validateFileBeforeUpload(file);
+    if (validationError) {
+      toast({ status: "error", title: validationError });
       return;
     }
+
+    setPendingFile(file);
+    setCheckingSimilarity(true);
+    setSimilarityMatches([]);
+    setShowSimilarityModal(true);
+
+    try {
+      const simResult = await documentsService.checkSimilarity(file);
+
+      if (simResult.matches && simResult.matches.length > 0) {
+        setSimilarityMatches(simResult.matches);
+        setCheckingSimilarity(false);
+        return;
+      }
+    } catch {
+      // Similarity check failed silently — just proceed with upload
+    }
+
+    setShowSimilarityModal(false);
+    setCheckingSimilarity(false);
+    await proceedWithUpload(file);
+    setPendingFile(null);
+  };
+
+  const handleSimilarityNewDocument = () => {
+    const file = pendingFile;
+    setShowSimilarityModal(false);
+    setSimilarityMatches([]);
+    setPendingFile(null);
+    if (file) void proceedWithUpload(file, true);
+  };
+
+  const handleSimilarityNewVersion = (documentId: string) => {
+    setShowSimilarityModal(false);
+    setSimilarityMatches([]);
+    setPendingFile(null);
+    navigate(`/documents/${documentId}/history`);
+  };
+
+  const handleSimilarityCancel = () => {
+    setShowSimilarityModal(false);
+    setSimilarityMatches([]);
+    setPendingFile(null);
+    setCheckingSimilarity(false);
+  };
+
+  // ── AI modal: confirm ──────────────────────────────────────────────────────
+  const handleConfirmAI = async () => {
+    if (!pendingUpload || !aiExplanation) { setAiStep(null); return; }
     try {
       await documentsService.verify(pendingUpload.documentId, {
         type: aiExplanation.classification ?? null,
         languageCode: aiExplanation.extractedLanguage ?? null,
         tags: aiExplanation.tags,
       });
-      toast({ status: "success", title: t("documents.uploaded") });
+
+      const isReupload = (pendingUpload as { isReupload?: boolean }).isReupload;
+      const newVersion = (pendingUpload as { newVersion?: string }).newVersion;
+
+      toast({
+        status: "success",
+        title: isReupload
+          ? t("documents.reuploaded", "New version created")
+          : t("documents.uploaded"),
+        description: isReupload && newVersion ? `v${newVersion} saved` : undefined,
+      });
       await load();
     } catch (err) {
       toast({ status: "error", title: extractErrorMessage(err, t("errors.serverError")) });
@@ -208,17 +277,24 @@ export default function DocumentsPage() {
     }
   };
 
+  // ── AI modal: reject ───────────────────────────────────────────────────────
   const handleRejectAI = () => {
     setAiStep(null);
     setAiProgress(0);
+    const isReupload = (pendingUpload as { isReupload?: boolean } | null)?.isReupload;
+    const newVersion = (pendingUpload as { newVersion?: string } | null)?.newVersion;
     setPendingUpload(null);
-    toast({ status: "info", title: t("documents.uploaded") });
+    toast({
+      status: "info",
+      title: isReupload
+        ? t("documents.reuploaded", "New version created")
+        : t("documents.uploaded"),
+      description: isReupload && newVersion ? `v${newVersion} saved` : undefined,
+    });
   };
 
-  const requestDelete = (doc: DocumentSummary) => {
-    setToDelete(doc);
-    onOpen();
-  };
+  // ── Delete ─────────────────────────────────────────────────────────────────
+  const requestDelete = (doc: DocumentSummary) => { setToDelete(doc); onOpen(); };
 
   const confirmDelete = async () => {
     if (!toDelete) return;
@@ -234,54 +310,30 @@ export default function DocumentsPage() {
     }
   };
 
+  // ── Helpers ────────────────────────────────────────────────────────────────
   const fmtDate = (s: string) =>
     new Date(s).toLocaleDateString(i18n.language, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
+      year: "numeric", month: "short", day: "numeric",
     });
 
   const uniq = (arr: (string | null | undefined)[]): string[] =>
     Array.from(new Set(arr.filter((v): v is string => Boolean(v))));
 
-  const typeOptions: FilterOption[] = uniq(docs.map((d) => d.type)).map((v) => ({
-    value: v,
-    label: v,
-  }));
-  const statusOptions: FilterOption[] = uniq(docs.map((d) => d.status)).map((v) => ({
-    value: v,
-    label: v,
-  }));
-  const formatOptions: FilterOption[] = uniq(docs.map((d) => d.format)).map((v) => ({
-    value: v,
-    label: v.toUpperCase(),
-  }));
+  const typeOptions: FilterOption[] = uniq(docs.map((d) => d.type)).map((v) => ({ value: v, label: v }));
+  const statusOptions: FilterOption[] = uniq(docs.map((d) => d.status)).map((v) => ({ value: v, label: v }));
+  const formatOptions: FilterOption[] = uniq(docs.map((d) => d.format)).map((v) => ({ value: v, label: v.toUpperCase() }));
   const langMap = new Map<string, string>();
-  docs.forEach((d) => {
-    if (d.languageCode && !langMap.has(d.languageCode)) {
-      langMap.set(d.languageCode, d.languageName ?? d.languageCode);
-    }
-  });
-  const langOptions: FilterOption[] = Array.from(langMap.entries()).map(
-    ([code, name]) => ({
-      value: code,
-      label: `${name} (${code.toUpperCase()})`,
-    })
-  );
+  docs.forEach((d) => { if (d.languageCode && !langMap.has(d.languageCode)) langMap.set(d.languageCode, d.languageName ?? d.languageCode); });
+  const langOptions: FilterOption[] = Array.from(langMap.entries()).map(([code, name]) => ({ value: code, label: `${name} (${code.toUpperCase()})` }));
 
   const has = (opts: FilterOption[], v?: string | null) =>
     opts.length === 0 || (v != null && opts.some((o) => o.value === v));
 
   const filtered = docs.filter(
-    (d) =>
-      has(fTypes, d.type) &&
-      has(fStatuses, d.status) &&
-      has(fFormats, d.format) &&
-      has(fLangs, d.languageCode)
+    (d) => has(fTypes, d.type) && has(fStatuses, d.status) && has(fFormats, d.format) && has(fLangs, d.languageCode)
   );
 
-  const anyFilter =
-    fTypes.length + fStatuses.length + fFormats.length + fLangs.length > 0;
+  const anyFilter = fTypes.length + fStatuses.length + fFormats.length + fLangs.length > 0;
 
   return (
     <Stack spacing={6}>
@@ -290,6 +342,7 @@ export default function DocumentsPage() {
         <Text color="gray.500">{t("documents.subtitle")}</Text>
       </Box>
 
+      {/* ── Upload dropzone ── */}
       <Box
         bg={isDragging ? "brand.50" : dropBg}
         borderWidth="2px"
@@ -301,24 +354,15 @@ export default function DocumentsPage() {
         cursor="pointer"
         transition="all 0.2s"
         onClick={() => fileInputRef.current?.click()}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setIsDragging(true);
-        }}
+        onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragLeave={() => setIsDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setIsDragging(false);
-          void handleFiles(e.dataTransfer.files);
-        }}
+        onDrop={(e) => { e.preventDefault(); setIsDragging(false); void handleFiles(e.dataTransfer.files); }}
         _dark={{ bg: isDragging ? "brand.900" : dropBg }}
       >
         <Flex direction="column" align="center" gap={2}>
           <Icon as={FiUploadCloud} boxSize={10} color="brand.500" />
           <Text fontWeight="semibold">{t("documents.uploadDrop")}</Text>
-          <Text fontSize="sm" color="gray.500">
-            {t("documents.uploadFormats")}
-          </Text>
+          <Text fontSize="sm" color="gray.500">{t("documents.uploadFormats")}</Text>
           {uploading && <Spinner size="sm" mt={2} />}
         </Flex>
         <input
@@ -326,84 +370,37 @@ export default function DocumentsPage() {
           type="file"
           accept=".pdf,.docx,.txt,.eml,.msg"
           hidden
-          onChange={(e) => {
-            void handleFiles(e.target.files);
-            e.target.value = "";
-          }}
+          onChange={(e) => { void handleFiles(e.target.files); e.target.value = ""; }}
         />
       </Box>
 
+      {/* ── Document list ── */}
       <Box bg={cardBg} p={{ base: 3, md: 5 }} borderRadius="xl" borderWidth="1px" borderColor={border}>
+        {/* Filters + view toggle */}
         <Flex wrap="wrap" gap={3} mb={4} align="end">
-          <MultiSelectFilter
-            label={t("filters.type")}
-            options={typeOptions}
-            value={fTypes}
-            onChange={setFTypes}
-          />
-          <MultiSelectFilter
-            label={t("filters.status")}
-            options={statusOptions}
-            value={fStatuses}
-            onChange={setFStatuses}
-          />
-          <MultiSelectFilter
-            label={t("filters.format")}
-            options={formatOptions}
-            value={fFormats}
-            onChange={setFFormats}
-          />
-          <MultiSelectFilter
-            label={t("filters.language")}
-            options={langOptions}
-            value={fLangs}
-            onChange={setFLangs}
-          />
+          <MultiSelectFilter label={t("filters.type")} options={typeOptions} value={fTypes} onChange={setFTypes} />
+          <MultiSelectFilter label={t("filters.status")} options={statusOptions} value={fStatuses} onChange={setFStatuses} />
+          <MultiSelectFilter label={t("filters.format")} options={formatOptions} value={fFormats} onChange={setFFormats} />
+          <MultiSelectFilter label={t("filters.language")} options={langOptions} value={fLangs} onChange={setFLangs} />
           {anyFilter && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setFTypes([]);
-                setFStatuses([]);
-                setFFormats([]);
-                setFLangs([]);
-              }}
-            >
+            <Button size="sm" variant="ghost" onClick={() => { setFTypes([]); setFStatuses([]); setFFormats([]); setFLangs([]); }}>
               {t("filters.reset")}
             </Button>
           )}
-
           <Box flex="1" />
-
           <ButtonGroup size="sm" isAttached variant="outline">
             <Tooltip label={t("documents.viewGrid")}>
-              <IconButton
-                aria-label={t("documents.viewGrid")}
-                icon={<Icon as={FiGrid} />}
-                isActive={viewMode === "grid"}
-                onClick={() => setViewMode("grid")}
-                colorScheme={viewMode === "grid" ? "brand" : undefined}
-                variant={viewMode === "grid" ? "solid" : "outline"}
-              />
+              <IconButton aria-label={t("documents.viewGrid")} icon={<Icon as={FiGrid} />} isActive={viewMode === "grid"} onClick={() => setViewMode("grid")} colorScheme={viewMode === "grid" ? "brand" : undefined} variant={viewMode === "grid" ? "solid" : "outline"} />
             </Tooltip>
             <Tooltip label={t("documents.viewList")}>
-              <IconButton
-                aria-label={t("documents.viewList")}
-                icon={<Icon as={FiList} />}
-                isActive={viewMode === "list"}
-                onClick={() => setViewMode("list")}
-                colorScheme={viewMode === "list" ? "brand" : undefined}
-                variant={viewMode === "list" ? "solid" : "outline"}
-              />
+              <IconButton aria-label={t("documents.viewList")} icon={<Icon as={FiList} />} isActive={viewMode === "list"} onClick={() => setViewMode("list")} colorScheme={viewMode === "list" ? "brand" : undefined} variant={viewMode === "list" ? "solid" : "outline"} />
             </Tooltip>
           </ButtonGroup>
         </Flex>
 
+        {/* Content */}
         {loading ? (
-          <HStack justify="center" py={10}>
-            <Spinner />
-          </HStack>
+          <HStack justify="center" py={10}><Spinner /></HStack>
         ) : filtered.length === 0 ? (
           <Text color="gray.500" textAlign="center" py={10}>
             {docs.length === 0 ? t("documents.noDocuments") : t("common.empty")}
@@ -414,11 +411,8 @@ export default function DocumentsPage() {
               <DocumentCard
                 key={d.id}
                 doc={d}
-                onView={() => {
-                  setDetailId(d.id);
-                  detailDisc.onOpen();
-                }}
-                onDelete={() => requestDelete(d)}
+                onView={() => navigate(`/documents/${d.id}`)}
+                onDelete={canDelete(d) ? () => requestDelete(d) : undefined}
               />
             ))}
           </SimpleGrid>
@@ -438,21 +432,19 @@ export default function DocumentsPage() {
               </Thead>
               <Tbody>
                 {filtered.map((d) => (
-                  <Tr key={d.id}>
+                  <Tr
+                    key={d.id}
+                    cursor="pointer"
+                    _hover={{ bg: useColorModeValue("gray.50", "gray.700") }}
+                    onClick={() => navigate(`/documents/${d.id}`)}
+                  >
                     <Td maxW="250px" isTruncated>
-                      <HStack>
-                        <Icon as={FiFile} color="gray.400" />
-                        <Text>{d.docName}</Text>
-                      </HStack>
+                      <HStack><Icon as={FiFile} color="gray.400" /><Text>{d.docName}</Text></HStack>
                     </Td>
-                    <Td display={{ base: "none", md: "table-cell" }}>
-                      <Badge variant="subtle">{d.format}</Badge>
-                    </Td>
+                    <Td display={{ base: "none", md: "table-cell" }}><Badge variant="subtle">{d.format}</Badge></Td>
                     <Td display={{ base: "none", lg: "table-cell" }}>{formatBytes(d.size)}</Td>
                     <Td>{d.type ?? "—"}</Td>
-                    <Td>
-                      <Badge colorScheme={statusColor[d.status] ?? "gray"}>{d.status}</Badge>
-                    </Td>
+                    <Td><Badge colorScheme={statusColor[d.status] ?? "gray"}>{d.status}</Badge></Td>
                     <Td display={{ base: "none", md: "table-cell" }}>{fmtDate(d.uploadDate)}</Td>
                     <Td>
                       <HStack spacing={1}>
@@ -462,19 +454,18 @@ export default function DocumentsPage() {
                           size="sm"
                           variant="ghost"
                           icon={<ViewIcon />}
-                          onClick={() => {
-                            setDetailId(d.id);
-                            detailDisc.onOpen();
-                          }}
+                          onClick={(e) => { e.stopPropagation(); navigate(`/documents/${d.id}`); }}
                         />
-                        <IconButton
-                          aria-label="delete"
-                          size="sm"
-                          variant="ghost"
-                          colorScheme="red"
-                          icon={<DeleteIcon />}
-                          onClick={() => requestDelete(d)}
-                        />
+                        {canDelete(d) && (
+                          <IconButton
+                            aria-label="delete"
+                            size="sm"
+                            variant="ghost"
+                            colorScheme="red"
+                            icon={<DeleteIcon />}
+                            onClick={(e) => { e.stopPropagation(); requestDelete(d); }}
+                          />
+                        )}
                       </HStack>
                     </Td>
                   </Tr>
@@ -485,34 +476,31 @@ export default function DocumentsPage() {
         )}
       </Box>
 
-      <DocumentDetailDrawer
-        documentId={detailId}
-        isOpen={detailDisc.isOpen}
-        onClose={() => {
-          detailDisc.onClose();
-          setDetailId(null);
-        }}
-        onUpdated={() => {
-          void load();
-        }}
-      />
-
+      {/* ── Delete confirmation dialog ── */}
       <AlertDialog isOpen={isOpen} leastDestructiveRef={cancelRef} onClose={onClose}>
         <AlertDialogOverlay>
           <AlertDialogContent>
             <AlertDialogHeader>{t("common.confirm")}</AlertDialogHeader>
             <AlertDialogBody>{t("documents.deleteConfirm")}</AlertDialogBody>
             <AlertDialogFooter>
-              <Button ref={cancelRef} onClick={onClose} variant="ghost">
-                {t("common.cancel")}
-              </Button>
-              <Button colorScheme="red" ms={3} onClick={confirmDelete}>
-                {t("common.delete")}
-              </Button>
+              <Button ref={cancelRef} onClick={onClose} variant="ghost">{t("common.cancel")}</Button>
+              <Button colorScheme="red" ms={3} onClick={confirmDelete}>{t("common.delete")}</Button>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialogOverlay>
       </AlertDialog>
+
+      {/* ── Similarity check modal (shown FIRST) ── */}
+      <SimilarDocumentModal
+        isOpen={showSimilarityModal}
+        matches={similarityMatches}
+        loading={checkingSimilarity}
+        onNewDocument={handleSimilarityNewDocument}
+        onNewVersion={handleSimilarityNewVersion}
+        onCancel={handleSimilarityCancel}
+      />
+
+      {/* ── AI upload result modal (shown AFTER similarity passes) ── */}
       <AIConfirmModal
         isOpen={aiStep !== null}
         step={aiStep ?? "processing"}
