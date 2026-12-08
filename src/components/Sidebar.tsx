@@ -12,6 +12,7 @@ import {
 import type { IconType }        from "react-icons";
 import { notificationService }  from "../services/notification.service";
 import type { AppNotification } from "../types/notifications";
+import { useAuth }              from "../context/AuthContext";   // ← NEW
 
 interface NavItem {
   to:       string;
@@ -19,6 +20,7 @@ interface NavItem {
   icon:     IconType;
   isNew?:   boolean;
   isNotif?: boolean;
+  adminOnly?: boolean;   // ← NEW
 }
 
 const staticItems: NavItem[] = [
@@ -27,7 +29,7 @@ const staticItems: NavItem[] = [
   { to: "/smart-search",  labelKey: "nav.smartSearch",   icon: FiSearch,   isNew: true },
   { to: "/workflows",     labelKey: "nav.workflows",     icon: FiGitMerge },
   { to: "/users",         labelKey: "nav.users",         icon: FiUsers },
-  { to: "/logs",          labelKey: "nav.logs",          icon: FiList },
+  { to: "/logs",          labelKey: "nav.logs",          icon: FiList,     adminOnly: true },  // ← NEW
   { to: "/notifications", labelKey: "nav.notifications", icon: FiBell,     isNotif: true },
   { to: "/settings",      labelKey: "nav.settings",      icon: FiSettings },
 ];
@@ -35,6 +37,7 @@ const staticItems: NavItem[] = [
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { t }    = useTranslation();
   const location = useLocation();
+  const { isAdmin } = useAuth();   // ← NEW
   const [unread, setUnread] = useState(0);
 
   const bg          = useColorModeValue("white",         "gray.800");
@@ -48,15 +51,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     window.dispatchEvent(new CustomEvent("notif:unread", { detail: unread }));
   };
   useEffect(() => {
-    // ── 1. Fetch initial unread count once on mount ───────────────────────
     notificationService
       .getUnreadCount()
       .then(({ unread_count }) => setUnread(unread_count))
       .catch(() => {});
 
-    // ── 2. Listen for live updates dispatched by NotificationBell's SSE ──
-    //   NotificationBell fires window.dispatchEvent(new CustomEvent("notif:unread",
-    //   { detail: count })) whenever the count changes.
     const handler = (e: Event) => {
       const count = (e as CustomEvent<number>).detail;
       setUnread(count);
@@ -64,6 +63,9 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     window.addEventListener("notif:unread", handler);
     return () => window.removeEventListener("notif:unread", handler);
   }, []);
+
+  // ── NEW: filter out admin-only items for non-admins ─────────────────────
+  const visibleItems = staticItems.filter((item) => !item.adminOnly || isAdmin);
 
   return (
     <Box
@@ -97,7 +99,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
       {/* Nav items */}
       <VStack as="nav" align="stretch" spacing={1}>
-        {staticItems.map((item) => {
+        {visibleItems.map((item) => {
           const active =
             item.to === "/"
               ? location.pathname === "/"
@@ -121,7 +123,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               <Icon as={item.icon} boxSize={5} />
               <Text>{t(item.labelKey)}</Text>
 
-              {/* "New" chip — Smart Search */}
               {item.isNew && (
                 <Text
                   ml="auto"
@@ -140,7 +141,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 </Text>
               )}
 
-              {/* Unread count badge — Notifications */}
               {item.isNotif && unread > 0 && (
                 <Text
                   ml="auto"

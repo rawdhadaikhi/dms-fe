@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Box,
   Heading,
@@ -12,12 +13,20 @@ import {
   Select,
   FormControl,
   FormLabel,
-  Input,
+  Progress,
+  Skeleton,
 } from "@chakra-ui/react";
 import { SunIcon, MoonIcon } from "@chakra-ui/icons";
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "../i18n";
 import { useAuth } from "../context/AuthContext";
+import { usersService } from "../services/users.services";
+
+function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 export default function SettingsPage() {
   const { t, i18n } = useTranslation();
@@ -26,7 +35,27 @@ export default function SettingsPage() {
   const border = useColorModeValue("gray.200", "gray.700");
   const { email } = useAuth();
 
-  const apiUrl = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000";
+  const [used, setUsed] = useState(0);
+  const [quota, setQuota] = useState(0);
+  const [loadingQuota, setLoadingQuota] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    usersService.getMe()
+      .then((me) => {
+        if (cancelled) return;
+        setUsed(me.storage_used_bytes);
+        setQuota(me.storage_quota_bytes);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingQuota(false);
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  const usedPct = quota > 0 ? Math.min(100, (used / quota) * 100) : 0;
+  const quotaColor = usedPct >= 90 ? "red" : usedPct >= 70 ? "orange" : "green";
 
   return (
     <Stack spacing={6}>
@@ -97,14 +126,27 @@ export default function SettingsPage() {
 
         <Box bg={cardBg} p={6} borderRadius="xl" borderWidth="1px" borderColor={border}>
           <Heading size="sm" mb={4}>
-            {t("settings.apiEndpoint")}
+            {t("settings.storage", "Storage")}
           </Heading>
-          <FormControl>
-            <Input value={apiUrl} isReadOnly fontFamily="mono" fontSize="sm" />
-            <Text fontSize="xs" color="gray.500" mt={2}>
-              Set <code>VITE_API_BASE_URL</code> in <code>.env</code> to change.
-            </Text>
-          </FormControl>
+          {loadingQuota ? (
+            <Stack spacing={3}>
+              <Skeleton h="20px" />
+              <Skeleton h="14px" w="60%" />
+            </Stack>
+          ) : (
+            <Stack spacing={3}>
+              <Progress
+                value={usedPct}
+                size="sm"
+                borderRadius="full"
+                colorScheme={quotaColor}
+              />
+              <Text fontSize="sm" color="gray.500">
+                {formatBytes(used)} {t("settings.storageOf", "of")} {formatBytes(quota)}{" "}
+                {t("settings.storageUsed", "used")}
+              </Text>
+            </Stack>
+          )}
         </Box>
       </SimpleGrid>
 

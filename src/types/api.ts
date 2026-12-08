@@ -1,7 +1,11 @@
 export interface User {
   _id: string;
   email: string;
+  username?: string | null;
+  role: "admin" | "user";
   is_active: boolean;
+  storage_used_bytes: number;
+  storage_quota_bytes: number;
   created_at: string;
   updated_at: string;
 }
@@ -169,4 +173,21 @@ export interface SimpleVersionUploadResponse {
   documentId: string;
   versionId: string;
   versionNumber: string;
+}
+
+// ── admin user management payloads ──────────────────────────────────────
+
+export interface AdminUserCreatePayload {
+  email: string;
+  password: string;
+  username?: string;
+  role?: "admin" | "user";
+  storage_quota_bytes?: number;
+}
+
+export interface AdminUserUpdatePayload {
+  username?: string;
+  role?: "admin" | "user";
+  is_active?: boolean;
+  storage_quota_bytes?: number;
 }

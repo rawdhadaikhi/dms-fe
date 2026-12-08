@@ -35,14 +35,15 @@ import { DeleteIcon, ViewIcon } from "@chakra-ui/icons";
 import { FiUploadCloud, FiFile, FiList, FiGrid } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { documentsService, filterVisibleDocs } from "../services/documents.services.ts";
-import type { DocumentSummary, DocumentUploadResponse,SimilarityMatch } from "../types/api";
+import { documentsService, filterVisibleDocs, validateFileBeforeUpload } from "../services/documents.services.ts";
+import type { DocumentSummary, DocumentUploadResponse, SimilarityMatch } from "../types/api";
 import { extractErrorMessage } from "../services/api.services.ts";
 import { MultiSelectFilter, type FilterOption } from "../components/MultiSelectFilter";
 import { DocumentCard } from "../components/DocumentCard";
 import { AIConfirmModal } from "../components/AIConfirmModal";
 import { SimilarDocumentModal } from "../components/SimilarDocumentModal";
 import type { AIExplanation } from "../types/ai";
+import { useAuth } from "../context/AuthContext";
 
 type ViewMode = "list" | "grid";
 const VIEW_MODE_KEY = "idms.docs.viewMode";
@@ -65,6 +66,7 @@ export default function DocumentsPage() {
   const { t, i18n } = useTranslation();
   const toast = useToast();
   const navigate = useNavigate();
+  const { isAdmin, userId } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cardBg = useColorModeValue("white", "gray.800");
   const border = useColorModeValue("gray.200", "gray.700");
@@ -100,7 +102,6 @@ export default function DocumentsPage() {
   const [checkingSimilarity, setCheckingSimilarity] = useState(false);
   const [similarityMatches, setSimilarityMatches] = useState<SimilarityMatch[]>([]);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
-  // const [versionUploading, setVersionUploading] = useState<string | null>(null);
 
   useEffect(() => {
     localStorage.setItem(VIEW_MODE_KEY, viewMode);
@@ -121,6 +122,10 @@ export default function DocumentsPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // ── NEW: single source of truth for delete permission ────────────────────
+  const canDelete = (doc: DocumentSummary) =>
+    isAdmin || (userId != null && doc.uploadedBy === userId);
 
   // ── Progress simulation ────────────────────────────────────────────────────
   const simulateProgress = (onDone: () => void) => {
@@ -157,7 +162,6 @@ export default function DocumentsPage() {
     setAiStep("processing");
     setAiProgress(0);
 
-    // ← PASS forceNew to the service
     const uploadPromise = documentsService.upload(file, undefined, forceNew);
     const simulationPromise = new Promise<void>((resolve) => { simulateProgress(resolve); });
 
@@ -177,7 +181,6 @@ export default function DocumentsPage() {
     } catch (err) {
       setAiStep(null);
       setAiProgress(0);
-      // ← Only show error for real errors, NOT 409 (which won't happen anymore with forceNew)
       const status =
         (err as { response?: { status?: number } })?.response?.status === 409
           ? "warning"
@@ -193,17 +196,21 @@ export default function DocumentsPage() {
     if (!files || files.length === 0) return;
     const file = files[0];
 
+    const validationError = validateFileBeforeUpload(file);
+    if (validationError) {
+      toast({ status: "error", title: validationError });
+      return;
+    }
+
     setPendingFile(file);
     setCheckingSimilarity(true);
     setSimilarityMatches([]);
-    setShowSimilarityModal(true);   // open modal immediately in "loading" state
+    setShowSimilarityModal(true);
 
     try {
       const simResult = await documentsService.checkSimilarity(file);
 
-      // if (simResult.hasMatch && simResult.matches.length > 0) {
-        if (simResult.matches && simResult.matches.length > 0) {
-        // Stay in the modal — show the matches
+      if (simResult.matches && simResult.matches.length > 0) {
         setSimilarityMatches(simResult.matches);
         setCheckingSimilarity(false);
         return;
@@ -212,7 +219,6 @@ export default function DocumentsPage() {
       // Similarity check failed silently — just proceed with upload
     }
 
-    // No match (or check failed) → close modal and go straight to AI flow
     setShowSimilarityModal(false);
     setCheckingSimilarity(false);
     await proceedWithUpload(file);
@@ -224,7 +230,6 @@ export default function DocumentsPage() {
     setShowSimilarityModal(false);
     setSimilarityMatches([]);
     setPendingFile(null);
-    // ← forceNew=true bypasses the filename reupload check on the backend
     if (file) void proceedWithUpload(file, true);
   };
 
@@ -234,7 +239,7 @@ export default function DocumentsPage() {
     setPendingFile(null);
     navigate(`/documents/${documentId}/history`);
   };
-  // ── Similarity modal: user cancelled ──────────────────────────────────────
+
   const handleSimilarityCancel = () => {
     setShowSimilarityModal(false);
     setSimilarityMatches([]);
@@ -403,7 +408,12 @@ export default function DocumentsPage() {
         ) : viewMode === "grid" ? (
           <SimpleGrid columns={{ base: 1, sm: 2, md: 3, xl: 4 }} spacing={4}>
             {filtered.map((d) => (
-              <DocumentCard key={d.id} doc={d} onView={() => navigate(`/documents/${d.id}`)} onDelete={() => requestDelete(d)} />
+              <DocumentCard
+                key={d.id}
+                doc={d}
+                onView={() => navigate(`/documents/${d.id}`)}
+                onDelete={canDelete(d) ? () => requestDelete(d) : undefined}
+              />
             ))}
           </SimpleGrid>
         ) : (
@@ -438,8 +448,24 @@ export default function DocumentsPage() {
                     <Td display={{ base: "none", md: "table-cell" }}>{fmtDate(d.uploadDate)}</Td>
                     <Td>
                       <HStack spacing={1}>
-                        <IconButton aria-label={t("documents.details")} title={t("documents.details")} size="sm" variant="ghost" icon={<ViewIcon />} onClick={(e) => { e.stopPropagation(); navigate(`/documents/${d.id}`); }} />
-                        <IconButton aria-label="delete" size="sm" variant="ghost" colorScheme="red" icon={<DeleteIcon />} onClick={(e) => { e.stopPropagation(); requestDelete(d); }} />
+                        <IconButton
+                          aria-label={t("documents.details")}
+                          title={t("documents.details")}
+                          size="sm"
+                          variant="ghost"
+                          icon={<ViewIcon />}
+                          onClick={(e) => { e.stopPropagation(); navigate(`/documents/${d.id}`); }}
+                        />
+                        {canDelete(d) && (
+                          <IconButton
+                            aria-label="delete"
+                            size="sm"
+                            variant="ghost"
+                            colorScheme="red"
+                            icon={<DeleteIcon />}
+                            onClick={(e) => { e.stopPropagation(); requestDelete(d); }}
+                          />
+                        )}
                       </HStack>
                     </Td>
                   </Tr>

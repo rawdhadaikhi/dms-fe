@@ -173,3 +173,19 @@ export const documentsService = {
     return data;
   },
 };
+// ── NEW: client-side upload validation (mirrors backend rules) ───────────────
+
+export const ALLOWED_EXTENSIONS = ["pdf", "docx", "doc", "txt"];
+export const MAX_UPLOAD_SIZE_MB = 50;
+
+export function validateFileBeforeUpload(file: File): string | null {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  if (!ALLOWED_EXTENSIONS.includes(ext)) {
+    return `File type '.${ext}' is not allowed. Allowed types: ${ALLOWED_EXTENSIONS.join(", ")}`;
+  }
+  const maxBytes = MAX_UPLOAD_SIZE_MB * 1024 * 1024;
+  if (file.size > maxBytes) {
+    return `File too large: max ${MAX_UPLOAD_SIZE_MB}MB allowed`;
+  }
+  return null;
+}

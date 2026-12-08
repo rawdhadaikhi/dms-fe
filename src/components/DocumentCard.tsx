@@ -66,7 +66,7 @@ function formatBytes(n: number): string {
 interface Props {
   doc: DocumentSummary;
   onView: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }
 
 export function DocumentCard({ doc, onView, onDelete }: Props) {
@@ -169,15 +169,17 @@ export function DocumentCard({ doc, onView, onDelete }: Props) {
             icon={<EditIcon />}
             onClick={(e: MouseEvent) => callAndStop(e, onView)}
           />
-          <IconButton
-            aria-label={t("common.delete")}
-            title={t("common.delete")}
-            size="sm"
-            variant="ghost"
-            colorScheme="red"
-            icon={<DeleteIcon />}
-            onClick={(e: MouseEvent) => callAndStop(e, onDelete)}
-          />
+          {onDelete && (
+            <IconButton
+              aria-label={t("common.delete")}
+              title={t("common.delete")}
+              size="sm"
+              variant="ghost"
+              colorScheme="red"
+              icon={<DeleteIcon />}
+              onClick={(e: MouseEvent) => callAndStop(e, onDelete)}
+            />
+          )}
         </HStack>
       </Box>
     </Box>
