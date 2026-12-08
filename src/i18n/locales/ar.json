@@ -32,7 +32,8 @@
     "documents": "الوثائق",
     "users": "المستخدمون",
     "logs": "السجلات",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "smartSearch": "البحث الذكي"
   },
   "auth": {
     "email": "البريد الإلكتروني",
@@ -99,7 +100,18 @@
     "verifyInfo": "ثقة الذكاء الاصطناعي في هذه الوثيقة منخفضة. يمكنك تصحيح التنبؤات يدويًا.",
     "addTag": "إضافة وسم",
     "verified": "تم التحقق من الوثيقة",
-    "typeOptions": "report, email, contract, invoice"
+    "typeOptions": "report, email, contract, invoice",
+    "documentUpdated": "تم تحديث الوثيقة بنجاح",
+    "updateFailed": "فشل في تحديث الوثيقة",
+    "deleteFailed": "فشل في حذف الوثيقة",
+    "confirmDeleteName": "هل تريد حذف \"{{name}}\"؟",
+    "editDetails": "تعديل تفاصيل الوثيقة",
+    "typePlaceholder": "اختر أو أدخل نوع الوثيقة",
+    "tagPlaceholder": "أضف وسمًا",
+    "aiProcessed": "تمت معالجته بالذكاء الاصطناعي",
+    "fileSize": "حجم الملف",
+    "uploadedOn": "تاريخ الرفع",
+    "noTagsAvailable": "لا توجد وسوم متاحة"
   },
   "users": {
     "title": "المستخدمون",
@@ -161,7 +173,8 @@
     "registerFailed": "فشل التسجيل",
     "emailTaken": "هذا البريد مسجل بالفعل",
     "serverError": "خطأ في الخادم، يرجى المحاولة مرة أخرى",
-    "networkError": "خطأ في الشبكة، تحقق من اتصالك"
+    "networkError": "خطأ في الشبكة، تحقق من اتصالك",
+    "notFound": "المستند غير موجود"
   },
   "ai": {
     "thinking": "الذكاء الاصطناعي يقوم بالتحليل...",
@@ -193,5 +206,97 @@
     "addTagPlaceholder": "أضف كلمة مفتاحية واضغط Enter…",
     "confirmResults": "تأكيد وحفظ",
     "noTags": "لم يتم اكتشاف كلمات مفتاحية"
-  }
+  },
+  "summarysection": {
+    "summaryTitle": "الملخص",
+  "title": "ملخص الوثيقة",
+  "subtitleDone": "ملخص تم إنشاؤه بواسطة الذكاء الاصطناعي",
+  "subtitleIdle": "احصل على نظرة مختصرة عن هذه الوثيقة",
+  "tooltipCopy": "نسخ الملخص",
+  "tooltipDownload": "تحميل بصيغة .txt",
+  "btnResummarize": "إعادة التلخيص",
+  "btnGenerate": "إنشاء ملخص",
+  "btnRetry": "إعادة المحاولة",
+  "toastGenerated": "تم إنشاء الملخص",
+  "toastFailed": "فشل في إنشاء الملخص",
+  "toastCopied": "تم النسخ إلى الحافظة",
+  "emptyTitle": "لا يوجد ملخص بعد",
+  "emptyDescription": "انقر على \"إنشاء ملخص\" للحصول على ملخص تم إنشاؤه بواسطة الذكاء الاصطناعي لهذه الوثيقة.",
+  "loadingText": "جارٍ تحليل الوثيقة...",
+  "errorDefault": "حدث خطأ ما. الرجاء المحاولة مرة أخرى."
+},
+"keyPoints": {
+  "title": "النقاط الأساسية والإجراءات",
+  "subtitleIdle": "استخراج النقاط المهمة والإجراءات",
+  "subtitleDone": "تم استخراج {{count}} عنصر",
+
+  "btnExtract": "استخراج النقاط الأساسية",
+  "btnReextract": "إعادة الاستخراج",
+  "btnRetry": "إعادة المحاولة",
+  "btnCopy": "نسخ جميع النقاط",
+
+  "emptyTitle": "لا توجد نقاط بعد",
+  "emptyDescription": "انقر على \"استخراج النقاط الأساسية\" لتحديد أهم العناصر.",
+
+  "loading": "جارٍ استخراج النقاط…",
+
+  "toastCopied": "تم نسخ النقاط",
+  "toastExtracted": "تم استخراج {{count}} نقطة",
+  "toastEmpty": "اكتمل الاستخراج بدون نتائج",
+  "toastFailed": "فشل استخراج النقاط",
+  "showMore": "عرض المزيد",
+  "showLess": "عرض أقل"
+},
+"askAI": {
+  "title": "اسأل الذكاء الاصطناعي",
+  "subtitle": "اطرح أسئلة حول \"{{name}}\"",
+  "emptyTitle": "اطرح أي سؤال حول هذا المستند",
+  "suggestedTitle": "اقتراحات",
+  "placeholder": "اكتب سؤالاً حول هذا المستند…",
+  "enterHint": "Enter للإرسال",
+  "clear": "مسح المحادثة",
+  "sendError": "فشل في الحصول على الإجابة"
+},
+"searchDetailsPanel": {
+  "selectedDocument": "الوثيقة المحددة",
+  "matchingPassage": "{{count}} مقطع مطابق",
+  "matchingPassages": "{{count}} مقاطع مطابقة",
+  "pageLabel": "صفحة",
+  "openDocumentDetails": "فتح تفاصيل الوثيقة",
+  "untitled": "بدون عنوان",
+  "defaultType": "وثيقة"
+},
+"smartResultCard": {
+  "matchLabel": "{{score}}% تطابق",
+  "chunkLabel": "مقطع {{page}}",
+  "morePassage": "+{{count}} مقطع إضافي",
+  "morePassages": "+{{count}} مقاطع إضافية",
+  "openInDocument": "فتح داخل الوثيقة"
+},
+"documentMeta": {
+  "size": "الحجم",
+  "uploaded": "تاريخ الرفع"
+},
+"smartSearch": {
+  "pageTitle": "البحث الذكي",
+  "pageSubtitle": "اطرح سؤالًا أو ابحث دلاليًا عبر جميع الوثائق",
+  "searchPlaceholder": "مثال: ما هي شروط إنهاء عقد الموظفين؟",
+  "searchBtn": "بحث",
+  "searchingBtn": "جارٍ البحث…",
+  "tryAsking": "جرّب أن تسأل:",
+  "loadingText": "جارٍ البحث داخل الوثائق…",
+  "noResultsTitle": "لم يتم العثور على نتائج",
+  "noResultsDesc": "حاول إعادة صياغة سؤالك أو استخدام كلمات مفتاحية مختلفة.",
+  "emptyTitle": "بحث دلالي",
+  "emptyDesc": "اطرح سؤالًا بلغة طبيعية. سيقوم النظام بالعثور على أكثر المقاطع صلة عبر جميع وثائقك وترتيبها حسب التشابه الدلالي.",
+  "searchFailedTitle": "فشل البحث",
+  "searchFailedDesc": "حدث خطأ ما. الرجاء المحاولة مرة أخرى.",
+  "passagesMatched": "{{count}} مقاطع",
+  "documentsMatched": "{{count}} وثيقة",
+  "documentsMatchedPlural": "{{count}} وثائق",
+  "matchedAcross": "تمت مطابقتها عبر",
+  "sortRelevance": "ترتيب حسب الصلة",
+  "sortDate": "ترتيب حسب التاريخ",
+  "sortName": "ترتيب حسب الاسم"
+}
 }

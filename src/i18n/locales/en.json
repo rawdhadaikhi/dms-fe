@@ -32,7 +32,8 @@
     "documents": "Documents",
     "users": "Users",
     "logs": "Logs",
-    "settings": "Settings"
+    "settings": "Settings",
+    "smartSearch": "Smart Search"
   },
   "auth": {
     "email": "Email",
@@ -99,7 +100,18 @@
     "verifyInfo": "This document has low AI confidence. You can correct the predictions manually.",
     "addTag": "Add tag",
     "verified": "Document verified",
-    "typeOptions": "report, email, contract, invoice"
+    "typeOptions": "report, email, contract, invoice",
+    "documentUpdated": "Document updated successfully",
+    "updateFailed": "Failed to update document",
+    "deleteFailed": "Failed to delete document",
+    "confirmDeleteName": "Delete \"{{name}}\"?",
+    "editDetails": "Edit document details",
+    "typePlaceholder": "Select or enter a document type",
+    "tagPlaceholder": "Add a tag",
+    "aiProcessed": "AI Processed",
+    "fileSize": "File Size",
+    "uploadedOn": "Uploaded On",
+    "noTagsAvailable": "No tags available"
   },
   "users": {
     "title": "Users",
@@ -161,7 +173,8 @@
     "registerFailed": "Registration failed",
     "emailTaken": "This email is already registered",
     "serverError": "Server error, please try again",
-    "networkError": "Network error, check your connection"
+    "networkError": "Network error, check your connection",
+    "notFound": "Document not found"
   },
   "ai": {
     "thinking": "AI is thinking...",
@@ -193,5 +206,98 @@
     "addTagPlaceholder": "Add a keyword and press Enter…",
     "confirmResults": "Confirm & save",
     "noTags": "no keywords detected"
-  }
+  },
+  "summarysection": {
+  "summaryTitle": "Summary",
+  "title": "Document Summary",
+  "subtitleDone": "AI-generated summary",
+  "subtitleIdle": "Get a concise overview of this document",
+  "tooltipCopy": "Copy summary",
+  "tooltipDownload": "Download as .txt",
+  "btnResummarize": "Re-summarize",
+  "btnGenerate": "Generate Summary",
+  "btnRetry": "Retry",
+  "toastGenerated": "Summary generated",
+  "toastFailed": "Failed to generate summary",
+  "toastCopied": "Copied to clipboard",
+  "emptyTitle": "No summary yet",
+  "emptyDescription": "Click \"Generate Summary\" to get an AI-generated overview of this document.",
+  "loadingText": "Analyzing document...",
+  "errorDefault": "Something went wrong. Please try again."
+},
+"keyPoints": {
+  "title": "Key Points & Actions",
+  "subtitleIdle": "Extract important points and action items",
+  "subtitleDone": "{{count}} items extracted",
+
+  "btnExtract": "Extract Key Points",
+  "btnReextract": "Re-extract",
+  "btnRetry": "Retry",
+  "btnCopy": "Copy all key points",
+
+  "emptyTitle": "No key points yet",
+  "emptyDescription": "Click \"Extract Key Points\" to identify the most important points and action items.",
+
+  "loading": "Extracting key points…",
+
+  "toastCopied": "Key points copied",
+  "toastExtracted": "{{count}} key points extracted",
+  "toastEmpty": "Extraction complete — no points found",
+  "toastFailed": "Failed to extract key points",
+  "showMore": "Show more",
+  "showLess": "Show less"
+},
+"askAI": {
+  "title": "Ask AI",
+  "subtitle": "Ask questions about \"{{name}}\"",
+  "emptyTitle": "Ask anything about this document",
+  "suggestedTitle": "Suggested",
+  "placeholder": "Ask a question about this document…",
+  "enterHint": "Enter to send",
+  "clear": "Clear conversation",
+  "sendError": "Failed to get answer"
+},
+"searchDetailsPanel": {
+  "selectedDocument": "Selected document",
+  "matchingPassage": "{{count}} matching passage",
+  "matchingPassages": "{{count}} matching passages",
+  "pageLabel": "Page",
+  "openDocumentDetails": "Open document details",
+  "untitled": "Untitled",
+  "defaultType": "document"
+},
+"smartResultCard": {
+  "matchLabel": "{{score}}% match",
+  "chunkLabel": "Chunk {{page}}",
+  "morePassage": "+{{count}} more passage",
+  "morePassages": "+{{count}} more passages",
+  "openInDocument": "Open in document"
+},
+"documentMeta": {
+  "size": "Size",
+  "uploaded": "Uploaded"
+},
+"smartSearch": {
+  "pageTitle": "Smart Search",
+  "pageSubtitle": "Ask a question or search semantically across all documents",
+  "searchPlaceholder": "e.g. What are the termination conditions for employees?",
+  "searchBtn": "Search",
+  "searchingBtn": "Searching…",
+  "tryAsking": "Try asking:",
+  "loadingText": "Searching across documents…",
+  "noResultsTitle": "No results found",
+  "noResultsDesc": "Try rephrasing your query or using different keywords.",
+  "emptyTitle": "Semantic search",
+  "emptyDesc": "Ask a question in plain language. The system finds the most relevant passages across all your documents, ranked by semantic similarity.",
+  "searchFailedTitle": "Search failed",
+  "searchFailedDesc": "Something went wrong. Please try again.",
+  "passagesMatched": "{{count}} passages",
+  "documentsMatched": "{{count}} document",
+  "documentsMatchedPlural": "{{count}} documents",
+  "matchedAcross": "matched across",
+  "sortRelevance": "Sort by relevance",
+  "sortDate": "Sort by date",
+  "sortName": "Sort by name"
+}
+  
 }

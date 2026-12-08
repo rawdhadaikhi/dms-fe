@@ -63,4 +63,32 @@ export const documentsService = {
     const { data } = await api.post<LanguageDetectionResponse>("/ai/language/detect", form);
     return data;
   },
+
+  // Generate (or re-generate) a summary
+  async summarizeDocument(id: string): Promise<{ summary: string }> {
+    const { data } = await api.post<{ summary: string }>(`/summarize/document/${id}`);
+    console.log("Summary response:", data);
+    return data;
+  },
+
+  async getSummary(id: string): Promise<{ summary: string }> {
+    const { data } = await api.get<{ summary: string }>(`/summarize/${id}`);
+    return data;
+  },
+
+  async extractInsights(id: string): Promise<{ insights: string }> {
+    const { data } = await api.post<{ insights: string }>(`/summarize/${id}/insights`);
+    return data;
+  },
+
+  async getInsights(id: string): Promise<{ insights: string }> {
+    const { data } = await api.get<{ insights: string }>(`/summarize/${id}/get-insights`);
+    return data;
+  },
+  
+  async ask(id: string, question: string): Promise<{ answer: string }> {
+    const { data } = await api.post<{ answer: string }>(`/summarize/${id}/ask`, { question });
+    return data;
+  }
+  
 };

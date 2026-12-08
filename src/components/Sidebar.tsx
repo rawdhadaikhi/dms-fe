@@ -16,6 +16,7 @@ import {
   FiUsers,
   FiList,
   FiSettings,
+  FiSearch,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
 
@@ -23,11 +24,13 @@ interface NavItem {
   to: string;
   labelKey: string;
   icon: IconType;
+  badge?: string | number;
 }
 
 const items: NavItem[] = [
   { to: "/", labelKey: "nav.dashboard", icon: FiGrid },
   { to: "/documents", labelKey: "nav.documents", icon: FiFileText },
+  { to: "/smart-search", labelKey: "nav.smartSearch", icon: FiSearch, badge: "New" },
   { to: "/users", labelKey: "nav.users", icon: FiUsers },
   { to: "/logs", labelKey: "nav.logs", icon: FiList },
   { to: "/settings", labelKey: "nav.settings", icon: FiSettings },
@@ -99,6 +102,23 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             >
               <Icon as={item.icon} boxSize={5} />
               <Text>{t(item.labelKey)}</Text>
+              {item.badge && (
+                <Text
+                  ml="auto"
+                  fontSize="9px"
+                  fontWeight="700"
+                  px={2}
+                  py={0.5}
+                  borderRadius="full"
+                  letterSpacing="0.08em"
+                  textTransform="uppercase"
+                  bgGradient="linear(to-r, blue.400, purple.500)"
+                  color="white"
+                  boxShadow="0 0 8px rgba(139, 92, 246, 0.45)"
+                >
+                  {item.badge}
+                </Text>
+              )}
             </HStack>
           );
         })}

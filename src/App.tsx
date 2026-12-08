@@ -14,6 +14,8 @@ import UsersPage from "./pages/Users";
 import LogsPage from "./pages/Logs";
 import SettingsPage from "./pages/Settings";
 import NotFoundPage from "./pages/NotFound";
+import DocumentDetailPage from "./pages/DocumentDetails";
+import SmartSearch from "./pages/SmartSearch";
 
 export default function App() {
   return (
@@ -37,6 +39,8 @@ export default function App() {
               >
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/documents" element={<DocumentsPage />} />
+                <Route path="/smart-search" element={<SmartSearch />} />
+                <Route path="/documents/:id" element={<DocumentDetailPage />} />
                 <Route path="/users" element={<UsersPage />} />
                 <Route path="/logs" element={<LogsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />

@@ -32,7 +32,8 @@
     "documents": "ドキュメント",
     "users": "ユーザー",
     "logs": "ログ",
-    "settings": "設定"
+    "settings": "設定",
+    "smartSearch": "スマート検索"
   },
   "auth": {
     "email": "メールアドレス",
@@ -99,7 +100,18 @@
     "verifyInfo": "このドキュメントは AI の信頼度が低いです。予測を手動で修正できます。",
     "addTag": "タグを追加",
     "verified": "ドキュメントが確認されました",
-    "typeOptions": "report, email, contract, invoice"
+    "typeOptions": "report, email, contract, invoice",
+    "documentUpdated": "ドキュメントが正常に更新されました",
+    "updateFailed": "ドキュメントの更新に失敗しました",
+    "deleteFailed": "ドキュメントの削除に失敗しました",
+    "confirmDeleteName": "「{{name}}」を削除しますか？",
+    "editDetails": "ドキュメント詳細を編集",
+    "typePlaceholder": "ドキュメントの種類を選択または入力してください",
+    "tagPlaceholder": "タグを追加",
+    "aiProcessed": "AI処理",
+    "fileSize": "ファイルサイズ",
+    "uploadedOn": "アップロード日時",
+    "noTagsAvailable": "タグはありません"
   },
   "users": {
     "title": "ユーザー",
@@ -161,7 +173,8 @@
     "registerFailed": "登録に失敗しました",
     "emailTaken": "このメールアドレスはすでに登録されています",
     "serverError": "サーバーエラー、もう一度お試しください",
-    "networkError": "ネットワークエラー、接続を確認してください"
+    "networkError": "ネットワークエラー、接続を確認してください",
+    "notFound": "ドキュメントが見つかりません"
   },
   "ai": {
     "thinking": "AIが分析中です...",
@@ -193,5 +206,97 @@
     "addTagPlaceholder": "キーワードを追加して Enter を押してください…",
     "confirmResults": "確認して保存",
     "noTags": "キーワードが検出されませんでした"
-  }
+  },
+  "summarysection": {
+  "summaryTitle": "要約",
+  "title": "ドキュメント要約",
+  "subtitleDone": "AIによって生成された要約",
+  "subtitleIdle": "このドキュメントの簡潔な概要を取得します",
+  "tooltipCopy": "要約をコピー",
+  "tooltipDownload": ".txtとしてダウンロード",
+  "btnResummarize": "再要約",
+  "btnGenerate": "要約を生成",
+  "btnRetry": "再試行",
+  "toastGenerated": "要約が生成されました",
+  "toastFailed": "要約の生成に失敗しました",
+  "toastCopied": "クリップボードにコピーしました",
+  "emptyTitle": "まだ要約がありません",
+  "emptyDescription": "「要約を生成」をクリックして、このドキュメントのAI要約を取得してください。",
+  "loadingText": "ドキュメントを分析中...",
+  "errorDefault": "問題が発生しました。もう一度お試しください。"
+},
+"keyPoints": {
+  "title": "重要ポイントとアクション",
+  "subtitleIdle": "重要なポイントとアクションを抽出",
+  "subtitleDone": "{{count}}件の項目を抽出しました",
+
+  "btnExtract": "重要ポイントを抽出",
+  "btnReextract": "再抽出",
+  "btnRetry": "再試行",
+  "btnCopy": "すべてコピー",
+
+  "emptyTitle": "まだポイントがありません",
+  "emptyDescription": "「重要ポイントを抽出」をクリックしてください",
+
+  "loading": "重要ポイントを抽出中…",
+
+  "toastCopied": "コピーしました",
+  "toastExtracted": "{{count}}件のポイントを抽出しました",
+  "toastEmpty": "抽出完了 — ポイントなし",
+  "toastFailed": "抽出に失敗しました",
+  "showMore": "さらに表示",
+  "showLess": "表示を減らす"
+},
+"askAI": {
+  "title": "AIに質問する",
+  "subtitle": "\"{{name}}\"について質問する",
+  "emptyTitle": "このドキュメントについて質問してください",
+  "suggestedTitle": "おすすめ",
+  "placeholder": "このドキュメントについて質問…",
+  "enterHint": "Enterで送信",
+  "clear": "会話をクリア",
+  "sendError": "回答の取得に失敗しました"
+},
+"searchDetailsPanel": {
+  "selectedDocument": "選択されたドキュメント",
+  "matchingPassage": "{{count}} 件の一致した文章",
+  "matchingPassages": "{{count}} 件の一致した文章",
+  "pageLabel": "ページ",
+  "openDocumentDetails": "ドキュメント詳細を開く",
+  "untitled": "無題",
+  "defaultType": "ドキュメント"
+},
+"smartResultCard": {
+  "matchLabel": "{{score}}% 一致",
+  "chunkLabel": "チャンク {{page}}",
+  "morePassage": "+{{count}} 件の追加文章",
+  "morePassages": "+{{count}} 件の追加文章",
+  "openInDocument": "ドキュメント内で開く"
+},
+"documentMeta": {
+  "size": "サイズ",
+  "uploaded": "アップロード日時"
+},
+"smartSearch": {
+  "pageTitle": "スマート検索",
+  "pageSubtitle": "質問するか、すべてのドキュメントを意味検索できます",
+  "searchPlaceholder": "例：従業員の解雇条件は何ですか？",
+  "searchBtn": "検索",
+  "searchingBtn": "検索中…",
+  "tryAsking": "例として:",
+  "loadingText": "ドキュメントを検索中…",
+  "noResultsTitle": "結果が見つかりませんでした",
+  "noResultsDesc": "別の言い方にするか、異なるキーワードを試してください。",
+  "emptyTitle": "意味検索",
+  "emptyDesc": "自然な言語で質問してください。システムはすべてのドキュメントから最も関連性の高い文章を意味的類似度でランキングします。",
+  "searchFailedTitle": "検索に失敗しました",
+  "searchFailedDesc": "問題が発生しました。もう一度お試しください。",
+  "passagesMatched": "{{count}} 件の文章",
+  "documentsMatched": "{{count}} 件のドキュメント",
+  "documentsMatchedPlural": "{{count}} 件のドキュメント",
+  "matchedAcross": "から一致",
+  "sortRelevance": "関連度で並び替え",
+  "sortDate": "日付で並び替え",
+  "sortName": "名前で並び替え"
+}
 }
